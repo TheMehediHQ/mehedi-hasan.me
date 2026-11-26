@@ -42,19 +42,19 @@ function isCurrentRoute(path?: string) {
 <ScrollProgress />
 
 <header class="w-full">
-  <nav aria-label="Primary" class="mx-auto flex max-w-[640px] items-center justify-between px-6 py-6">
+  <nav aria-label="Primary" class="mx-auto flex max-w-[640px] items-center justify-between gap-2 px-6 py-5 sm:py-6">
     <!-- Brand -->
     <a
       href={currentLocale === "bn" ? "/bn" : "/"}
       aria-current={isHome ? "page" : undefined}
-      class="text-[15px] font-medium tracking-tight transition-opacity hover:opacity-75"
+      class="text-[15.5px] font-medium tracking-tight truncate transition-opacity hover:opacity-75"
       style="color: var(--color-primary-text);"
     >
       mehedi-hasan.me
     </a>
 
     <!-- Right Controls Wrapper -->
-    <div class="flex items-center gap-4 sm:gap-5">
+    <div class="flex items-center gap-2 sm:gap-5 shrink-0">
       <!-- Desktop / Tablet Nav Links -->
       <div class="hidden items-center gap-4 sm:flex">
         {
@@ -70,7 +70,7 @@ function isCurrentRoute(path?: string) {
                     type="button"
                     id="desktop-explore-btn"
                     class:list={[
-                      "nav-link inline-flex items-center gap-1 text-[13px] transition-colors duration-200 focus:outline-none cursor-pointer",
+                      "nav-link inline-flex items-center gap-1 text-[14px] transition-colors duration-200 focus:outline-none cursor-pointer",
                       isAnyChildActive && "active-parent",
                     ]}
                     style="color: var(--color-muted-text);"
@@ -89,7 +89,7 @@ function isCurrentRoute(path?: string) {
 
                   <div
                     id="desktop-explore-menu"
-                    class="invisible absolute right-0 top-full z-50 mt-2 min-w-[180px] rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md p-1.5 shadow-sm opacity-0 transition-all duration-150 pointer-events-none before:absolute before:-top-2.5 before:left-0 before:right-0 before:h-2.5 before:content-['']"
+                    class="invisible absolute right-0 top-full z-50 mt-2 min-w-[180px] max-w-[calc(100vw-2rem)] rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md p-1.5 shadow-sm opacity-0 transition-all duration-150 pointer-events-none before:absolute before:-top-2.5 before:left-0 before:right-0 before:h-2.5 before:content-['']"
                     role="menu"
                     aria-orientation="vertical"
                     aria-labelledby="desktop-explore-btn"
@@ -107,7 +107,7 @@ function isCurrentRoute(path?: string) {
                           role="menuitem"
                           aria-current={isActive ? "page" : undefined}
                           class:list={[
-                            "group flex items-center justify-between rounded-md px-3 py-1.5 text-[13.5px] transition-colors",
+                            "group flex items-center justify-between rounded-md px-3 py-1.5 text-[14px] transition-colors",
                             isActive
                               ? "text-[#2565EE] font-medium bg-neutral-100/80 dark:bg-neutral-800/60"
                               : "text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 hover:text-[#2565EE]",
@@ -137,7 +137,7 @@ function isCurrentRoute(path?: string) {
                 href={targetPath}
                 data-nav-section={item.path?.startsWith("#") ? item.id : undefined}
                 aria-current={isActive ? "page" : undefined}
-                class="nav-link text-[13px] transition-colors duration-200"
+                class="nav-link text-[14px] transition-colors duration-200"
                 style="color: var(--color-muted-text);"
               >
                 {label}
@@ -151,10 +151,10 @@ function isCurrentRoute(path?: string) {
       <span class="hidden h-3 w-px sm:inline-block" style="background-color: var(--color-border);" aria-hidden="true"></span>
 
       <!-- Utility Controls: RSS, LanguageSwitcher, ThemeToggle -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1 sm:gap-2">
         <a
           href="/rss.xml"
-          class="flex h-7 w-7 items-center justify-center rounded-md text-neutral-500 dark:text-neutral-400 hover:text-[#2565EE] hover:bg-[var(--color-hover)] transition-colors"
+          class="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md text-neutral-500 dark:text-neutral-400 hover:text-[#2565EE] hover:bg-[var(--color-hover)] transition-colors"
           aria-label="RSS feed"
           title="RSS feed"
         >
@@ -170,7 +170,7 @@ function isCurrentRoute(path?: string) {
       <button
         id="hamburger-btn"
         type="button"
-        class="text-[13px] transition-opacity hover:opacity-75 sm:hidden cursor-pointer"
+        class="min-h-[36px] inline-flex items-center px-1.5 text-[13.5px] transition-opacity hover:opacity-75 sm:hidden cursor-pointer"
         style="color: var(--color-muted-text);"
         aria-label="Toggle menu"
         aria-expanded="false"

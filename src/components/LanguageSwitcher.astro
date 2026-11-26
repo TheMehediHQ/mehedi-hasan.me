@@ -17,7 +17,7 @@ const bnPath = pathname.startsWith("/bn")
   <a
     href={enPath}
     class:list={[
-      "px-1 py-0.5 transition-colors duration-150",
+      "min-h-[36px] inline-flex items-center px-1.5 transition-colors duration-150",
       currentLocale === "en"
         ? "font-medium underline decoration-[#2565EE] underline-offset-4"
         : "opacity-60 hover:opacity-100"
@@ -33,7 +33,7 @@ const bnPath = pathname.startsWith("/bn")
   <a
     href={bnPath}
     class:list={[
-      "px-1 py-0.5 transition-colors duration-150",
+      "min-h-[36px] inline-flex items-center px-1.5 transition-colors duration-150",
       currentLocale === "bn"
         ? "font-medium underline decoration-[#2565EE] underline-offset-4"
         : "opacity-60 hover:opacity-100"

@@ -54,7 +54,7 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
     <!-- Main Content -->
     <main
       id="main-scroll-container"
-      class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
+      class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
     >
       <!-- Top Navigation -->
       <TopNav />
@@ -64,13 +64,13 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
           <!-- Page Header -->
           <header class="mb-8">
             <h1
-              class="text-[18px] sm:text-[20px] font-medium tracking-tight"
+              class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug"
               style="color: var(--color-primary-text);"
             >
               {isBn ? "মিডিয়া" : "Media"}
             </h1>
             <p
-              class="text-[14px] mt-1.5"
+              class="text-[15.5px] sm:text-[16px] leading-[1.7] mt-1.5"
               style="color: var(--color-secondary-text);"
             >
               {isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
@@ -84,13 +84,13 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
                 <!-- Event Title & Subtitle / Location / Date -->
                 <div class="mb-3 sm:mb-4">
                   <h2
-                    class="text-[15px] font-medium tracking-tight"
+                    class="text-[16px] sm:text-[16.5px] font-medium tracking-tight"
                     style="color: var(--color-primary-text);"
                   >
                     {event.title}
                   </h2>
                   <p
-                    class="text-[13px] mt-0.5"
+                    class="text-[13.5px] sm:text-[14px] mt-0.5"
                     style="color: var(--color-muted-text);"
                   >
                     {[

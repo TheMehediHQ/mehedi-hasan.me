@@ -34,7 +34,7 @@ const t = useTranslations(currentLocale);
       <!-- Main Content -->
       <main
         id="main-scroll-container"
-        class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
+        class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
       >
         <!-- Top Navigation -->
         <TopNav />
@@ -53,7 +53,7 @@ const t = useTranslations(currentLocale);
 
             <!-- Editorial Header (Above Image) -->
             <header class="mb-6">
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] mb-2.5" style="color: var(--color-muted-text);">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] sm:text-[14px] mb-2.5" style="color: var(--color-muted-text);">
                 <time datetime={pubDate.toISOString()}>
                   <FormattedDate date={pubDate} />
                 </time>
@@ -74,14 +74,14 @@ const t = useTranslations(currentLocale);
               </div>
 
               <h1
-                class="text-[18px] sm:text-[20px] font-medium tracking-tight leading-snug"
+                class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug"
                 style="color: var(--color-primary-text);"
               >
                 {title}
               </h1>
 
               {description && (
-                <p class="mt-2.5 text-[14.5px] sm:text-[15px] leading-[1.65]" style="color: var(--color-secondary-text);">
+                <p class="mt-2.5 text-[15.5px] sm:text-[16px] leading-[1.7]" style="color: var(--color-secondary-text);">
                   {description}
                 </p>
               )}
@@ -101,7 +101,7 @@ const t = useTranslations(currentLocale);
             )}
 
             <!-- Post Content -->
-            <div class="blog-prose text-[14.5px] sm:text-[15px] leading-[1.65] text-neutral-600 dark:text-neutral-400">
+            <div class="blog-prose break-words text-[15.5px] sm:text-[16px] leading-[1.7] text-neutral-600 dark:text-neutral-400">
               <slot />
             </div>
 
@@ -170,17 +170,17 @@ const t = useTranslations(currentLocale);
   }
 
   .blog-prose :global(h1) { 
-    font-size: 1.125rem; 
+    font-size: 1.375rem; 
   }
 
   .blog-prose :global(h2) { 
-    font-size: 0.875rem; 
+    font-size: 0.9375rem; 
     padding-bottom: 0.35em;
     border-bottom: 1px solid var(--color-border);
   }
 
   .blog-prose :global(h3) { 
-    font-size: 0.9375rem; 
+    font-size: 1.03125rem; 
   }
 
   /* 🔹 প্যারাগ্রাফ ও লিংক */

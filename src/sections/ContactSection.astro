@@ -13,30 +13,30 @@ const t = useTranslations(currentLocale);
   <SectionTitle title={t("section.contact")} subtitle="" class="text-left" />
 
   <div class="space-y-8">
-    <p class="text-[15px] leading-[1.65]" style="color: var(--color-secondary-text);">
+    <p class="text-[15.5px] sm:text-[16px] leading-[1.7]" style="color: var(--color-secondary-text);">
       {t("contact.availability")}
     </p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14.5px] sm:text-[15px]">
-      <div class="space-y-1">
-        <p class="text-[13px]" style="color: var(--color-muted-text);">{t("contact.email")}</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[15px]">
+      <div class="space-y-1 min-w-0">
+        <p class="text-[13.5px] sm:text-[14px]" style="color: var(--color-muted-text);">{t("contact.email")}</p>
         <a
           href="mailto:hello@mehedi-hasan.me"
-          class="group inline-flex items-center gap-1.5 underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
+          class="group inline-flex items-center gap-1.5 max-w-full underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
           style="color: var(--color-primary-text);"
         >
           <Icon name="lucide:mail" class="w-4 h-4 text-neutral-500 dark:text-neutral-400 group-hover:text-[#2565EE] transition-colors shrink-0" aria-hidden="true" />
-          <span>hello@mehedi-hasan.me</span>
+          <span class="break-all">hello@mehedi-hasan.me</span>
           <Icon
             name="lucide:arrow-up-right"
-            class="w-3.5 h-3.5 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
+            class="w-4 h-4 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
             aria-hidden="true"
           />
         </a>
       </div>
 
       <div class="space-y-1">
-        <p class="text-[13px]" style="color: var(--color-muted-text);">{t("contact.location")}</p>
+        <p class="text-[13.5px] sm:text-[14px]" style="color: var(--color-muted-text);">{t("contact.location")}</p>
         <p class="inline-flex items-center gap-1.5" style="color: var(--color-primary-text);">
           <Icon name="lucide:map-pin" class="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" aria-hidden="true" />
           <span>{t("contact.locationValue")}</span>
@@ -44,7 +44,7 @@ const t = useTranslations(currentLocale);
       </div>
 
       <div class="space-y-1">
-        <p class="text-[13px]" style="color: var(--color-muted-text);">{t("contact.whatsapp")}</p>
+        <p class="text-[13.5px] sm:text-[14px]" style="color: var(--color-muted-text);">{t("contact.whatsapp")}</p>
         <a
           href="https://wa.me/8801747874773"
           target="_blank"
@@ -56,33 +56,33 @@ const t = useTranslations(currentLocale);
           <span>+880 1747 874 773</span>
           <Icon
             name="lucide:arrow-up-right"
-            class="w-3.5 h-3.5 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
+            class="w-4 h-4 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
             aria-hidden="true"
           />
         </a>
       </div>
 
-      <div class="space-y-1">
-        <p class="text-[13px]" style="color: var(--color-muted-text);">{t("contact.scheduleCall")}</p>
+      <div class="space-y-1 min-w-0">
+        <p class="text-[13.5px] sm:text-[14px]" style="color: var(--color-muted-text);">{t("contact.scheduleCall")}</p>
         <a
           href="https://cal.com/TheMehediHQ/15min"
           target="_blank"
           rel="noopener noreferrer"
-          class="group inline-flex items-center gap-1.5 underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
+          class="group inline-flex items-center gap-1.5 max-w-full underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
           style="color: var(--color-primary-text);"
         >
           <Icon name="lucide:calendar" class="w-4 h-4 text-neutral-500 dark:text-neutral-400 group-hover:text-[#2565EE] transition-colors shrink-0" aria-hidden="true" />
-          <span>cal.com/themehedihq</span>
+          <span class="break-all">cal.com/themehedihq</span>
           <Icon
             name="lucide:arrow-up-right"
-            class="w-3.5 h-3.5 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
+            class="w-4 h-4 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
             aria-hidden="true"
           />
         </a>
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14.5px] sm:text-[15px]">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]">
       {socials.map((social) => (
         <a
           href={social.href}
@@ -95,7 +95,7 @@ const t = useTranslations(currentLocale);
           <span>{social.label}</span>
           <Icon
             name="lucide:arrow-up-right"
-            class="w-3.5 h-3.5 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
+            class="w-4 h-4 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
             aria-hidden="true"
           />
         </a>

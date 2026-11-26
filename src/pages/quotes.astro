@@ -43,7 +43,7 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
     <!-- Main Content -->
     <main
       id="main-scroll-container"
-      class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
+      class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
     >
       <!-- Top Navigation -->
       <TopNav />
@@ -53,12 +53,12 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
           <!-- Page Title -->
           <div class="mb-8">
             <h1
-              class="text-[18px] sm:text-[20px] font-medium tracking-tight mb-1.5"
+              class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug mb-1.5"
               style="color: var(--color-primary-text);"
             >
               {isBn ? "উক্তি ও দর্শন" : "Quotes"}
             </h1>
-            <p class="text-[14px]" style="color: var(--color-secondary-text);">
+            <p class="text-[15.5px] sm:text-[16px] leading-[1.7]" style="color: var(--color-secondary-text);">
               {isBn ? "জীবনদর্শন, প্রভাবশালী চিন্তাবিদ এবং যে উক্তিগুলো আমার কাজ ও চিন্তাধারাকে অনুপ্রাণিত করে।" : "Guiding principles, influential thinkers, and quotes that shape my craft and worldview."}
             </p>
           </div>

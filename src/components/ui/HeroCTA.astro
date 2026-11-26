@@ -14,7 +14,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px]">
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[15px]">
   {
     items.map((item) => {
       const isEmail = item.href.startsWith("mailto:");
@@ -35,14 +35,14 @@ const { items } = Astro.props;
             {!isEmail && (
               <Icon
                 name="lucide:arrow-up-right"
-                class="w-3.5 h-3.5 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE] cta-icon"
+                class="w-4 h-4 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE] cta-icon"
                 aria-hidden="true"
               />
             )}
             {isEmail && (
               <>
-                <Icon name="lucide:copy" size={12} class="opacity-60 cta-copy-icon" aria-hidden="true" />
-                <Icon name="lucide:check" size={12} class="text-[#2565EE] cta-check hidden" aria-hidden="true" />
+                <Icon name="lucide:copy" size={14} class="opacity-60 cta-copy-icon" aria-hidden="true" />
+                <Icon name="lucide:check" size={14} class="text-[#2565EE] cta-check hidden" aria-hidden="true" />
               </>
             )}
           </a>

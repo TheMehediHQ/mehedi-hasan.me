@@ -31,24 +31,24 @@ const { certificate, index = 0 } = Astro.props;
 
         <div class="min-w-0">
           <h3
-            class="text-[15px] font-medium inline-flex items-center gap-1 underline decoration-neutral-600/60 underline-offset-4 group-hover:decoration-[#2565EE] transition-colors"
+            class="text-[16px] sm:text-[16.5px] font-medium inline-flex items-center gap-1 underline decoration-neutral-600/60 underline-offset-4 group-hover:decoration-[#2565EE] transition-colors"
             style="color: var(--color-primary-text);"
           >
             <span class="truncate">{certificate.name}</span>
             <Icon
               name="lucide:arrow-up-right"
-              class="w-3.5 h-3.5 shrink-0 stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
+              class="w-4 h-4 shrink-0 stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
               aria-hidden="true"
             />
           </h3>
-          <p class="text-[13px]" style="color: var(--color-secondary-text);">
+          <p class="text-[13.5px] sm:text-[14px]" style="color: var(--color-secondary-text);">
             {certificate.issuer}
           </p>
         </div>
       </div>
 
       <div
-        class="text-[13px] shrink-0 tabular-nums pl-11 sm:pl-0"
+        class="text-[13.5px] sm:text-[14px] shrink-0 tabular-nums pl-11 sm:pl-0"
         style="color: var(--color-muted-text);"
       >
         {certificate.date}
@@ -56,7 +56,7 @@ const { certificate, index = 0 } = Astro.props;
     </div>
 
     {certificate.tags.length > 0 && (
-      <p class="text-[13px] pl-11 leading-relaxed" style="color: var(--color-muted-text);">
+      <p class="text-[13.5px] sm:text-[14px] pl-11 leading-relaxed" style="color: var(--color-muted-text);">
         {certificate.tags.join(" · ")}
       </p>
     )}

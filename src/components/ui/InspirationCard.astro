@@ -51,13 +51,13 @@ const typeLabel = isBn
 
       <!-- Mobile Author Info -->
       <div class="sm:hidden min-w-0 flex-1">
-        <h3 class="text-[15px] font-medium leading-snug" style="color: var(--color-primary-text);">
+        <h3 class="text-[16px] sm:text-[16.5px] font-medium leading-snug" style="color: var(--color-primary-text);">
           {item.author}
         </h3>
-        <p class="text-[13px]" style="color: var(--color-secondary-text);">
+        <p class="text-[13.5px]" style="color: var(--color-secondary-text);">
           {item.authorRole}
         </p>
-        <p class="text-[12px]" style="color: var(--color-muted-text);">
+        <p class="text-[13px]" style="color: var(--color-muted-text);">
           {item.sourceOrContext} · {typeLabel}
         </p>
       </div>
@@ -67,29 +67,29 @@ const typeLabel = isBn
     <div class="flex-1 min-w-0 w-full">
       <div class="hidden sm:flex items-baseline justify-between gap-3 mb-2">
         <div>
-          <h3 class="text-[15px] font-medium leading-snug" style="color: var(--color-primary-text);">
+          <h3 class="text-[16px] sm:text-[16.5px] font-medium leading-snug" style="color: var(--color-primary-text);">
             {item.author}
           </h3>
-          <p class="text-[13px]" style="color: var(--color-muted-text);">
+          <p class="text-[13.5px] sm:text-[14px]" style="color: var(--color-muted-text);">
             {item.authorRole} · {item.sourceOrContext}
           </p>
         </div>
 
-        <span class="text-[12px] shrink-0" style="color: var(--color-muted-text);">
+        <span class="text-[13px] shrink-0" style="color: var(--color-muted-text);">
           {typeLabel}
         </span>
       </div>
 
       <!-- Author Quote -->
       <blockquote
-        class="border-l-2 border-[#2565EE] pl-3.5 my-2 text-[15px] italic leading-[1.65]"
+        class="border-l-2 border-[#2565EE] pl-3.5 my-2 text-[15.5px] sm:text-[16px] italic leading-[1.7]"
         style="color: var(--color-primary-text);"
       >
         "{item.quote}"
       </blockquote>
 
       {item.tags.length > 0 && (
-        <p class="text-[13px] mt-2" style="color: var(--color-muted-text);">
+        <p class="text-[13.5px] sm:text-[14px] mt-2" style="color: var(--color-muted-text);">
           {item.tags.join(" · ")}
         </p>
       )}

@@ -57,7 +57,7 @@ const categoryMapBn: Record<string, string> = {
       <!-- Main Content -->
       <main
         id="main-scroll-container"
-        class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
+        class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
       >
         <!-- Top Navigation -->
         <TopNav />
@@ -67,12 +67,12 @@ const categoryMapBn: Record<string, string> = {
             <!-- Page Title -->
             <div class="mb-8">
               <h1
-                class="text-[18px] sm:text-[20px] font-medium tracking-tight leading-snug mb-1.5"
+                class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug mb-1.5"
                 style="color: var(--color-primary-text);"
               >
                 {t('blog.title')}
               </h1>
-              <p class="text-[14.5px] sm:text-[15px] leading-[1.65]" style="color: var(--color-secondary-text);">
+              <p class="text-[15.5px] sm:text-[16px] leading-[1.7]" style="color: var(--color-secondary-text);">
                 {t('blog.subtitle')}
               </p>
             </div>
@@ -166,7 +166,7 @@ const categoryMapBn: Record<string, string> = {
 
                     <!-- Content -->
                     <div class="flex-1 flex flex-col justify-center">
-                      <div class="flex items-center gap-2 mb-1.5 text-[13px]" style="color: var(--color-muted-text);">
+                      <div class="flex items-center gap-2 mb-1.5 text-[13.5px] sm:text-[14px]" style="color: var(--color-muted-text);">
                         <FormattedDate date={post.data.pubDate} />
                         <span aria-hidden="true">·</span>
                         <span>
@@ -175,21 +175,21 @@ const categoryMapBn: Record<string, string> = {
                       </div>
 
                       <h2
-                        class="text-[15px] font-medium mb-1.5 transition-colors duration-200"
+                        class="text-[16px] sm:text-[16.5px] font-medium mb-1.5 transition-colors duration-200"
                         style="color: var(--color-primary-text);"
                       >
                         {post.data.title}
                       </h2>
 
                       {post.data.description && (
-                        <p class="text-[14.5px] sm:text-[15px] leading-[1.65] line-clamp-2" style="color: var(--color-secondary-text);">
+                        <p class="text-[15.5px] sm:text-[16px] leading-[1.7] line-clamp-2" style="color: var(--color-secondary-text);">
                           {post.data.description}
                         </p>
                       )}
 
-                      <div class="mt-2.5 inline-flex items-center gap-1 text-[13px] text-[#2565EE] transition-colors duration-200">
+                      <div class="mt-2.5 inline-flex items-center gap-1 text-[13.5px] sm:text-[14px] text-[#2565EE] transition-colors duration-200">
                         {t('blog.readArticle')}
-                        <Icon name="lucide:arrow-right" class="w-3.5 h-3.5" aria-hidden="true" />
+                        <Icon name="lucide:arrow-right" class="w-4 h-4" aria-hidden="true" />
                       </div>
                     </div>
                   </div>

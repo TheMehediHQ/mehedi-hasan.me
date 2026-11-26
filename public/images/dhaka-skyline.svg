@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120" stop-opacity="0" />
+      <stop offset="35%" stop-color="#0F172A" stop-opacity="0.85" />
+      <stop offset="72%" stop-color="#0B1120" stop-opacity="1" />
+      <stop offset="100%" stop-color="#090D16" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="158" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#070B14" />
+    </linearGradient>
+    <linearGradient id="archGlow" x1="0" y1="78" x2="0" y2="158" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2565EE" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Night Sky Backdrop -->
+  <rect width="1440" height="220" fill="url(#skyGrad)" />
+
+  <!-- Subtle Stars -->
+  <g fill="#E2E8F0" opacity="0.35">
+    <circle cx="140" cy="48" r="1" />
+    <circle cx="290" cy="34" r="0.8" />
+    <circle cx="430" cy="56" r="1.1" />
+    <circle cx="615" cy="28" r="0.9" />
+    <circle cx="820" cy="44" r="1" />
+    <circle cx="990" cy="30" r="0.8" />
+    <circle cx="1160" cy="52" r="1.1" />
+    <circle cx="1320" cy="38" r="0.9" />
+  </g>
+
+  <!-- Distant Dhaka City Skyline Silhouettes -->
+  <g fill="#162032">
+    <rect x="0" y="128" width="48" height="32" />
+    <rect x="54" y="114" width="38" height="46" />
+    <rect x="98" y="122" width="52" height="38" />
+    <rect x="158" y="102" width="44" height="58" />
+    <rect x="210" y="118" width="60" height="42" />
+    <rect x="278" y="126" width="42" height="34" />
+    <rect x="330" y="108" width="36" height="52" />
+    <rect x="374" y="120" width="54" height="40" />
+
+    <rect x="980" y="116" width="48" height="44" />
+    <rect x="1036" y="98" width="42" height="62" />
+    <rect x="1086" y="114" width="58" height="46" />
+    <rect x="1152" y="124" width="40" height="36" />
+    <rect x="1200" y="106" width="50" height="54" />
+    <rect x="1258" y="120" width="64" height="40" />
+    <rect x="1330" y="112" width="46" height="48" />
+    <rect x="1384" y="126" width="56" height="34" />
+  </g>
+
+  <!-- Midground Buildings -->
+  <g fill="#1E293B">
+    <rect x="24" y="136" width="40" height="24" />
+    <rect x="120" y="128" width="46" height="32" />
+    <rect x="236" y="132" width="44" height="28" />
+    <rect x="1010" y="126" width="46" height="34" />
+    <rect x="1120" y="130" width="48" height="30" />
+    <rect x="1280" y="134" width="52" height="26" />
+  </g>
+
+  <!-- Warm Golden City Window Lights -->
+  <g fill="#FBBF24" opacity="0.65">
+    <rect x="64" y="122" width="2" height="3" />
+    <rect x="72" y="122" width="2" height="3" />
+    <rect x="64" y="130" width="2" height="3" />
+    <rect x="168" y="112" width="2.5" height="3" />
+    <rect x="176" y="112" width="2.5" height="3" />
+    <rect x="168" y="120" width="2.5" height="3" />
+    <rect x="184" y="120" width="2.5" height="3" />
+    <rect x="340" y="118" width="2" height="3" />
+    <rect x="348" y="126" width="2" height="3" />
+    <rect x="1046" y="108" width="2.5" height="3" />
+    <rect x="1054" y="108" width="2.5" height="3" />
+    <rect x="1046" y="116" width="2.5" height="3" />
+    <rect x="1062" y="116" width="2.5" height="3" />
+    <rect x="1212" y="116" width="2.5" height="3" />
+    <rect x="1222" y="124" width="2.5" height="3" />
+    <rect x="1342" y="122" width="2" height="3" />
+    <rect x="1352" y="122" width="2" height="3" />
+  </g>
+
+  <!-- Hatirjheel-Inspired Arch Bridge Silhouette -->
+  <!-- Bridge Deck -->
+  <rect x="0" y="146" width="1440" height="4" fill="#334155" />
+  <rect x="0" y="150" width="1440" height="8" fill="#1E293B" />
+
+  <!-- Main Arch Spans -->
+  <path d="M 410 146 Q 555 62 700 146" stroke="url(#archGlow)" stroke-width="5" fill="none" />
+  <path d="M 410 146 Q 555 62 700 146" stroke="#60A5FA" stroke-width="1.2" stroke-opacity="0.45" fill="none" />
+
+  <path d="M 700 146 Q 845 62 990 146" stroke="url(#archGlow)" stroke-width="5" fill="none" />
+  <path d="M 700 146 Q 845 62 990 146" stroke="#60A5FA" stroke-width="1.2" stroke-opacity="0.45" fill="none" />
+
+  <!-- Suspension Cables -->
+  <g stroke="#475569" stroke-width="1" opacity="0.65">
+    <line x1="460" y1="120" x2="460" y2="146" />
+    <line x1="495" y1="104" x2="495" y2="146" />
+    <line x1="530" y1="95" x2="530" y2="146" />
+    <line x1="555" y1="93" x2="555" y2="146" />
+    <line x1="580" y1="95" x2="580" y2="146" />
+    <line x1="615" y1="104" x2="615" y2="146" />
+    <line x1="650" y1="120" x2="650" y2="146" />
+
+    <line x1="750" y1="120" x2="750" y2="146" />
+    <line x1="785" y1="104" x2="785" y2="146" />
+    <line x1="820" y1="95" x2="820" y2="146" />
+    <line x1="845" y1="93" x2="845" y2="146" />
+    <line x1="870" y1="95" x2="870" y2="146" />
+    <line x1="905" y1="104" x2="905" y2="146" />
+    <line x1="940" y1="120" x2="940" y2="146" />
+  </g>
+
+  <!-- Bridge Pillars -->
+  <g fill="#0F172A">
+    <rect x="404" y="146" width="12" height="16" />
+    <rect x="694" y="142" width="12" height="20" />
+    <rect x="984" y="146" width="12" height="16" />
+  </g>
+
+  <!-- Warm Golden Bridge & Waterfront Lamps -->
+  <g fill="#FDE68A">
+    <circle cx="180" cy="144" r="1.4" opacity="0.7" />
+    <circle cx="280" cy="144" r="1.4" opacity="0.7" />
+    <circle cx="380" cy="144" r="1.4" opacity="0.7" />
+    <circle cx="480" cy="144" r="1.5" opacity="0.85" />
+    <circle cx="555" cy="144" r="1.5" opacity="0.85" />
+    <circle cx="630" cy="144" r="1.5" opacity="0.85" />
+    <circle cx="770" cy="144" r="1.5" opacity="0.85" />
+    <circle cx="845" cy="144" r="1.5" opacity="0.85" />
+    <circle cx="920" cy="144" r="1.5" opacity="0.85" />
+    <circle cx="1020" cy="144" r="1.4" opacity="0.7" />
+    <circle cx="1140" cy="144" r="1.4" opacity="0.7" />
+    <circle cx="1260" cy="144" r="1.4" opacity="0.7" />
+  </g>
+
+  <!-- Waterfront Surface -->
+  <rect x="0" y="158" width="1440" height="62" fill="url(#waterGrad)" />
+
+  <!-- Subtle Water Reflections -->
+  <g stroke-linecap="round" opacity="0.35">
+    <line x1="470" y1="172" x2="495" y2="172" stroke="#FBBF24" stroke-width="1.2" />
+    <line x1="542" y1="180" x2="570" y2="180" stroke="#FBBF24" stroke-width="1" />
+    <line x1="618" y1="170" x2="642" y2="170" stroke="#FBBF24" stroke-width="1.2" />
+    <line x1="758" y1="174" x2="784" y2="174" stroke="#FBBF24" stroke-width="1.2" />
+    <line x1="832" y1="184" x2="862" y2="184" stroke="#FBBF24" stroke-width="1" />
+    <line x1="908" y1="171" x2="932" y2="171" stroke="#FBBF24" stroke-width="1.2" />
+
+    <line x1="505" y1="192" x2="605" y2="192" stroke="#2565EE" stroke-width="1" opacity="0.5" />
+    <line x1="795" y1="192" x2="895" y2="192" stroke="#2565EE" stroke-width="1" opacity="0.5" />
+    <line x1="160" y1="178" x2="210" y2="178" stroke="#334155" stroke-width="1" />
+    <line x1="1120" y1="182" x2="1190" y2="182" stroke="#334155" stroke-width="1" />
+  </g>
+</svg>

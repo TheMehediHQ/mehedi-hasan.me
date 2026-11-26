@@ -21,6 +21,7 @@ export const ui = {
     "nav.quotes": "Quotes",
     "nav.media": "Media",
     "nav.more": "More",
+    "nav.explore": "Explore",
     "nav.menu": "Menu",
     "nav.close": "Close",
 
@@ -122,6 +123,7 @@ export const ui = {
     "nav.quotes": "উক্তি",
     "nav.media": "মিডিয়া",
     "nav.more": "আরও",
+    "nav.explore": "এক্সপ্লোর",
     "nav.menu": "মেনু",
     "nav.close": "বন্ধ",
 

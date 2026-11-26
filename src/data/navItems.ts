@@ -17,12 +17,6 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   {
-    id: "experience",
-    label: "Experience",
-    path: "#experience",
-    icon: "Briefcase",
-  },
-  {
     id: "projects",
     label: "Projects",
     path: "#projects",
@@ -35,8 +29,8 @@ export const navItems: NavItem[] = [
     icon: "BookOpen",
   },
   {
-    id: "more",
-    label: "More",
+    id: "explore",
+    label: "Explore",
     children: [
       {
         id: "certificates",
@@ -57,12 +51,6 @@ export const navItems: NavItem[] = [
         icon: "Film",
       },
     ],
-  },
-  {
-    id: "contact",
-    label: "Contact",
-    path: "#contact",
-    icon: "Mail",
   },
 ];
 

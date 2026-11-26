@@ -1,8 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import type { Project } from "@/types";
-import Button from "./Button.astro";
-import Badge from "./Badge.astro";
+import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   project: Project;
@@ -10,81 +9,93 @@ interface Props {
 }
 
 const { project, index = 0 } = Astro.props;
+const currentLocale = Astro.currentLocale ?? "en";
+const t = useTranslations(currentLocale);
 
-const cleanUrl = (url: string) =>
-  url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+const repoUrl = project.github || "https://github.com/TheMehediHQ";
+const primaryUrl = project.liveDemo || repoUrl;
 ---
 
-<div class="animate-on-scroll" style={`transition-delay: ${index * 0.08}s`}>
-  <article
-    tabindex="0"
-    class="group flex flex-col md:flex-row items-start gap-5 md:gap-6 lg:gap-8 transition-all duration-300"
-  >
-    <!-- IMAGE -->
-    <div
-      class="relative w-full max-w-[240px] sm:max-w-[260px] lg:max-w-[280px] aspect-[16/10] overflow-hidden rounded-xl flex-shrink-0 bg-[var(--color-hover)] border border-(--color-border) shadow-sm"
+<div class="animate-on-scroll" style={`transition-delay: ${index * 0.06}s`}>
+  <article class="group flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-5">
+    <!-- Left Content -->
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1.5">
+        <h3 class="text-[15px] font-medium tracking-tight">
+          <a
+            href={primaryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group/link inline-flex items-center gap-1 underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
+            style="color: var(--color-primary-text);"
+          >
+            <span>{project.title}</span>
+            <Icon
+              name="lucide:arrow-up-right"
+              class="w-3.5 h-3.5 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-[#2565EE]"
+              aria-hidden="true"
+            />
+          </a>
+        </h3>
+
+        {project.liveDemo && (
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group/repo inline-flex items-center gap-1 text-[12px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
+            style="color: var(--color-muted-text);"
+          >
+            <span>{t("project.github")}</span>
+            <Icon
+              name="lucide:arrow-up-right"
+              class="w-3.5 h-3.5 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover/repo:translate-x-0.5 group-hover/repo:-translate-y-0.5 group-hover/repo:text-[#2565EE]"
+              aria-hidden="true"
+            />
+          </a>
+        )}
+      </div>
+
+      <p
+        class="text-[14.5px] sm:text-[15px] leading-[1.65] line-clamp-2 mb-2"
+        style="color: var(--color-secondary-text);"
+      >
+        {project.description}
+      </p>
+
+      {project.technologies.length > 0 && (
+        <p class="text-[13px] leading-relaxed" style="color: var(--color-muted-text);">
+          {project.technologies.join(" · ")}
+        </p>
+      )}
+    </div>
+
+    <!-- Right Compact Thumbnail -->
+    <a
+      href={primaryUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabindex="-1"
+      aria-hidden="true"
+      class="w-28 h-20 sm:w-32 sm:h-20 shrink-0 rounded-md overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-[var(--color-surface)] block"
     >
       <img
         src={project.image}
         alt={project.title}
-        width={1600}
-        height={1000}
+        width={320}
+        height={200}
         loading="lazy"
-        class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        class="w-full h-full object-cover object-top transition-all duration-300 group-hover:scale-105 group-hover:brightness-105"
       />
-      <div class="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-transparent pointer-events-none"></div>
-    </div>
-
-    <!-- CONTENT -->
-    <div class="flex-1 flex flex-col justify-center">
-      <h3
-        class="text-base sm:text-lg font-semibold tracking-tight"
-        style="color: var(--color-primary-text);"
-      >
-        {project.title}
-      </h3>
-
-      <p class="mt-2 max-w-xl text-sm leading-6" style="color: var(--color-secondary-text);">
-        {project.description}
-      </p>
-
-      <div class="mt-4 flex flex-wrap gap-2">
-        {project.technologies.map((tech) => (
-          <Badge variant="default">{tech}</Badge>
-        ))}
-      </div>
-
-      <div class="mt-5 flex flex-wrap items-center gap-2.5">
-        {project.liveDemo && (
-          <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
-            <Button variant="primary" size="sm" class="gap-2 cursor-pointer">
-              {cleanUrl(project.liveDemo)}
-              <Icon name="lucide:arrow-up-right" size={15} />
-            </Button>
-          </a>
-        )}
-        {(project.github || "https://github.com/TheMehediHQ") && (
-          <a
-            href={project.github || "https://github.com/TheMehediHQ"}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant="secondary" size="sm" class="gap-2 cursor-pointer">
-              GitHub
-              <Icon name="lucide:arrow-up-right" size={15} />
-            </Button>
-          </a>
-        )}
-      </div>
-    </div>
+    </a>
   </article>
 </div>
 
 <style>
   .animate-on-scroll {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.45s ease, transform 0.45s ease;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
   }
   .animate-on-scroll.visible {
     opacity: 1;

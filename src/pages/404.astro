@@ -1,5 +1,7 @@
 ---
+import TopNav from "@/components/layout/TopNav.astro";
 import MobileFooter from "@/components/layout/MobileFooter.astro";
+import GradientFooter from "@/components/layout/GradientFooter.astro";
 import BaseHead from "../components/BaseHead.astro";
 import { Icon } from "astro-icon/components";
 import { useTranslations } from "@/i18n/ui";
@@ -19,60 +21,59 @@ const isBn = currentLocale === "bn";
   </head>
 
   <body>
-  <main class="min-h-screen flex flex-col px-6 sm:px-10 py-14">
-  <div
-    class="w-full max-w-3xl mx-auto flex-1 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-8 sm:gap-6"
-  >
-    <!-- Index -->
-    <div>
-      <a
-        href={isBn ? "/bn" : "/"}
-        class="group inline-flex items-center gap-1.5 text-sm transition-opacity hover:opacity-70"
-        style="color: var(--color-primary-text);"
-      >
-        <Icon
-          name="lucide:arrow-left"
-          class="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
-        />
-        <span>{t("404.index")}</span>
-      </a>
+    <div
+      id="portfolio-layout"
+      class="flex min-h-screen w-full flex-col"
+      style="background-color: var(--color-background);"
+    >
+      <TopNav />
+
+      <main class="flex-1">
+        <div class="mx-auto max-w-[640px] px-6 pt-16 sm:pt-24 pb-20">
+          <a
+            href={isBn ? "/bn" : "/"}
+            class="group inline-flex items-center gap-1.5 text-[13px] mb-6 underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
+            style="color: var(--color-muted-text);"
+          >
+            <Icon
+              name="lucide:arrow-left"
+              class="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+              aria-hidden="true"
+            />
+            <span>{t("404.index")}</span>
+          </a>
+
+          <h1
+            class="text-[18px] sm:text-[20px] font-medium tracking-tight mb-3"
+            style="color: var(--color-primary-text);"
+          >
+            {isBn ? "৪০৪ — " : "404 — "}{t("404.notFound")}
+          </h1>
+
+          <p
+            class="text-[14.5px] sm:text-[15px] leading-[1.65]"
+            style="color: var(--color-secondary-text);"
+          >
+            {t("404.message")}
+            <a
+              href={isBn ? "/bn#contact" : "/#contact"}
+              class="group inline-flex items-center gap-1 mx-1 underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
+              style="color: var(--color-primary-text);"
+            >
+              <span>{t("404.contactMe")}</span>
+              <Icon
+                name="lucide:arrow-up-right"
+                class="w-3.5 h-3.5 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
+                aria-hidden="true"
+              />
+            </a>
+            {isBn ? "করতে পারেন।" : "if you need help finding something."}
+          </p>
+        </div>
+      </main>
+
+      <MobileFooter />
+      <GradientFooter />
     </div>
-
-    <!-- 404 Content -->
-    <div>
-      <h1
-        class="text-base sm:text-[16px] font-semibold tracking-tight mb-7"
-        style="color: var(--color-primary-text);"
-      >
-        {isBn ? "৪০৪—" : "404—"}<span class="font-bold">{t("404.notFound")}</span>
-      </h1>
-
-      <p
-        class="max-w-xl text-sm sm:text-[16px] leading-6"
-        style="color: var(--color-secondary-text);"
-      >
-        {t("404.message")}
-        <a
-          href={isBn ? "/bn#contact" : "/#contact"}
-          class="group inline-flex items-center gap-1 mx-1 font-medium transition-opacity duration-200 hover:opacity-70"
-          style="color: var(--color-primary-text);"
-        >
-          {t("404.contactMe")}
-          <Icon
-            name="lucide:arrow-up-right"
-            class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </a>
-        {isBn ? "করতে পারেন।" : "if you need help finding something."}
-      </p>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <div class="w-full mt-auto">
-    <MobileFooter />
-  </div>
-</main>
-
   </body>
 </html>

@@ -1,23 +1,274 @@
-<footer class="w-full overflow-hidden select-none pointer-events-none shrink-0 pb-16 sm:pb-0" aria-hidden="true">
-  <!-- Light Mode Skyline -->
-  <img
-    src="/images/dhaka-skyline-light.svg"
-    alt=""
-    width="1440"
-    height="220"
-    loading="lazy"
-    class="block dark:hidden w-full max-h-[140px] sm:max-h-[180px] object-cover object-bottom"
-    style="mask-image: linear-gradient(to bottom, transparent 0%, black 35%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 35%);"
-  />
+<footer
+  class="relative w-full overflow-hidden select-none pointer-events-none shrink-0 mt-6 mb-0 pb-0"
+  aria-hidden="true"
+>
+  <div
+    class="w-full"
+    style="mask-image: linear-gradient(to bottom, transparent 0%, black 30%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%);"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1440 260"
+      fill="none"
+      preserveAspectRatio="xMidYMax meet"
+      class="w-full h-auto block"
+    >
+      <defs>
+        <!-- Light Mode Gradients -->
+        <linearGradient id="gb-sky-light" x1="0" y1="0" x2="0" y2="172" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FAFAFA" stop-opacity="0" />
+          <stop offset="40%" stop-color="#F1F5F4" stop-opacity="0.55" />
+          <stop offset="75%" stop-color="#E4ECEA" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#DAE5E2" stop-opacity="1" />
+        </linearGradient>
+        <radialGradient id="gb-sun-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.35" />
+          <stop offset="55%" stop-color="#94A3B8" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#94A3B8" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="gb-river-light" x1="0" y1="164" x2="0" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E2E8F0" />
+          <stop offset="40%" stop-color="#D4DEE9" />
+          <stop offset="100%" stop-color="#C4D2E0" />
+        </linearGradient>
 
-  <!-- Dark Mode Skyline -->
-  <img
-    src="/images/dhaka-skyline.svg"
-    alt=""
-    width="1440"
-    height="220"
-    loading="lazy"
-    class="hidden dark:block w-full max-h-[140px] sm:max-h-[180px] object-cover object-bottom"
-    style="mask-image: linear-gradient(to bottom, transparent 0%, black 35%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 35%);"
-  />
+        <!-- Dark Mode Gradients -->
+        <linearGradient id="gb-sky-dark" x1="0" y1="0" x2="0" y2="172" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#111111" stop-opacity="0" />
+          <stop offset="40%" stop-color="#131A29" stop-opacity="0.6" />
+          <stop offset="75%" stop-color="#162036" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#19253E" stop-opacity="1" />
+        </linearGradient>
+        <radialGradient id="gb-moon-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.45" />
+          <stop offset="50%" stop-color="#2565EE" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#2565EE" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="gb-river-dark" x1="0" y1="164" x2="0" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0F172A" />
+          <stop offset="40%" stop-color="#0B1221" />
+          <stop offset="100%" stop-color="#070B14" />
+        </linearGradient>
+
+        <!-- Warm Hut Lantern Glow -->
+        <radialGradient id="gb-hut-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.7" />
+          <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- 1. SKY BACKDROP -->
+      <rect width="1440" height="172" fill="url(#gb-sky-light)" class="block dark:hidden" />
+      <rect width="1440" height="172" fill="url(#gb-sky-dark)" class="hidden dark:block" />
+
+      <!-- Soft Cloud Wisps -->
+      <g class="fill-white/40 dark:fill-slate-700/30">
+        <ellipse cx="320" cy="68" rx="125" ry="10" />
+        <ellipse cx="620" cy="54" rx="150" ry="11" />
+        <ellipse cx="1120" cy="64" rx="135" ry="9" />
+      </g>
+
+      <!-- Celestial Body: Morning Sun (Light) / Crescent Moon (Dark) -->
+      <g class="block dark:hidden">
+        <circle cx="880" cy="74" r="68" fill="url(#gb-sun-halo)" />
+        <circle cx="880" cy="74" r="14" fill="#94A3B8" opacity="0.65" />
+      </g>
+      <g class="hidden dark:block">
+        <circle cx="880" cy="74" r="72" fill="url(#gb-moon-halo)" />
+        <path d="M886 60 A14 14 0 1 0 895 84 A11.2 11.2 0 1 1 886 60 Z" fill="#E2E8F0" opacity="0.95" />
+      </g>
+
+      <!-- 2. FAR HORIZON TREELINE (Depth Layer 1) -->
+      <path
+        d="M0 156 Q 90 144 180 150 Q 280 136 390 148 Q 520 142 640 155 Q 780 150 920 152 Q 1040 134 1160 142 Q 1300 132 1440 146 L 1440 172 L 0 172 Z"
+        class="fill-slate-300 dark:fill-slate-800"
+      />
+
+      <!-- Soft Horizon Mist Band -->
+      <rect x="0" y="140" width="1440" height="28" class="fill-white/35 dark:fill-slate-900/35" />
+
+      <!-- 3. MIDGROUND VILLAGE BANK & TREES (Depth Layer 2) -->
+      <path
+        d="M0 163 Q 140 149 290 162 L 1010 165 Q 1140 144 1265 148 Q 1360 142 1440 154 L 1440 172 L 0 172 Z"
+        class="fill-slate-400 dark:fill-[#161E2E]"
+      />
+
+      <!-- Dense Bamboo Groves (Bashjhar) -->
+      <g class="stroke-slate-500 fill-slate-500 dark:stroke-slate-700 dark:fill-slate-700" stroke-linecap="round">
+        <path d="M1044 162 Q 1034 118 1018 90" stroke-width="1.6" fill="none" />
+        <path d="M1054 162 Q 1052 114 1044 82" stroke-width="1.8" fill="none" />
+        <path d="M1066 162 Q 1072 118 1084 90" stroke-width="1.5" fill="none" />
+        <path d="M1078 162 Q 1090 122 1106 98" stroke-width="1.3" fill="none" />
+        <ellipse cx="1024" cy="94" rx="10" ry="3" transform="rotate(-24 1024 94)" opacity="0.7" />
+        <ellipse cx="1048" cy="86" rx="12" ry="3.2" transform="rotate(14 1048 86)" opacity="0.75" />
+        <ellipse cx="1084" cy="94" rx="11" ry="3" transform="rotate(28 1084 94)" opacity="0.7" />
+
+        <path d="M1354 158 Q 1346 116 1334 90" stroke-width="1.6" fill="none" />
+        <path d="M1366 158 Q 1368 112 1364 84" stroke-width="1.7" fill="none" />
+        <path d="M1378 158 Q 1388 118 1402 94" stroke-width="1.4" fill="none" />
+        <ellipse cx="1338" cy="94" rx="10" ry="3" transform="rotate(-20 1338 94)" opacity="0.7" />
+        <ellipse cx="1366" cy="88" rx="11" ry="3" transform="rotate(12 1366 88)" opacity="0.75" />
+      </g>
+
+      <!-- Tall Palm Trees (Taal Gach) -->
+      <g class="stroke-slate-600 fill-slate-600 dark:stroke-[#0B1120] dark:fill-[#0B1120]">
+        <path d="M1138 162 Q 1130 112 1144 62" stroke-width="4" fill="none" stroke-linecap="round" />
+        <path d="M1144 62 Q 1118 52 1108 66 Q 1126 60 1144 62 Z" />
+        <path d="M1144 62 Q 1126 42 1140 34 Q 1140 50 1144 62 Z" />
+        <path d="M1144 62 Q 1152 38 1168 42 Q 1154 52 1144 62 Z" />
+        <path d="M1144 62 Q 1170 50 1182 64 Q 1162 60 1144 62 Z" />
+        <path d="M1144 62 Q 1166 72 1170 86 Q 1156 72 1144 62 Z" />
+        <path d="M1144 62 Q 1122 72 1114 84 Q 1132 72 1144 62 Z" />
+
+        <path d="M1196 160 Q 1204 118 1194 78" stroke-width="3" fill="none" stroke-linecap="round" />
+        <path d="M1194 78 Q 1172 70 1164 82 Q 1180 78 1194 78 Z" />
+        <path d="M1194 78 Q 1190 58 1204 56 Q 1198 68 1194 78 Z" />
+        <path d="M1194 78 Q 1216 70 1224 82 Q 1208 78 1194 78 Z" />
+        <path d="M1194 78 Q 1212 86 1216 96 Q 1204 86 1194 78 Z" />
+
+        <path d="M1318 158 Q 1326 122 1316 88" stroke-width="2.6" fill="none" stroke-linecap="round" />
+        <path d="M1316 88 Q 1296 80 1290 92 Q 1304 88 1316 88 Z" />
+        <path d="M1316 88 Q 1314 70 1326 68 Q 1320 78 1316 88 Z" />
+        <path d="M1316 88 Q 1334 80 1340 92 Q 1326 88 1316 88 Z" />
+      </g>
+
+      <!-- Village Hut (Kureghor) -->
+      <g>
+        <ellipse cx="1234" cy="144" rx="26" ry="16" class="fill-slate-600 dark:fill-[#0B1120]" />
+        <ellipse cx="1302" cy="146" rx="22" ry="14" class="fill-slate-600 dark:fill-[#0B1120]" />
+
+        <!-- Hut Wall -->
+        <rect x="1248" y="144" width="46" height="17" class="fill-slate-500 dark:fill-slate-900" />
+        <rect x="1248" y="144" width="46" height="3.5" fill="#000000" opacity="0.25" />
+
+        <!-- Pitched Thatched Roof -->
+        <path
+          d="M1240 145 L1271 124 L1302 145 Q 1271 142 1240 145 Z"
+          class="fill-slate-700 dark:fill-slate-800"
+        />
+        <path
+          d="M1241 144.5 L1271 124.5 L1301 144.5"
+          class="stroke-slate-400 dark:stroke-slate-600"
+          stroke-width="0.9"
+          fill="none"
+          opacity="0.65"
+        />
+
+        <!-- Warm Window Glow (Dark Mode) -->
+        <g class="hidden dark:block">
+          <circle cx="1271" cy="153" r="18" fill="url(#gb-hut-glow)" />
+          <rect x="1267" y="150" width="7" height="6" rx="0.8" fill="#FBBF24" opacity="0.95" />
+        </g>
+      </g>
+
+      <!-- 4. CALM RIVER WATER SURFACE -->
+      <rect x="0" y="164" width="1440" height="96" fill="url(#gb-river-light)" class="block dark:hidden" />
+      <rect x="0" y="164" width="1440" height="96" fill="url(#gb-river-dark)" class="hidden dark:block" />
+
+      <!-- Soft Bank & Celestial Water Reflections -->
+      <ellipse cx="1220" cy="176" rx="135" ry="7" class="fill-slate-600/20 dark:fill-[#0B1120]/45" />
+      <ellipse cx="110" cy="178" rx="105" ry="6" class="fill-slate-600/20 dark:fill-[#0B1120]/45" />
+      <ellipse cx="1271" cy="175" rx="10" ry="3.5" fill="#FBBF24" class="hidden dark:block" opacity="0.28" />
+
+      <!-- Riverbank Grassy Shoreline -->
+      <path
+        d="M0 163 Q 115 159 236 168 Q 120 171 0 173 Z"
+        class="fill-slate-600 dark:fill-[#0B1120]"
+      />
+      <path
+        d="M1130 166 Q 1280 160 1440 164 L 1440 173 Q 1290 170 1130 169 Z"
+        class="fill-slate-600 dark:fill-[#0B1120]"
+        opacity="0.9"
+      />
+
+      <!-- 5. TRADITIONAL WOODEN BOAT (Nouka with Choi Canopy & Mooring Pole) -->
+      <g>
+        <!-- Water Contact Shadow -->
+        <ellipse cx="512" cy="192" rx="54" ry="3" fill="#000000" opacity="0.2" />
+
+        <!-- Mooring Pole (Logi) -->
+        <line x1="444" y1="146" x2="460" y2="196" class="stroke-slate-800 dark:stroke-slate-950" stroke-width="1.8" stroke-linecap="round" />
+
+        <!-- Curved Bamboo Canopy (Choi) -->
+        <path
+          d="M480 183 Q 486 161 512 161 Q 538 161 544 182 Z"
+          class="fill-slate-500 dark:fill-slate-800"
+        />
+        <path
+          d="M482 183 Q 486 172 492 170 L 490 183 Z"
+          fill="#000000"
+          opacity="0.28"
+        />
+        <path
+          d="M496 162 Q 495 172 496 183 M512 161 Q 512 172 512 184 M528 162 Q 529 172 528 183"
+          class="stroke-slate-700 dark:stroke-slate-950"
+          stroke-width="0.9"
+          opacity="0.5"
+          fill="none"
+        />
+
+        <!-- Boat Hull -->
+        <path
+          d="M450 180 Q 510 194 574 178 L 560 189 Q 510 199 462 189 Z"
+          class="fill-slate-700 dark:fill-[#060911]"
+        />
+        <path
+          d="M452 180.5 Q 510 193 572 178.5"
+          class="stroke-slate-400 dark:stroke-slate-600"
+          stroke-width="1"
+          fill="none"
+          opacity="0.6"
+        />
+      </g>
+
+      <!-- Fine Water Ripples & Shimmer -->
+      <g stroke-linecap="round">
+        <line x1="468" y1="199" x2="554" y2="199" class="stroke-slate-700 dark:stroke-slate-950" stroke-width="1.2" opacity="0.25" />
+        <line x1="484" y1="206" x2="538" y2="206" class="stroke-slate-700 dark:stroke-slate-950" stroke-width="0.9" opacity="0.18" />
+
+        <!-- #2565EE Moonlight / Sun Shimmer -->
+        <line x1="852" y1="174" x2="908" y2="174" stroke="#2565EE" stroke-width="1.5" opacity="0.55" />
+        <line x1="858" y1="181" x2="902" y2="181" stroke="#2565EE" stroke-width="1.3" opacity="0.45" />
+        <line x1="864" y1="188" x2="896" y2="188" stroke="#2565EE" stroke-width="1.1" opacity="0.35" />
+        <line x1="870" y1="195" x2="890" y2="195" stroke="#2565EE" stroke-width="0.9" opacity="0.25" />
+
+        <!-- Ambient Ripples -->
+        <line x1="250" y1="182" x2="325" y2="182" class="stroke-slate-400 dark:stroke-slate-700" stroke-width="0.8" opacity="0.45" />
+        <line x1="340" y1="204" x2="410" y2="204" class="stroke-slate-400 dark:stroke-slate-700" stroke-width="0.7" opacity="0.35" />
+        <line x1="635" y1="186" x2="715" y2="186" class="stroke-slate-400 dark:stroke-slate-700" stroke-width="0.8" opacity="0.4" />
+        <line x1="740" y1="208" x2="810" y2="208" class="stroke-slate-400 dark:stroke-slate-700" stroke-width="0.7" opacity="0.35" />
+        <line x1="990" y1="184" x2="1075" y2="184" class="stroke-slate-400 dark:stroke-slate-700" stroke-width="0.8" opacity="0.4" />
+        <line x1="1150" y1="198" x2="1230" y2="198" class="stroke-slate-400 dark:stroke-slate-700" stroke-width="0.8" opacity="0.4" />
+      </g>
+
+      <!-- 6. LEFT FOREGROUND: Banana Leaves (Kola Gach) & Kashful Reeds -->
+      <g>
+        <path d="M36 188 Q 34 150 42 122" stroke-width="3.6" class="stroke-slate-600 dark:stroke-[#0B1120]" fill="none" stroke-linecap="round" />
+        <path d="M42 124 Q 8 100 -10 120 Q 16 126 42 124 Z" class="fill-slate-500 dark:fill-[#131C2E]" />
+        <path d="M42 124 Q 56 84 94 96 Q 68 116 42 124 Z" class="fill-slate-500 dark:fill-[#131C2E]" />
+        <path d="M42 130 Q 82 114 112 136 Q 76 142 42 130 Z" class="fill-slate-600 dark:fill-[#0B1120]" />
+        <path d="M40 138 Q 4 134 -12 154 Q 18 152 40 138 Z" class="fill-slate-600 dark:fill-[#0B1120]" />
+        <path d="M42 124 Q 68 96 90 98 M42 130 Q 76 124 106 136" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="0.8" fill="none" opacity="0.5" />
+      </g>
+
+      <!-- Kashful Reeds -->
+      <g class="stroke-slate-500 dark:stroke-slate-700" stroke-width="1.2" stroke-linecap="round">
+        <path d="M104 176 Q 94 142 82 120" />
+        <path d="M116 176 Q 112 136 106 112" />
+        <path d="M128 176 Q 130 136 134 114" />
+        <path d="M144 176 Q 152 140 164 120" />
+        <path d="M162 176 Q 174 146 188 128" />
+        <path d="M180 176 Q 194 152 210 138" />
+      </g>
+      <g class="fill-white dark:fill-slate-200">
+        <ellipse cx="80" cy="116" rx="3.4" ry="8" transform="rotate(-22 80 116)" opacity="0.88" />
+        <ellipse cx="105" cy="108" rx="3.6" ry="9" transform="rotate(-8 105 108)" opacity="0.95" />
+        <ellipse cx="135" cy="110" rx="3.5" ry="8.5" transform="rotate(8 135 110)" opacity="0.92" />
+        <ellipse cx="166" cy="116" rx="3.4" ry="8" transform="rotate(20 166 116)" opacity="0.9" />
+        <ellipse cx="190" cy="124" rx="3" ry="7" transform="rotate(26 190 124)" opacity="0.85" />
+        <ellipse cx="212" cy="135" rx="2.8" ry="6" transform="rotate(32 212 135)" opacity="0.8" />
+      </g>
+    </svg>
+  </div>
 </footer>

@@ -84,11 +84,11 @@ const sectionIds = sections.map((section) => section.id);
       if (!section || !main) return;
 
       main.scrollTo({
-        top: section.offsetTop,
+        top: id === "home" ? 0 : section.offsetTop,
         behavior: "smooth",
       });
 
-      history.replaceState(null, "", `#${id}`);
+      history.replaceState(null, "", id === "home" ? window.location.pathname : `#${id}`);
     };
 
     /*

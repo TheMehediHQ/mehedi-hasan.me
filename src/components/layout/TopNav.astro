@@ -1,24 +1,29 @@
 ---
-import { Icon } from "astro-icon/components";
 import { navItems } from "../../data/navItems";
+import { personalInfo } from "../../data/personalInfo";
 import ThemeToggle from "../ThemeToggle.astro";
 import LanguageSwitcher from "../LanguageSwitcher.astro";
 import ScrollProgress from "../ui/ScrollProgress.astro";
 import { useTranslations } from "../../i18n/ui";
 
 const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
 const t = useTranslations(currentLocale);
 const pathname = Astro.url.pathname;
 const isHome = pathname === "/" || pathname === "/bn" || pathname === "/bn/";
+const homePath = isBn ? "/bn" : "/";
 
 function getLocalizedPath(path?: string, isExternal?: boolean) {
   if (!path || isExternal) return path ?? "/";
   if (path.startsWith("#")) {
     if (isHome) return path;
-    return currentLocale === "bn" ? `/bn${path}` : `/${path}`;
+    return isBn ? `/bn${path}` : `/${path}`;
+  }
+  if (path === "/") {
+    return homePath;
   }
   if (path.startsWith("/")) {
-    if (currentLocale === "bn") {
+    if (isBn) {
       return path.startsWith("/bn") ? path : `/bn${path}`;
     }
     return path;
@@ -32,112 +37,93 @@ function getLocalizedLabel(id: string, defaultLabel: string) {
   return translated || defaultLabel;
 }
 
-function isCurrentRoute(path?: string) {
+function isCurrentRoute(id: string, path?: string) {
+  if (id === "home") return isHome;
   if (!path || path.startsWith("#")) return false;
   const localized = getLocalizedPath(path);
   return pathname === localized || pathname.startsWith(`${localized}/`);
 }
+
+const displayName = isBn ? "মেহেদী হাসান" : personalInfo.name;
+const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনিয়ার" : personalInfo.title;
 ---
 
 <ScrollProgress />
 
 <header class="w-full">
-  <nav aria-label="Primary" class="mx-auto flex max-w-[640px] items-center justify-between gap-2 px-6 py-5 sm:py-6">
-    <!-- Brand -->
+  <div class="mx-auto max-w-[640px] px-6 pt-12 sm:pt-20 pb-6 sm:pb-8">
+    <!-- Identity Block (Avatar + Name) -->
     <a
-      href={currentLocale === "bn" ? "/bn" : "/"}
-      aria-current={isHome ? "page" : undefined}
-      class="text-[15.5px] font-medium tracking-tight truncate transition-opacity hover:opacity-75"
-      style="color: var(--color-primary-text);"
+      href={homePath}
+      class="inline-block rounded-xl focus:outline-none transition-opacity hover:opacity-90"
+      aria-label={displayName}
     >
-      mehedi-hasan.me
+      <img
+        src={personalInfo.profile}
+        alt={displayName}
+        width={48}
+        height={48}
+        loading="eager"
+        class="h-11 w-11 sm:h-12 sm:w-12 rounded-xl object-cover border border-[var(--color-border)]"
+      />
     </a>
 
-    <!-- Right Controls Wrapper -->
-    <div class="flex items-center gap-2 sm:gap-5 shrink-0">
-      <!-- Desktop / Tablet Nav Links -->
-      <div class="hidden items-center gap-4 sm:flex">
+    <div class="mt-3.5">
+      {isHome ? (
+        <h1
+          class="flex flex-wrap items-baseline gap-x-2 text-[20px] sm:text-[22px] font-medium tracking-tight leading-snug"
+          style="color: var(--color-primary-text);"
+        >
+          <span>{displayName}</span>
+          <span
+            class="text-[14.5px] sm:text-[15px] font-normal"
+            style="color: var(--color-muted-text);"
+          >
+            · {displayRole}
+          </span>
+        </h1>
+      ) : (
+        <a
+          href={homePath}
+          class="inline-flex flex-wrap items-baseline gap-x-2 text-[20px] sm:text-[22px] font-medium tracking-tight leading-snug transition-opacity hover:opacity-80"
+          style="color: var(--color-primary-text);"
+        >
+          <span>{displayName}</span>
+          <span
+            class="text-[14.5px] sm:text-[15px] font-normal"
+            style="color: var(--color-muted-text);"
+          >
+            · {displayRole}
+          </span>
+        </a>
+      )}
+    </div>
+
+    <!-- Flat Inline Nav + Utility Controls -->
+    <nav
+      aria-label="Primary"
+      class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+    >
+      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1">
         {
           navItems.map((item) => {
             const label = getLocalizedLabel(item.id, item.label);
-
-            if (item.children && item.children.length > 0) {
-              const isAnyChildActive = item.children.some((c) => isCurrentRoute(c.path));
-
-              return (
-                <div class="relative inline-block" id="desktop-explore-dropdown">
-                  <button
-                    type="button"
-                    id="desktop-explore-btn"
-                    class:list={[
-                      "nav-link inline-flex items-center gap-1 text-[14px] transition-colors duration-200 focus:outline-none cursor-pointer",
-                      isAnyChildActive && "active-parent",
-                    ]}
-                    style="color: var(--color-muted-text);"
-                    aria-expanded="false"
-                    aria-haspopup="true"
-                    aria-controls="desktop-explore-menu"
-                  >
-                    <span>{label}</span>
-                    <Icon
-                      name="lucide:chevron-down"
-                      id="desktop-explore-chevron"
-                      class="w-3 h-3 transition-transform duration-200"
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                  <div
-                    id="desktop-explore-menu"
-                    class="invisible absolute right-0 top-full z-50 mt-2 min-w-[180px] max-w-[calc(100vw-2rem)] rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md p-1.5 shadow-sm opacity-0 transition-all duration-150 pointer-events-none before:absolute before:-top-2.5 before:left-0 before:right-0 before:h-2.5 before:content-['']"
-                    role="menu"
-                    aria-orientation="vertical"
-                    aria-labelledby="desktop-explore-btn"
-                  >
-                    {item.children.map((child) => {
-                      const isExternal = !!child.href;
-                      const childPath = getLocalizedPath(child.path, isExternal);
-                      const isActive = isCurrentRoute(child.path);
-
-                      return (
-                        <a
-                          href={childPath}
-                          target={isExternal ? "_blank" : undefined}
-                          rel={isExternal ? "noopener noreferrer" : undefined}
-                          role="menuitem"
-                          aria-current={isActive ? "page" : undefined}
-                          class:list={[
-                            "group flex items-center justify-between rounded-md px-3 py-1.5 text-[14px] transition-colors",
-                            isActive
-                              ? "text-[#2565EE] font-medium bg-neutral-100/80 dark:bg-neutral-800/60"
-                              : "text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 hover:text-[#2565EE]",
-                          ]}
-                        >
-                          <span>{getLocalizedLabel(child.id, child.label)}</span>
-                          {isExternal && (
-                            <Icon
-                              name="lucide:arrow-up-right"
-                              class="w-3 h-3 text-neutral-400 group-hover:text-[#2565EE] transition-colors"
-                              aria-hidden="true"
-                            />
-                          )}
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            }
-
             const targetPath = getLocalizedPath(item.path, !!item.href);
-            const isActive = isCurrentRoute(item.path);
+            const isActive = isCurrentRoute(item.id, item.path);
+            const navSection =
+              item.id === "home" && isHome
+                ? "home"
+                : item.path.startsWith("#")
+                  ? item.id
+                  : undefined;
 
             return (
               <a
                 href={targetPath}
-                data-nav-section={item.path?.startsWith("#") ? item.id : undefined}
+                data-nav-section={navSection}
+                data-active={item.id === "home" && isHome ? "true" : undefined}
                 aria-current={isActive ? "page" : undefined}
-                class="nav-link text-[14px] transition-colors duration-200"
+                class="nav-link py-1 text-[14px] leading-none transition-colors duration-150"
                 style="color: var(--color-muted-text);"
               >
                 {label}
@@ -147,129 +133,13 @@ function isCurrentRoute(path?: string) {
         }
       </div>
 
-      <!-- Subtle Divider -->
-      <span class="hidden h-3 w-px sm:inline-block" style="background-color: var(--color-border);" aria-hidden="true"></span>
-
-      <!-- Utility Controls: RSS, LanguageSwitcher, ThemeToggle -->
-      <div class="flex items-center gap-1 sm:gap-2">
-        <a
-          href="/rss.xml"
-          class="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md text-neutral-500 dark:text-neutral-400 hover:text-[#2565EE] hover:bg-[var(--color-hover)] transition-colors"
-          aria-label="RSS feed"
-          title="RSS feed"
-        >
-          <Icon name="lucide:rss" class="w-4 h-4" aria-hidden="true" />
-        </a>
-
+      <div class="flex items-center gap-1.5 shrink-0">
         <LanguageSwitcher />
-
         <ThemeToggle />
       </div>
-
-      <!-- Mobile Menu Button -->
-      <button
-        id="hamburger-btn"
-        type="button"
-        class="min-h-[36px] inline-flex items-center px-1.5 text-[13.5px] transition-opacity hover:opacity-75 sm:hidden cursor-pointer"
-        style="color: var(--color-muted-text);"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu-overlay"
-        data-menu-text={t("nav.menu")}
-        data-close-text={t("nav.close")}
-      >
-        {t("nav.menu")}
-      </button>
-    </div>
-  </nav>
-</header>
-
-<!-- Mobile Menu Overlay -->
-<div
-  id="mobile-menu-overlay"
-  class="fixed inset-0 z-[60] hidden sm:hidden"
-  style="background-color: rgba(0, 0, 0, 0.45);"
->
-  <div class="mx-auto mt-16 max-w-[640px] px-6">
-    <div
-      class="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md p-2 shadow-sm"
-    >
-      <nav aria-label="Mobile" class="flex flex-col">
-        {
-          navItems.map((item) => {
-            const label = getLocalizedLabel(item.id, item.label);
-
-            if (item.children && item.children.length > 0) {
-              return (
-                <div class="flex flex-col">
-                  <button
-                    type="button"
-                    id="mobile-explore-btn"
-                    class="mobile-nav-link flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-[14px] transition-colors text-left cursor-pointer"
-                    style="color: var(--color-secondary-text);"
-                    aria-expanded="false"
-                    aria-controls="mobile-explore-menu"
-                  >
-                    <span>{label}</span>
-                    <Icon
-                      name="lucide:chevron-down"
-                      id="mobile-explore-chevron"
-                      class="w-3.5 h-3.5 transition-transform duration-200"
-                      aria-hidden="true"
-                    />
-                  </button>
-                  <div
-                    id="mobile-explore-menu"
-                    class="hidden flex-col pl-3 pb-1 space-y-0.5"
-                  >
-                    {item.children.map((child) => {
-                      const isExternal = !!child.href;
-                      const childPath = getLocalizedPath(child.path, isExternal);
-                      const isActive = isCurrentRoute(child.path);
-
-                      return (
-                        <a
-                          href={childPath}
-                          target={isExternal ? "_blank" : undefined}
-                          rel={isExternal ? "noopener noreferrer" : undefined}
-                          aria-current={isActive ? "page" : undefined}
-                          class:list={[
-                            "mobile-nav-link flex items-center justify-between rounded-lg px-3 py-2 text-[13.5px] transition-colors",
-                            isActive ? "text-[#2565EE] font-medium" : "text-neutral-600 dark:text-neutral-300",
-                          ]}
-                        >
-                          <span>{getLocalizedLabel(child.id, child.label)}</span>
-                          {isExternal && (
-                            <Icon name="lucide:arrow-up-right" class="w-3 h-3 text-neutral-400" aria-hidden="true" />
-                          )}
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            }
-
-            const targetPath = getLocalizedPath(item.path, !!item.href);
-            const isActive = isCurrentRoute(item.path);
-
-            return (
-              <a
-                href={targetPath}
-                data-nav-section={item.path?.startsWith("#") ? item.id : undefined}
-                aria-current={isActive ? "page" : undefined}
-                class="mobile-nav-link rounded-lg px-3 py-2.5 text-[14px] transition-colors"
-                style="color: var(--color-secondary-text);"
-              >
-                {label}
-              </a>
-            );
-          })
-        }
-      </nav>
-    </div>
+    </nav>
   </div>
-</div>
+</header>
 
 <style>
   .nav-link:hover {
@@ -277,144 +147,8 @@ function isCurrentRoute(path?: string) {
   }
 
   .nav-link[data-active="true"],
-  .nav-link[aria-current="page"],
-  .nav-link.active-parent {
+  .nav-link[aria-current="page"]:not([data-active="false"]) {
     color: var(--color-primary-text) !important;
-    text-decoration: underline;
-    text-decoration-color: #2565EE;
-    text-underline-offset: 5px;
-  }
-
-  .mobile-nav-link:hover {
-    background-color: var(--color-hover);
-    color: #2565EE !important;
-  }
-
-  #desktop-explore-menu.open {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
+    font-weight: 500;
   }
 </style>
-
-<script>
-  function setupNav() {
-    const hamburgerBtn = document.getElementById("hamburger-btn");
-    const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
-    const mobileExploreBtn = document.getElementById("mobile-explore-btn");
-    const mobileExploreMenu = document.getElementById("mobile-explore-menu");
-    const mobileExploreChevron = document.getElementById("mobile-explore-chevron");
-
-    function closeMobileMenu() {
-      if (mobileMenuOverlay && hamburgerBtn) {
-        mobileMenuOverlay.classList.add("hidden");
-        hamburgerBtn.setAttribute("aria-expanded", "false");
-        hamburgerBtn.textContent = hamburgerBtn.getAttribute("data-menu-text") || "Menu";
-        if (mobileExploreMenu && !mobileExploreMenu.classList.contains("hidden")) {
-          mobileExploreMenu.classList.add("hidden");
-          mobileExploreMenu.classList.remove("flex");
-          mobileExploreBtn?.setAttribute("aria-expanded", "false");
-          mobileExploreChevron?.classList.remove("rotate-180");
-        }
-      }
-    }
-
-    if (hamburgerBtn && mobileMenuOverlay) {
-      hamburgerBtn.addEventListener("click", () => {
-        const isHidden = mobileMenuOverlay.classList.contains("hidden");
-        if (isHidden) {
-          mobileMenuOverlay.classList.remove("hidden");
-          hamburgerBtn.setAttribute("aria-expanded", "true");
-          hamburgerBtn.textContent = hamburgerBtn.getAttribute("data-close-text") || "Close";
-        } else {
-          closeMobileMenu();
-        }
-      });
-
-      mobileMenuOverlay.addEventListener("click", (e) => {
-        if (e.target === mobileMenuOverlay) {
-          closeMobileMenu();
-        }
-      });
-
-      mobileMenuOverlay.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          closeMobileMenu();
-        });
-      });
-    }
-
-    if (mobileExploreBtn && mobileExploreMenu) {
-      mobileExploreBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isHidden = mobileExploreMenu.classList.contains("hidden");
-        mobileExploreMenu.classList.toggle("hidden", !isHidden);
-        mobileExploreMenu.classList.toggle("flex", isHidden);
-        mobileExploreBtn.setAttribute("aria-expanded", String(isHidden));
-        mobileExploreChevron?.classList.toggle("rotate-180", isHidden);
-      });
-    }
-
-    // Desktop Explore dropdown
-    const desktopDropdown = document.getElementById("desktop-explore-dropdown");
-    const desktopBtn = document.getElementById("desktop-explore-btn");
-    const desktopMenu = document.getElementById("desktop-explore-menu");
-    const desktopChevron = document.getElementById("desktop-explore-chevron");
-
-    if (desktopDropdown && desktopBtn && desktopMenu) {
-      let closeTimer: ReturnType<typeof setTimeout> | null = null;
-
-      const openMenu = () => {
-        if (closeTimer) {
-          clearTimeout(closeTimer);
-          closeTimer = null;
-        }
-        desktopMenu.classList.add("open");
-        desktopBtn.setAttribute("aria-expanded", "true");
-        desktopChevron?.classList.add("rotate-180");
-      };
-
-      const closeMenu = () => {
-        desktopMenu.classList.remove("open");
-        desktopBtn.setAttribute("aria-expanded", "false");
-        desktopChevron?.classList.remove("rotate-180");
-      };
-
-      desktopDropdown.addEventListener("mouseenter", openMenu);
-      desktopDropdown.addEventListener("mouseleave", () => {
-        closeTimer = setTimeout(closeMenu, 140);
-      });
-
-      desktopBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (desktopMenu.classList.contains("open")) {
-          closeMenu();
-        } else {
-          openMenu();
-        }
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!desktopDropdown.contains(e.target as Node)) {
-          closeMenu();
-        }
-      });
-
-      desktopDropdown.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closeMenu();
-          desktopBtn.focus();
-        }
-      });
-
-      desktopMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          closeMenu();
-        });
-      });
-    }
-  }
-
-  setupNav();
-  document.addEventListener("astro:page-load", setupNav);
-</script>

@@ -10,38 +10,12 @@ const isBn = currentLocale === "bn";
 <section
   id="home"
   data-home-section
-  class="mx-auto max-w-[640px] px-6 pt-16 sm:pt-24 pb-12"
+  class="mx-auto max-w-[640px] px-6 pt-2 sm:pt-4 pb-12"
 >
-  <!-- Compact Editorial Identity Block -->
-  <div class="home-animate mb-8 flex items-center gap-4" data-delay="0.05s">
-    <img
-      src={personalInfo.profile}
-      alt={personalInfo.name}
-      width={56}
-      height={56}
-      loading="eager"
-      class="h-14 w-14 shrink-0 rounded-xl object-cover border border-[var(--color-border)]"
-    />
-    <div>
-      <h1
-        class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug"
-        style="color: var(--color-primary-text);"
-      >
-        {isBn ? "মেহেদী হাসান" : personalInfo.name}
-      </h1>
-      <p
-        class="text-[15.5px] sm:text-[16px] leading-snug"
-        style="color: var(--color-muted-text);"
-      >
-        {isBn ? "সফটওয়্যার ইঞ্জিনিয়ার" : personalInfo.title}
-      </p>
-    </div>
-  </div>
-
   <!-- Bio Paragraphs -->
   <div
     class="home-animate mb-7 space-y-4 text-[15.5px] sm:text-[16px] leading-[1.7]"
-    data-delay="0.12s"
+    data-delay="0.05s"
     style="color: var(--color-secondary-text);"
   >
     <p>
@@ -76,7 +50,7 @@ const isBn = currentLocale === "bn";
   </div>
 
   <!-- Inline Editorial Links -->
-  <div class="home-animate" data-delay="0.18s">
+  <div class="home-animate" data-delay="0.12s">
     <HeroCTA
       items={[
         {

@@ -254,12 +254,12 @@ const suggestedPrompts = isBn
       wrapper.style.borderColor = "var(--color-accent)";
 
       const label = document.createElement("p");
-      label.className = "text-[11px] font-semibold uppercase tracking-wider mb-0.5";
+      label.className = "text-xs font-semibold uppercase tracking-wider mb-0.5";
       label.style.color = "var(--color-muted-text)";
       label.textContent = isBn ? "আপনার প্রশ্ন" : "You";
 
       const text = document.createElement("p");
-      text.className = "text-[14.5px] font-medium leading-[1.6]";
+      text.className = "text-[15px] font-medium leading-[1.6]";
       text.style.color = "var(--color-primary-text)";
       text.textContent = msg.content;
 
@@ -276,7 +276,7 @@ const suggestedPrompts = isBn
       `;
 
       const body = document.createElement("div");
-      body.className = "text-[14.5px] leading-[1.65]";
+      body.className = "text-[15px] leading-[1.68]";
       body.style.color = "var(--color-secondary-text)";
       body.innerHTML = formatMarkdown(msg.content);
 
@@ -353,7 +353,7 @@ const suggestedPrompts = isBn
     `;
 
     const body = document.createElement("div");
-    body.className = "text-[14.5px] leading-[1.65]";
+    body.className = "text-[15px] leading-[1.68]";
     body.style.color = "var(--color-secondary-text)";
 
     wrapper.appendChild(header);

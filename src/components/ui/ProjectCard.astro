@@ -20,19 +20,19 @@ const primaryUrl = project.liveDemo || repoUrl;
   <article class="group flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-5">
     <!-- Left Content -->
     <div class="flex-1 min-w-0">
-      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1.5">
-        <h3 class="text-[17px] sm:text-[18px] font-medium tracking-tight">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 sm:gap-y-1 mb-1.5">
+        <h3 class="text-[17px] sm:text-[18px] font-medium tracking-tight min-w-0">
           <a
             href={primaryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group/link inline-flex items-center gap-1 underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
+            class="group/link inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
             style="color: var(--color-primary-text);"
           >
             <span>{project.title}</span>
             <Icon
               name="lucide:arrow-up-right"
-              class="w-4 h-4 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-[#2565EE]"
+              class="w-4 h-4 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-[#2565EE] shrink-0"
               aria-hidden="true"
             />
           </a>
@@ -43,7 +43,7 @@ const primaryUrl = project.liveDemo || repoUrl;
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group/repo inline-flex items-center gap-1 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
+            class="group/repo inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
             style="color: var(--color-muted-text);"
           >
             <span>{t("project.github")}</span>

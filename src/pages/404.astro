@@ -22,16 +22,16 @@ const isBn = currentLocale === "bn";
   <body>
     <div
       id="portfolio-layout"
-      class="flex min-h-screen w-full flex-col"
+      class="flex min-h-dvh w-full flex-col"
       style="background-color: var(--color-background);"
     >
       <TopNav />
 
-      <main class="flex-1">
+      <main class="flex-1 min-w-0">
         <div class="mx-auto max-w-[640px] px-6 pt-2 sm:pt-4 pb-20">
           <a
             href={isBn ? "/bn" : "/"}
-            class="group inline-flex items-center gap-1.5 text-[15px] mb-6 underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
+            class="group inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-[15px] mb-4 sm:mb-6 underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
             style="color: var(--color-muted-text);"
           >
             <Icon
@@ -56,13 +56,12 @@ const isBn = currentLocale === "bn";
             {t("404.message")}
             <a
               href={isBn ? "/bn#contact" : "/#contact"}
-              class="group inline-flex items-center gap-1 mx-1 underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
+              class="group inline mx-1 underline decoration-neutral-600 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
               style="color: var(--color-primary-text);"
             >
-              <span>{t("404.contactMe")}</span>
-              <Icon
+              <span>{t("404.contactMe")}</span><Icon
                 name="lucide:arrow-up-right"
-                class="w-4 h-4 inline-block stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
+                class="w-4 h-4 inline-block ml-0.5 align-text-bottom stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
                 aria-hidden="true"
               />
             </a>

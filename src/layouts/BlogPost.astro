@@ -27,23 +27,23 @@ const t = useTranslations(currentLocale);
   <body>
     <div
       id="portfolio-layout"
-      class="flex h-screen w-full overflow-hidden"
+      class="flex h-dvh w-full overflow-hidden"
       style="background-color: var(--color-background);"
     >
       <!-- Main Content -->
       <main
         id="main-scroll-container"
-        class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
+        class="flex-1 min-w-0 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
       >
         <!-- Top Navigation -->
         <TopNav />
 
-        <article>
+        <article class="min-w-0">
           <div class="mx-auto max-w-[640px] px-6 pt-2 sm:pt-4 pb-20">
             <!-- Back Link -->
             <a
               href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-              class="inline-flex items-center gap-1.5 text-[14px] mb-6 underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
+              class="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-[14px] mb-4 sm:mb-6 underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
               style="color: var(--color-muted-text);"
             >
               <Icon name="lucide:arrow-left" class="w-3.5 h-3.5" aria-hidden="true" />
@@ -100,7 +100,7 @@ const t = useTranslations(currentLocale);
             )}
 
             <!-- Post Content -->
-            <div class="blog-prose break-words text-[16px] sm:text-[17px] leading-[1.7] text-neutral-600 dark:text-neutral-400">
+            <div class="blog-prose min-w-0 max-w-full break-words text-[16px] sm:text-[17px] leading-[1.7] text-neutral-600 dark:text-neutral-400">
               <slot />
             </div>
 
@@ -116,7 +116,7 @@ const t = useTranslations(currentLocale);
             >
               <a
                 href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-                class="inline-flex items-center gap-1.5 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
+                class="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
                 style="color: var(--color-primary-text);"
               >
                 <Icon name="lucide:arrow-left" class="w-3.5 h-3.5" aria-hidden="true" />
@@ -126,7 +126,7 @@ const t = useTranslations(currentLocale);
               <button
                 id="back-to-top"
                 type="button"
-                class="inline-flex items-center gap-1.5 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors cursor-pointer"
+                class="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors cursor-pointer"
                 style="color: var(--color-primary-text);"
                 aria-label="Back to top"
               >
@@ -238,12 +238,13 @@ const t = useTranslations(currentLocale);
     background-color: var(--color-hover);
     border: 1px solid var(--color-border);
     border-radius: 6px;
-    padding: 0.2em 0.55em;
+    padding: 0.15em 0.45em;
     margin: 0 0.1em;
     font-size: 0.875em;
     color: var(--color-primary-text);
     font-family: 'JetBrains Mono', 'Fira Code', Menlo, monospace;
-    white-space: nowrap;
+    white-space: break-spaces;
+    overflow-wrap: anywhere;
   }
 
   /* 🔹 কোড ব্লক (pre) */
@@ -251,10 +252,17 @@ const t = useTranslations(currentLocale);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 12px;
-    padding: 1.5em 1.75em;
+    padding: 1em 1.15em;
     margin: 1.75em 0;
+    max-width: 100%;
     overflow-x: auto;
     line-height: 1.7;
+  }
+
+  @media (min-width: 640px) {
+    .blog-prose :global(pre) {
+      padding: 1.35em 1.5em;
+    }
   }
 
   .blog-prose :global(pre code) {
@@ -284,7 +292,12 @@ const t = useTranslations(currentLocale);
   }
 
   .blog-prose :global(table) {
-    width: 100%;
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border-collapse: collapse;
     margin: 1.75em 0;
     line-height: 1.6;

@@ -56,7 +56,7 @@ const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনি
       <!-- Avatar -->
       <a
         href={homePath}
-        class="col-start-1 row-start-1 justify-self-start inline-block rounded-xl focus:outline-none transition-opacity hover:opacity-90"
+        class="col-start-1 row-start-1 justify-self-start inline-flex items-center rounded-xl focus:outline-none transition-opacity hover:opacity-90"
         aria-label={displayName}
       >
         <img
@@ -70,7 +70,7 @@ const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনি
       </a>
 
       <!-- Name & Role -->
-      <div class="col-span-2 row-start-2 mt-3.5">
+      <div class="col-span-2 row-start-2 mt-3.5 min-w-0">
         {isHome ? (
           <h1
             class="flex flex-wrap items-baseline gap-x-2 text-[21px] sm:text-[23px] font-medium tracking-tight leading-snug"
@@ -87,7 +87,7 @@ const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনি
         ) : (
           <a
             href={homePath}
-            class="inline-flex flex-wrap items-baseline gap-x-2 text-[21px] sm:text-[23px] font-medium tracking-tight leading-snug transition-opacity hover:opacity-80"
+            class="inline-flex min-h-[44px] sm:min-h-0 flex-wrap items-baseline gap-x-2 py-1 sm:py-0 text-[21px] sm:text-[23px] font-medium tracking-tight leading-snug transition-opacity hover:opacity-80"
             style="color: var(--color-primary-text);"
           >
             <span>{displayName}</span>
@@ -101,15 +101,12 @@ const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনি
         )}
       </div>
 
-      <!-- Flat Inline Nav Links (Full-width row on mobile, left side of row 3 on sm+) -->
+      <!-- Flat Inline Nav Links (Wraps cleanly on small mobile, single row on sm+) -->
       <nav
         aria-label="Primary"
-        class="col-span-2 sm:col-span-1 row-start-3 mt-3 min-w-0"
+        class="col-span-2 sm:col-span-1 row-start-3 mt-2 sm:mt-3 min-w-0"
       >
-        <div
-          id="primary-nav-scroll"
-          class="nav-scroll flex items-center gap-x-4 sm:gap-x-5 overflow-x-auto whitespace-nowrap py-0.5"
-        >
+        <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-0">
           {
             navItems.map((item) => {
               const label = getLocalizedLabel(item.id, item.label);
@@ -128,7 +125,7 @@ const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনি
                   data-nav-section={navSection}
                   data-active={item.id === "home" && isHome ? "true" : undefined}
                   aria-current={isActive ? "page" : undefined}
-                  class="nav-link shrink-0 py-1.5 text-[14px] sm:text-[15px] leading-none transition-colors duration-150"
+                  class="nav-link inline-flex items-center min-h-[44px] sm:min-h-[36px] text-[14px] sm:text-[15px] leading-none transition-colors duration-150"
                   style="color: var(--color-muted-text);"
                 >
                   {label}
@@ -140,7 +137,7 @@ const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনি
       </nav>
 
       <!-- Utility Controls (Top-right beside avatar on mobile, right of nav row on sm+) -->
-      <div class="col-start-2 row-start-1 sm:row-start-3 sm:mt-3 justify-self-end flex items-center gap-1.5 shrink-0">
+      <div class="col-start-2 row-start-1 sm:row-start-3 sm:mt-3 justify-self-end flex items-center gap-1 sm:gap-1.5 shrink-0">
         <LanguageSwitcher />
         <ThemeToggle />
       </div>
@@ -149,15 +146,6 @@ const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনি
 </header>
 
 <style>
-  .nav-scroll {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .nav-scroll::-webkit-scrollbar {
-    display: none;
-  }
-
   .nav-link:hover {
     color: var(--color-primary-text) !important;
   }
@@ -168,20 +156,3 @@ const displayRole = isBn ? "সফটওয়্যার ইঞ্জিনি
     font-weight: 500;
   }
 </style>
-
-<script>
-  function scrollActiveNavIntoView() {
-    const navContainer = document.getElementById("primary-nav-scroll");
-    if (!navContainer) return;
-
-    const activeLink = navContainer.querySelector<HTMLElement>(
-      '.nav-link[aria-current="page"], .nav-link[data-active="true"]'
-    );
-    if (activeLink && navContainer.scrollWidth > navContainer.clientWidth) {
-      activeLink.scrollIntoView({ inline: "center", block: "nearest" });
-    }
-  }
-
-  scrollActiveNavIntoView();
-  document.addEventListener("astro:page-load", scrollActiveNavIntoView);
-</script>

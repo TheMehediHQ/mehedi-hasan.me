@@ -35,7 +35,7 @@ const suggestedPrompts = isBn
     aria-label={isBn ? "এআই পোর্টফোলিও অ্যাসিস্ট্যান্ট খুলুন" : "Open AI Portfolio Assistant"}
     aria-expanded="false"
     aria-controls="chatbot-panel"
-    class="group fixed bottom-6 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium tracking-tight cursor-pointer backdrop-blur-md border-[0.5px] border-[var(--color-border)]/60 hover:border-[#3A82F6]/50 hover:bg-[#3A82F6]/[0.04] transition-all duration-300 ease-out active:scale-[0.98]"
+    class="group fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium tracking-tight cursor-pointer backdrop-blur-md border-[0.5px] border-[var(--color-border)]/60 hover:border-[#3A82F6]/50 hover:bg-[#3A82F6]/[0.04] transition-[border-color,background-color,opacity,transform] duration-300 ease-out active:scale-[0.98]"
     style="
       background-color: var(--color-surface);
       color: var(--color-primary-text);
@@ -62,7 +62,7 @@ const suggestedPrompts = isBn
     aria-modal="true"
     aria-labelledby="chatbot-title"
     class="fixed z-50 opacity-0 pointer-events-none scale-95 transition-all duration-200 ease-out flex flex-col overflow-hidden border rounded-2xl shadow-2xl backdrop-blur-xl
-           inset-x-3 bottom-6 top-16 sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[400px] sm:h-[560px]"
+           inset-x-3 bottom-3 top-3 max-h-[calc(100dvh-1.5rem)] max-w-[calc(100vw-1.5rem)] sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[400px] sm:h-[min(560px,calc(100dvh-3rem))]"
     style="
       background-color: var(--color-background);
       border-color: var(--color-border);
@@ -102,7 +102,7 @@ const suggestedPrompts = isBn
           type="button"
           aria-label={isBn ? "নতুন কথোপকথন শুরু করুন" : "Restart conversation"}
           title={isBn ? "নতুন কথোপকথন শুরু করুন" : "Restart conversation"}
-          class="p-1.5 rounded-lg opacity-60 hover:opacity-100 hover:bg-[var(--color-hover)] transition-all cursor-pointer"
+          class="flex min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] items-center justify-center rounded-lg opacity-60 hover:opacity-100 hover:bg-[var(--color-hover)] transition-all cursor-pointer"
           style="color: var(--color-secondary-text);"
         >
           <Icon name="lucide:rotate-ccw" size={15} />
@@ -114,7 +114,7 @@ const suggestedPrompts = isBn
           type="button"
           aria-label={isBn ? "বন্ধ করুন" : "Close Assistant"}
           title={isBn ? "বন্ধ করুন (Esc)" : "Close (Esc)"}
-          class="p-1.5 rounded-lg opacity-60 hover:opacity-100 hover:bg-[var(--color-hover)] transition-all cursor-pointer"
+          class="flex min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] items-center justify-center rounded-lg opacity-60 hover:opacity-100 hover:bg-[var(--color-hover)] transition-all cursor-pointer"
           style="color: var(--color-secondary-text);"
         >
           <Icon name="lucide:x" size={17} />
@@ -151,7 +151,7 @@ const suggestedPrompts = isBn
               <button
                 type="button"
                 data-quick-prompt={prompt}
-                class="quick-prompt-btn px-2.5 py-1 rounded-full text-[12px] font-medium border transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer text-left"
+                class="quick-prompt-btn inline-flex min-h-[44px] sm:min-h-0 items-center px-3 py-2 sm:px-2.5 sm:py-1 rounded-full text-[12px] font-medium border transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer text-left"
                 style="
                   border-color: var(--color-border);
                   background-color: var(--color-surface);
@@ -199,7 +199,7 @@ const suggestedPrompts = isBn
           maxlength="500"
           autocomplete="off"
           placeholder={t("chatbot.placeholder")}
-          class="flex-1 h-10 px-3.5 pr-10 rounded-xl border text-xs sm:text-sm bg-transparent placeholder:opacity-50 focus:outline-none transition-colors"
+          class="flex-1 h-11 sm:h-10 px-3.5 pr-12 sm:pr-10 rounded-xl border text-xs sm:text-sm bg-transparent placeholder:opacity-50 focus:outline-none transition-colors"
           style="
             border-color: var(--color-border);
             color: var(--color-primary-text);
@@ -210,7 +210,7 @@ const suggestedPrompts = isBn
           type="submit"
           aria-label={isBn ? "বার্তা পাঠান" : "Send Message"}
           disabled
-          class="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer hover:bg-[var(--color-hover)]"
+          class="absolute right-0.5 sm:right-1.5 top-1/2 -translate-y-1/2 flex min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] items-center justify-center rounded-lg transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer hover:bg-[var(--color-hover)]"
           style="color: var(--color-accent);"
         >
           <Icon name="lucide:send" size={16} />

@@ -89,7 +89,7 @@ const suggestedPrompts = isBn
           <h2 id="chatbot-title" class="text-xs sm:text-sm font-semibold truncate leading-tight" style="color: var(--color-primary-text);">
             {t("chatbot.title")}
           </h2>
-          <p class="text-[10px] sm:text-[11px] truncate opacity-70" style="color: var(--color-muted-text);">
+          <p class="text-[11px] sm:text-[12px] truncate opacity-70" style="color: var(--color-muted-text);">
             {t("chatbot.grounded")}
           </p>
         </div>
@@ -151,7 +151,7 @@ const suggestedPrompts = isBn
               <button
                 type="button"
                 data-quick-prompt={prompt}
-                class="quick-prompt-btn px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer text-left"
+                class="quick-prompt-btn px-2.5 py-1 rounded-full text-[12px] font-medium border transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer text-left"
                 style="
                   border-color: var(--color-border);
                   background-color: var(--color-surface);
@@ -182,7 +182,7 @@ const suggestedPrompts = isBn
         <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
         <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse [animation-delay:150ms]"></span>
         <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse [animation-delay:300ms]"></span>
-        <span class="ml-1 text-[11px] font-medium">{t("chatbot.thinking")}</span>
+        <span class="ml-1 text-[12px] font-medium">{t("chatbot.thinking")}</span>
       </div>
     </div>
 
@@ -216,7 +216,7 @@ const suggestedPrompts = isBn
           <Icon name="lucide:send" size={16} />
         </button>
       </form>
-      <p class="mt-1.5 text-[10px] text-center opacity-60" style="color: var(--color-muted-text);">
+      <p class="mt-1.5 text-[11px] text-center opacity-60" style="color: var(--color-muted-text);">
         {t("chatbot.groundedNote")}
       </p>
     </div>
@@ -316,7 +316,7 @@ const suggestedPrompts = isBn
       a.target = act.url.startsWith("mailto:") ? "_self" : "_blank";
       a.rel = "noopener noreferrer";
       a.className =
-        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all duration-200 shadow-sm border hover:scale-105 active:scale-95";
+        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-semibold transition-all duration-200 shadow-sm border hover:scale-105 active:scale-95";
 
       if (act.type === "booking") {
         a.style.backgroundColor = "var(--color-accent)";

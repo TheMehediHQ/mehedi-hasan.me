@@ -21,7 +21,7 @@ const primaryUrl = project.liveDemo || repoUrl;
     <!-- Left Content -->
     <div class="flex-1 min-w-0">
       <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1.5">
-        <h3 class="text-[16px] sm:text-[16.5px] font-medium tracking-tight">
+        <h3 class="text-[17px] sm:text-[18px] font-medium tracking-tight">
           <a
             href={primaryUrl}
             target="_blank"
@@ -43,7 +43,7 @@ const primaryUrl = project.liveDemo || repoUrl;
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group/repo inline-flex items-center gap-1 text-[13.5px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
+            class="group/repo inline-flex items-center gap-1 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
             style="color: var(--color-muted-text);"
           >
             <span>{t("project.github")}</span>
@@ -57,14 +57,14 @@ const primaryUrl = project.liveDemo || repoUrl;
       </div>
 
       <p
-        class="text-[15.5px] sm:text-[16px] leading-[1.7] line-clamp-2 mb-2"
+        class="text-[16px] sm:text-[17px] leading-[1.7] line-clamp-2 mb-2"
         style="color: var(--color-secondary-text);"
       >
         {project.description}
       </p>
 
       {project.technologies.length > 0 && (
-        <p class="text-[13.5px] sm:text-[14px] leading-relaxed" style="color: var(--color-muted-text);">
+        <p class="text-[14px] sm:text-[15px] leading-relaxed" style="color: var(--color-muted-text);">
           {project.technologies.join(" · ")}
         </p>
       )}

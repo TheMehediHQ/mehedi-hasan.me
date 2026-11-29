@@ -43,7 +43,7 @@ const t = useTranslations(currentLocale);
             <!-- Back Link -->
             <a
               href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-              class="inline-flex items-center gap-1.5 text-[13px] mb-6 underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
+              class="inline-flex items-center gap-1.5 text-[14px] mb-6 underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors duration-200"
               style="color: var(--color-muted-text);"
             >
               <Icon name="lucide:arrow-left" class="w-3.5 h-3.5" aria-hidden="true" />
@@ -52,7 +52,7 @@ const t = useTranslations(currentLocale);
 
             <!-- Editorial Header (Above Image) -->
             <header class="mb-6">
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] sm:text-[14px] mb-2.5" style="color: var(--color-muted-text);">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] sm:text-[15px] mb-2.5" style="color: var(--color-muted-text);">
                 <time datetime={pubDate.toISOString()}>
                   <FormattedDate date={pubDate} />
                 </time>
@@ -73,14 +73,14 @@ const t = useTranslations(currentLocale);
               </div>
 
               <h1
-                class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug"
+                class="text-[23px] sm:text-[26px] font-medium tracking-tight leading-snug"
                 style="color: var(--color-primary-text);"
               >
                 {title}
               </h1>
 
               {description && (
-                <p class="mt-2.5 text-[15.5px] sm:text-[16px] leading-[1.7]" style="color: var(--color-secondary-text);">
+                <p class="mt-2.5 text-[16px] sm:text-[17px] leading-[1.7]" style="color: var(--color-secondary-text);">
                   {description}
                 </p>
               )}
@@ -100,7 +100,7 @@ const t = useTranslations(currentLocale);
             )}
 
             <!-- Post Content -->
-            <div class="blog-prose break-words text-[15.5px] sm:text-[16px] leading-[1.7] text-neutral-600 dark:text-neutral-400">
+            <div class="blog-prose break-words text-[16px] sm:text-[17px] leading-[1.7] text-neutral-600 dark:text-neutral-400">
               <slot />
             </div>
 
@@ -116,7 +116,7 @@ const t = useTranslations(currentLocale);
             >
               <a
                 href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-                class="inline-flex items-center gap-1.5 text-[13px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
+                class="inline-flex items-center gap-1.5 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors"
                 style="color: var(--color-primary-text);"
               >
                 <Icon name="lucide:arrow-left" class="w-3.5 h-3.5" aria-hidden="true" />
@@ -126,7 +126,7 @@ const t = useTranslations(currentLocale);
               <button
                 id="back-to-top"
                 type="button"
-                class="inline-flex items-center gap-1.5 text-[13px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1.5 text-[14px] underline decoration-neutral-600/60 underline-offset-4 hover:decoration-[#2565EE] transition-colors cursor-pointer"
                 style="color: var(--color-primary-text);"
                 aria-label="Back to top"
               >
@@ -168,17 +168,17 @@ const t = useTranslations(currentLocale);
   }
 
   .blog-prose :global(h1) { 
-    font-size: 1.375rem; 
+    font-size: 1.4375rem; 
   }
 
   .blog-prose :global(h2) { 
-    font-size: 0.9375rem; 
+    font-size: 1rem; 
     padding-bottom: 0.35em;
     border-bottom: 1px solid var(--color-border);
   }
 
   .blog-prose :global(h3) { 
-    font-size: 1.03125rem; 
+    font-size: 1.125rem; 
   }
 
   /* 🔹 প্যারাগ্রাফ ও লিংক */
@@ -262,7 +262,7 @@ const t = useTranslations(currentLocale);
     border: none;
     padding: 0;
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.95625rem;
     font-family: 'JetBrains Mono', 'Fira Code', Menlo, monospace;
     white-space: pre;
     display: block;

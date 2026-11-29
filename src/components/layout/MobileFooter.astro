@@ -12,7 +12,7 @@ const isBn = currentLocale === "bn";
   style="border-color: var(--color-border);"
 >
   <!-- Top Metadata Row: Location + Live Time | Last Visitor / Status | Social Icons -->
-  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[13.5px] sm:text-[14px]">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[14px] sm:text-[15px]">
     <!-- Left: Live Status Dot + Dhaka, Bangladesh + Local Time -->
     <div class="flex items-center gap-2 whitespace-nowrap" style="color: var(--color-secondary-text);">
       <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
@@ -27,7 +27,7 @@ const isBn = currentLocale === "bn";
     <!-- Center: Last Visitor (falls back to "Open to work" when unavailable) -->
     <div
       id="last-visitor"
-      class="text-[13.5px] sm:text-[14px] truncate flex items-center gap-1.5"
+      class="text-[14px] sm:text-[15px] truncate flex items-center gap-1.5"
       style="color: var(--color-muted-text);"
     >
       <span id="last-visitor-text">{isBn ? "কাজের জন্য উন্মুক্ত" : "Open to work"}</span>
@@ -69,7 +69,7 @@ const isBn = currentLocale === "bn";
   </div>
 
   <!-- Second Line: Copyright & Last Updated -->
-  <p class="mt-4 text-[13.5px] sm:text-[14px] text-neutral-500">
+  <p class="mt-4 text-[14px] sm:text-[15px] text-neutral-500">
     © {new Date().getFullYear()} {personalInfo.name} · {isBn ? "সর্বশেষ হালনাগাদ ২৬ নভেম্বর, ২০২৬" : "Last updated Nov 26, 2026"}
   </p>
 </footer>

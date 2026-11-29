@@ -34,13 +34,13 @@ const metaItems = [
     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 mb-2">
       <div class="flex flex-wrap items-baseline gap-x-2 min-w-0">
         <h3
-          class="text-[16px] sm:text-[16.5px] font-medium"
+          class="text-[17px] sm:text-[18px] font-medium"
           style="color: var(--color-primary-text);"
         >
           {experience.role}
         </h3>
-        <span class="text-[14px]" style="color: var(--color-muted-text);">·</span>
-        <span class="text-[15px]" style="color: var(--color-secondary-text);">
+        <span class="text-[15px]" style="color: var(--color-muted-text);">·</span>
+        <span class="text-[16px]" style="color: var(--color-secondary-text);">
           {experience.companyUrl ? (
             <a
               href={experience.companyUrl}
@@ -63,7 +63,7 @@ const metaItems = [
       </div>
 
       <div
-        class="text-[13.5px] sm:text-[14px] shrink-0 tabular-nums"
+        class="text-[14px] sm:text-[15px] shrink-0 tabular-nums"
         style="color: var(--color-muted-text);"
       >
         {experience.period}
@@ -71,7 +71,7 @@ const metaItems = [
     </div>
 
     <p
-      class="text-[15.5px] sm:text-[16px] leading-[1.7] mb-2.5 break-words"
+      class="text-[16px] sm:text-[17px] leading-[1.7] mb-2.5 break-words"
       style="color: var(--color-secondary-text);"
     >
       {descriptionParts.map((part) => {
@@ -93,7 +93,7 @@ const metaItems = [
     </p>
 
     {metaItems.length > 0 && (
-      <p class="text-[13.5px] sm:text-[14px] leading-relaxed" style="color: var(--color-muted-text);">
+      <p class="text-[14px] sm:text-[15px] leading-relaxed" style="color: var(--color-muted-text);">
         {metaItems.join(" · ")}
       </p>
     )}

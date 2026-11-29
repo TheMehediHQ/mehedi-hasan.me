@@ -26,9 +26,9 @@ export const experiences: Experience[] = [
     role: "Volunteer",
     company: "Quantum Foundation",
     companyUrl: "https://quantummethod.org",
-    period: "February 2018 - Present",
+    period: "January 2015 - Present",
     description:
-      "For the past 8 years, I’ve been trying to stand by people through Quantum Foundation—sometimes by donating blood, sometimes by mentoring students, and other times by volunteering in social and humanitarian work.",
+      "Since January 2015, I’ve been trying to stand by people through Quantum Foundation—sometimes by donating blood, sometimes by mentoring students, and other times by volunteering in social and humanitarian work.",
     technologies: ["Motivational Speaking", "Community Outreach", "Leadership", "Public Speaking"],
     type: "volunteer",
   }
@@ -60,9 +60,9 @@ export const experiencesBn: Experience[] = [
     role: "স্বেচ্ছাসেবক",
     company: "কোয়ান্টাম ফাউন্ডেশন",
     companyUrl: "https://quantummethod.org",
-    period: "ফেব্রুয়ারি ২০১৮ - বর্তমান",
+    period: "জানুয়ারি ২০১৫ - বর্তমান",
     description:
-      "গত ৮ বছর ধরে কোয়ান্টাম ফাউন্ডেশনের সাথে যুক্ত থেকে মানুষের পাশে দাঁড়ানোর চেষ্টা করছি—কখনও রক্তদানের মাধ্যমে, কখনও শিক্ষার্থীদের পথ দেখিয়ে, আবার কখনও বিভিন্ন সামাজিক ও মানবিক কাজে স্বেচ্ছাসেবী হিসেবে।",
+      "২০১৫ সালের জানুয়ারি থেকে কোয়ান্টাম ফাউন্ডেশনের সাথে যুক্ত থেকে মানুষের পাশে দাঁড়ানোর চেষ্টা করছি—কখনও রক্তদানের মাধ্যমে, কখনও শিক্ষার্থীদের পথ দেখিয়ে, আবার কখনও বিভিন্ন সামাজিক ও মানবিক কাজে স্বেচ্ছাসেবী হিসেবে।",
     technologies: ["Motivational Speaking", "Community Outreach", "Leadership", "Public Speaking"],
     type: "volunteer",
   }

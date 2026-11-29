@@ -99,7 +99,7 @@ Current Focus:
    - Tech stack: React, Node.js, Express, PostgreSQL, AWS.
 
 3. Quantum Foundation — Volunteer
-   Period: February 2018 – Present
+   Period: January 2015 – Present
    Website: https://quantummethod.org
    Highlights:
    - Active volunteer contributing to motivational initiatives and community outreach programs to inspire and uplift people.

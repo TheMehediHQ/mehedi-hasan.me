@@ -385,14 +385,14 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   if (retrieval.detectedIntents.includes("experience") || /\b(experience|history|companies)\b/i.test(q) || /(অভিজ্ঞতা|কর্মঅভিজ্ঞতা|কোথায় কাজ|ক্যারিয়ার)/.test(query)) {
     if (isBengali) {
       return {
-        text: "মেহেদীর পেশাগত অভিজ্ঞতা:\n\n১. **Full Stack Software Developer — নেক্সভাইব** (মে ২০২৬ – বর্তমান): ১০০k+ ব্যবহারকারীর SaaS প্ল্যাটফর্মে মাইক্রো-ফ্রন্টএন্ড আর্কিটেকচার বাস্তবায়ন ও পারফরম্যান্স ৪০% বৃদ্ধি।\n২. **Full Stack Developer Intern — অ্যাপেক্সিয়ামস টেকনোলজিস** (মার্চ ২০২৬ – এপ্রিল ২০২৬): React, Node.js, Express এবং PostgreSQL দিয়ে ক্লায়েন্ট প্রজেক্ট নির্মাণ।\n৩. **Volunteer — কোয়ান্টাম ফাউন্ডেশন** (২০১৮ – বর্তমান): মোটিভেশনাল বক্তব্য, নেতৃত্ব ও সমাজসেবামূলক কার্যক্রমে অংশগ্রহণ।",
+        text: "মেহেদীর পেশাগত অভিজ্ঞতা:\n\n১. **Full Stack Software Developer — নেক্সভাইব** (মে ২০২৬ – বর্তমান): ১০০k+ ব্যবহারকারীর SaaS প্ল্যাটফর্মে মাইক্রো-ফ্রন্টএন্ড আর্কিটেকচার বাস্তবায়ন ও পারফরম্যান্স ৪০% বৃদ্ধি।\n২. **Full Stack Developer Intern — অ্যাপেক্সিয়ামস টেকনোলজিস** (মার্চ ২০২৬ – এপ্রিল ২০২৬): React, Node.js, Express এবং PostgreSQL দিয়ে ক্লায়েন্ট প্রজেক্ট নির্মাণ।\n৩. **Volunteer — কোয়ান্টাম ফাউন্ডেশন** (জানুয়ারি ২০১৫ – বর্তমান): মোটিভেশনাল বক্তব্য, নেতৃত্ব ও সমাজসেবামূলক কার্যক্রমে অংশগ্রহণ।",
         actions: localizeActions([
           { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
         ]),
       };
     }
     return {
-      text: "Mehedi's professional experience includes:\n\n1. **Full Stack Software Developer at NexVibe** (May 2026 – Present): Leading full-stack engineering for a SaaS platform serving 100k+ users, implemented micro-frontends, and boosted performance by 40%.\n2. **Full Stack Developer Intern at Apexiums Technologies** (March 2026 – April 2026): Built client applications using React, Node.js, Express, and PostgreSQL.\n3. **Volunteer at Quantum Foundation** (2018 – Present): Motivational speaking, leadership, and community outreach.",
+      text: "Mehedi's professional experience includes:\n\n1. **Full Stack Software Developer at NexVibe** (May 2026 – Present): Leading full-stack engineering for a SaaS platform serving 100k+ users, implemented micro-frontends, and boosted performance by 40%.\n2. **Full Stack Developer Intern at Apexiums Technologies** (March 2026 – April 2026): Built client applications using React, Node.js, Express, and PostgreSQL.\n3. **Volunteer at Quantum Foundation** (January 2015 – Present): Motivational speaking, leadership, and community outreach.",
       actions: [
         { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
       ],

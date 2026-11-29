@@ -1,28 +1,26 @@
 ---
 import { Icon } from "astro-icon/components";
 import type { Project } from "@/types";
-import Button from "./Button.astro";
 import Badge from "./Badge.astro";
 
 interface Props {
   project: Project;
-  index: number;
+  index?: number;
 }
 
-const { project, index = 0 } = Astro.props;
-
-const cleanUrl = (url: string) =>
-  url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+const { project } = Astro.props;
+const primaryHref = project.liveDemo || project.github || "https://github.com/TheMehediHQ";
 ---
 
-<div class="animate-on-scroll" style={`transition-delay: ${index * 0.08}s`}>
-  <article
-    tabindex="0"
-    class="group flex flex-col md:flex-row items-start gap-5 md:gap-6 lg:gap-8 transition-all duration-300"
-  >
-    <!-- IMAGE -->
+<div class="portfolio-card group relative grid gap-4 pb-1 transition-colors sm:grid-cols-[132px_1fr] sm:gap-6">
+  <div
+    class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block"
+  ></div>
+
+  <!-- Thumbnail (~132px) -->
+  <div class="z-10 sm:mt-1">
     <div
-      class="relative w-full max-w-[240px] sm:max-w-[260px] lg:max-w-[280px] aspect-[16/10] overflow-hidden rounded-xl flex-shrink-0 bg-[var(--color-hover)] border border-(--color-border) shadow-sm"
+      class="aspect-[16/10] w-[132px] overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]"
     >
       <img
         src={project.image}
@@ -30,79 +28,76 @@ const cleanUrl = (url: string) =>
         width={1600}
         height={1000}
         loading="lazy"
-        class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
       />
-      <div class="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-transparent pointer-events-none"></div>
     </div>
+  </div>
 
-    <!-- CONTENT -->
-    <div class="flex-1 flex flex-col justify-center">
-      <h3
-        class="text-base sm:text-lg font-semibold tracking-tight"
-        style="color: var(--color-primary-text);"
+  <!-- Content -->
+  <div class="z-10">
+    <h3 class="text-[15px] font-semibold leading-snug" style="color: var(--color-primary-text);">
+      <a
+        href={primaryHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group/link inline-flex items-baseline transition-colors hover:text-[var(--color-accent)]"
       >
-        {project.title}
-      </h3>
+        <span>
+          {project.title}
+          <Icon
+            name="lucide:arrow-up-right"
+            class="ml-1 inline-block h-3.5 w-3.5 translate-y-px transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+          />
+        </span>
+      </a>
+    </h3>
 
-      <p class="mt-2 max-w-xl text-sm leading-6" style="color: var(--color-secondary-text);">
-        {project.description}
-      </p>
+    <p
+      class="mt-1.5 text-[14.5px] leading-[1.65]"
+      style="color: var(--color-secondary-text);"
+    >
+      {project.description}
+    </p>
 
-      <div class="mt-4 flex flex-wrap gap-2">
-        {project.technologies.map((tech) => (
-          <Badge variant="default">{tech}</Badge>
-        ))}
-      </div>
-
-      <div class="mt-5 flex flex-wrap items-center gap-2.5">
-        {project.liveDemo && (
-          <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
-            <Button variant="primary" size="sm" class="gap-2 cursor-pointer">
-              {cleanUrl(project.liveDemo)}
-              <Icon name="lucide:arrow-up-right" size={15} />
-            </Button>
-          </a>
-        )}
-        {(project.github || "https://github.com/TheMehediHQ") && (
+    <div class="mt-2.5 flex flex-wrap items-center gap-4 text-xs font-medium">
+      {
+        project.liveDemo && (
           <a
-            href={project.github || "https://github.com/TheMehediHQ"}
+            href={project.liveDemo}
             target="_blank"
             rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 transition-colors hover:underline underline-offset-4"
+            style="color: var(--color-accent);"
           >
-            <Button variant="secondary" size="sm" class="gap-2 cursor-pointer">
-              GitHub
-              <Icon name="lucide:arrow-up-right" size={15} />
-            </Button>
+            <Icon name="lucide:external-link" class="h-3 w-3" />
+            <span>Live Demo</span>
           </a>
-        )}
-      </div>
+        )
+      }
+      {
+        project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 transition-colors hover:text-[var(--color-primary-text)]"
+            style="color: var(--color-secondary-text);"
+          >
+            <Icon name="fa6-brands:github" class="h-3 w-3" />
+            <span>GitHub</span>
+          </a>
+        )
+      }
     </div>
-  </article>
+
+    <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+      {
+        project.technologies.map((tech) => (
+          <li>
+            <Badge variant="default">{tech}</Badge>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </div>
-
-<style>
-  .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.45s ease, transform 0.45s ease;
-  }
-  .animate-on-scroll.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
-
-<script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: "-10%" }
-  );
-  document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe(el));
-</script>

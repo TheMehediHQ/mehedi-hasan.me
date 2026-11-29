@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import { useTranslations } from "@/i18n/ui";
 
@@ -6,19 +7,29 @@ const currentLocale = Astro.currentLocale ?? "en";
 const t = useTranslations(currentLocale);
 ---
 
-<div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
-  <div class="max-w-3xl mx-auto">
-    <SectionTitle title={t("section.github")} subtitle="" />
+<div>
+  <SectionTitle title={t("section.github")} />
 
-    <div class="mt-6 lg:mt-10 overflow-x-auto">
-      <div class="rounded-lg overflow-hidden">
-        <img
-          src="https://ghchart.rshah.org/0A84FF/themehedihq"
-          alt="Mehedi Hasan's GitHub Contribution Graph"
-          class="w-full h-auto"
-          loading="lazy"
-        />
-      </div>
+  <div class="rounded-lg border border-[var(--color-border)] p-3">
+    <div class="overflow-x-auto">
+      <img
+        src="https://ghchart.rshah.org/3B82F6/themehedihq"
+        alt="Mehedi Hasan's GitHub Contribution Graph"
+        class="w-full min-w-[480px] sm:min-w-0 h-auto"
+        loading="lazy"
+      />
+    </div>
+    <div class="mt-2.5 flex items-center justify-end">
+      <a
+        href="https://github.com/themehedihq"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--color-accent)]"
+        style="color: var(--color-secondary-text);"
+      >
+        <span>@themehedihq</span>
+        <Icon name="lucide:arrow-up-right" class="h-3 w-3" />
+      </a>
     </div>
   </div>
 </div>

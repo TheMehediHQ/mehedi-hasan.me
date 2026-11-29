@@ -1,0 +1,311 @@
+---
+import { Icon } from "astro-icon/components";
+import { personalInfo } from "../../data/personalInfo";
+import { socials } from "../../data/socials";
+import ThemeToggle from "../ThemeToggle.astro";
+import LanguageSwitcher from "../LanguageSwitcher.astro";
+import { useTranslations } from "../../i18n/ui";
+
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === "/" || pathname === "/bn" || pathname === "/bn/";
+const homePrefix = isBn ? "/bn" : "";
+
+const sectionNavItems = [
+  { id: "about", label: t("nav.about") },
+  { id: "experience", label: t("nav.experience") },
+  { id: "projects", label: t("nav.projects") },
+  { id: "skills", label: t("nav.skills") },
+  { id: "education", label: t("nav.education") },
+  { id: "contact", label: t("nav.contact") },
+];
+
+const routeLinks = [
+  { label: t("nav.blog"), path: isBn ? "/bn/blog" : "/blog" },
+  { label: t("nav.certificates"), path: isBn ? "/bn/certificates" : "/certificates" },
+  { label: t("nav.quotes"), path: isBn ? "/bn/quotes" : "/quotes" },
+  { label: t("nav.media"), path: isBn ? "/bn/media" : "/media" },
+];
+
+const isRouteActive = (path: string) =>
+  pathname === path || pathname === `${path}/` || pathname.startsWith(`${path}/`);
+---
+
+<header
+  class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[232px] lg:shrink-0 lg:flex-col lg:justify-between lg:overflow-y-auto lg:py-12 xl:py-16"
+>
+  <div>
+    <!-- Mobile Top Utility Bar -->
+    <div class="mb-8 flex items-center justify-between gap-3 lg:hidden">
+      <a
+        href={isBn ? "/bn" : "/"}
+        class="text-sm font-medium tracking-tight transition-opacity hover:opacity-75"
+        style="color: var(--color-primary-text);"
+      >
+        mehedi-hasan.me
+      </a>
+
+      <div class="flex items-center gap-2">
+        <LanguageSwitcher />
+        <ThemeToggle />
+        <button
+          id="sidebar-mobile-menu-btn"
+          type="button"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] transition-colors hover:bg-[var(--nav-active-bg)] cursor-pointer"
+          style="color: var(--color-primary-text);"
+          aria-label={t("nav.menu")}
+          aria-expanded="false"
+          aria-controls="sidebar-mobile-nav"
+        >
+          <Icon name="lucide:menu" id="sidebar-mobile-menu-icon" class="h-4 w-4" />
+          <Icon name="lucide:x" id="sidebar-mobile-close-icon" class="h-4 w-4 hidden" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Collapsible Navigation -->
+    <nav
+      id="sidebar-mobile-nav"
+      class="mb-8 hidden rounded-xl border border-[var(--color-border)] p-2 lg:hidden"
+      style="background-color: var(--color-surface);"
+      aria-label="Mobile navigation"
+    >
+      <ul class="flex flex-col">
+        {
+          !isHome && (
+            <li>
+              <a
+                href={isBn ? "/bn" : "/"}
+                class="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors hover:bg-[var(--color-hover)]"
+                style="color: var(--color-primary-text);"
+              >
+                <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" />
+                <span>{t("nav.home")}</span>
+              </a>
+            </li>
+          )
+        }
+        {
+          sectionNavItems.map((item) => (
+            <li>
+              <a
+                href={isHome ? `#${item.id}` : `${homePrefix}/#${item.id}`}
+                data-mobile-nav-link
+                class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors hover:bg-[var(--color-hover)]"
+                style="color: var(--color-secondary-text);"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="my-1.5 border-t border-[var(--color-border)]"></li>
+        {
+          routeLinks.map((route) => {
+            const active = isRouteActive(route.path);
+            return (
+              <li>
+                <a
+                  href={route.path}
+                  aria-current={active ? "page" : undefined}
+                  class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors hover:bg-[var(--color-hover)]"
+                  style={active ? "color: var(--color-accent);" : "color: var(--color-secondary-text);"}
+                >
+                  {route.label}
+                </a>
+              </li>
+            );
+          })
+        }
+        <li>
+          <a
+            href={personalInfo.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium transition-colors hover:bg-[var(--color-hover)]"
+            style="color: var(--color-accent);"
+          >
+            <span>{isBn ? "জীবনবৃত্তান্ত" : "Resume"}</span>
+            <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Identity -->
+    <div>
+      <div class="mb-4 h-12 w-12 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
+        <img
+          src={personalInfo.profile}
+          alt={personalInfo.name}
+          width={2500}
+          height={2500}
+          class="h-full w-full object-cover"
+        />
+      </div>
+
+      <h1
+        class="text-[28px] sm:text-[30px] font-semibold tracking-tight leading-tight"
+        style="color: var(--color-primary-text);"
+      >
+        <a href={isBn ? "/bn" : "/"}>
+          {isBn ? "মেহেদী হাসান" : personalInfo.name}
+        </a>
+      </h1>
+
+      <h2
+        class="mt-1 text-sm font-medium"
+        style="color: var(--color-primary-text);"
+      >
+        {isBn ? "সফটওয়্যার ইঞ্জিনিয়ার" : personalInfo.title}
+      </h2>
+
+      <p
+        class="mt-2.5 text-[13px] leading-relaxed"
+        style="color: var(--color-secondary-text);"
+      >
+        {
+          isBn
+            ? "স্কেলেবল ওয়েব অ্যাপ্লিকেশন ও রিলায়েবল ব্যাকএন্ড সিস্টেম তৈরি করি।"
+            : "Building scalable web applications and reliable backend systems."
+        }
+      </p>
+    </div>
+
+    <!-- Desktop Unified Vertical Navigation -->
+    <nav class="nav hidden lg:block" aria-label="Primary navigation">
+      <ul class="mt-6 space-y-0.5">
+        {
+          sectionNavItems.map((item, idx) => (
+            <li>
+              <a
+                href={isHome ? `#${item.id}` : `${homePrefix}/#${item.id}`}
+                data-nav-section={isHome ? item.id : undefined}
+                data-active={isHome && idx === 0 ? "true" : "false"}
+                class="sidebar-nav-link group flex items-center py-1"
+              >
+                <span class="nav-indicator mr-3 h-px" />
+                <span class="nav-text text-[13px] font-medium tracking-wide">
+                  {item.label}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+
+        <li aria-hidden="true" class="py-1.5">
+          <div class="w-8 border-t border-[var(--color-border)]" />
+        </li>
+
+        {
+          routeLinks.map((route) => {
+            const active = isRouteActive(route.path);
+            return (
+              <li>
+                <a
+                  href={route.path}
+                  aria-current={active ? "page" : undefined}
+                  data-active={active ? "true" : "false"}
+                  class="sidebar-nav-link group flex items-center py-1"
+                >
+                  <span class="nav-indicator mr-3 h-px" />
+                  <span class="nav-text text-[13px] font-medium tracking-wide">
+                    {route.label}
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Bottom Socials, Resume & Controls -->
+  <div class="mt-8 space-y-3 lg:mt-4">
+    <div class="flex items-center justify-between gap-3">
+      <ul class="flex items-center gap-4" aria-label="Social media">
+        {
+          socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.label} (opens in a new tab)`}
+                title={social.label}
+                class="block transition-colors hover:opacity-100 opacity-70"
+                style="color: var(--color-primary-text);"
+              >
+                <Icon name={social.icon} class="h-[17px] w-[17px]" />
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="mailto:hello@mehedi-hasan.me"
+            aria-label="Email Mehedi Hasan"
+            title="Email"
+            class="block transition-colors hover:opacity-100 opacity-70"
+            style="color: var(--color-primary-text);"
+          >
+            <Icon name="lucide:mail" class="h-[17px] w-[17px]" />
+          </a>
+        </li>
+      </ul>
+
+      <a
+        href={personalInfo.resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 text-[13px] font-medium transition-opacity hover:opacity-80"
+        style="color: var(--color-accent);"
+      >
+        <span>{isBn ? "জীবনবৃত্তান্ত" : "Resume"}</span>
+        <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" />
+      </a>
+    </div>
+
+    <div class="hidden lg:flex items-center justify-between border-t border-[var(--color-border)] pt-3.5">
+      <LanguageSwitcher />
+      <div class="flex items-center gap-1.5">
+        <a
+          href="/rss.xml"
+          class="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-[var(--nav-active-bg)]"
+          style="color: var(--color-secondary-text);"
+          aria-label="RSS feed"
+          title="RSS"
+        >
+          <Icon name="lucide:rss" class="h-3.5 w-3.5" />
+        </a>
+        <ThemeToggle />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById("sidebar-mobile-menu-btn");
+  const mobileNav = document.getElementById("sidebar-mobile-nav");
+  const menuIcon = document.getElementById("sidebar-mobile-menu-icon");
+  const closeIcon = document.getElementById("sidebar-mobile-close-icon");
+
+  const toggleMobileNav = (forceClose = false) => {
+    if (!menuBtn || !mobileNav) return;
+    const isOpen = forceClose ? true : !mobileNav.classList.contains("hidden");
+    mobileNav.classList.toggle("hidden", isOpen);
+    menuBtn.setAttribute("aria-expanded", String(!isOpen));
+    menuIcon?.classList.toggle("hidden", !isOpen);
+    closeIcon?.classList.toggle("hidden", isOpen);
+  };
+
+  menuBtn?.addEventListener("click", () => toggleMobileNav(false));
+
+  mobileNav?.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
+    link.addEventListener("click", () => toggleMobileNav(true));
+  });
+</script>

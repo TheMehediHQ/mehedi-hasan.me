@@ -11,6 +11,7 @@ export const ui = {
   en: {
     // Navigation
     "nav.home": "Home",
+    "nav.about": "About",
     "nav.experience": "Experience",
     "nav.projects": "Projects",
     "nav.skills": "Skills",
@@ -25,6 +26,7 @@ export const ui = {
     "nav.close": "Close",
 
     // Section Titles
+    "section.about": "About",
     "section.experience": "Experience",
     "section.projects": "Projects",
     "section.skills": "Tech Stack",
@@ -112,6 +114,7 @@ export const ui = {
   bn: {
     // Navigation
     "nav.home": "হোম",
+    "nav.about": "পরিচিতি",
     "nav.experience": "অভিজ্ঞতা",
     "nav.projects": "প্রজেক্ট",
     "nav.skills": "দক্ষতা",
@@ -126,6 +129,7 @@ export const ui = {
     "nav.close": "বন্ধ",
 
     // Section Titles
+    "section.about": "পরিচিতি",
     "section.experience": "অভিজ্ঞতা",
     "section.projects": "প্রজেক্ট",
     "section.skills": "টেক স্ট্যাক",

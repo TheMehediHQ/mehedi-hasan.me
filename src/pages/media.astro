@@ -1,9 +1,6 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
-import TopNav from "../components/layout/TopNav.astro";
-import MobileFooter from "../components/layout/MobileFooter.astro";
-import GradientFooter from "../components/layout/GradientFooter.astro";
-import Chatbot from "../components/chat/Chatbot.astro";
+import SubpageLayout from "../components/layout/SubpageLayout.astro";
 import { mediaEvents, mediaEventsBn } from "../data/media";
 import { Icon } from "astro-icon/components";
 
@@ -46,99 +43,74 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
 </head>
 
 <body>
-  <div
-    id="portfolio-layout"
-    class="flex h-screen w-full overflow-hidden"
-    style="background-color: var(--color-background);"
-  >
-    <!-- Main Content -->
-    <main
-      id="main-scroll-container"
-      class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
-    >
-      <!-- Top Navigation -->
-      <TopNav />
+  <SubpageLayout>
+    <!-- Page Header -->
+    <header class="mb-10">
+      <h1
+        class="text-2xl sm:text-3xl font-bold tracking-tight"
+        style="color: var(--color-primary-text);"
+      >
+        {isBn ? "মিডিয়া" : "Media"}
+      </h1>
+      <p
+        class="text-sm sm:text-base mt-1.5"
+        style="color: var(--color-secondary-text);"
+      >
+        {isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
+      </p>
+    </header>
 
-      <div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
-        <div class="max-w-3xl mx-auto">
-
-          <!-- Page Header (Exact match to reference UI) -->
-          <header class="mb-10 sm:mb-14">
-            <h1
-              class="text-2xl sm:text-3xl font-bold tracking-tight"
+    <!-- Events & Image Galleries -->
+    <div class="space-y-12 sm:space-y-16">
+      {events.map((event) => (
+        <section class="media-event-block">
+          <!-- Event Title & Subtitle / Location / Date -->
+          <div class="mb-3 sm:mb-4">
+            <h2
+              class="text-base sm:text-lg font-bold tracking-tight"
               style="color: var(--color-primary-text);"
             >
-              {isBn ? "মিডিয়া" : "Media"}
-            </h1>
+              {event.title}
+            </h2>
             <p
-              class="text-sm italic mt-1.5"
+              class="text-xs sm:text-sm mt-0.5"
               style="color: var(--color-muted-text);"
             >
-              {isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
+              {[
+                event.subtitle,
+                event.location,
+                event.date
+              ].filter(Boolean).join(" • ")}
             </p>
-          </header>
-
-          <!-- Events & Image Galleries -->
-          <div class="space-y-12 sm:space-y-16">
-            {events.map((event) => (
-              <section class="media-event-block">
-                <!-- Event Title & Subtitle / Location / Date -->
-                <div class="mb-3 sm:mb-4">
-                  <h2
-                    class="text-base sm:text-lg font-bold tracking-tight"
-                    style="color: var(--color-primary-text);"
-                  >
-                    {event.title}
-                  </h2>
-                  <p
-                    class="text-xs sm:text-sm mt-0.5"
-                    style="color: var(--color-muted-text);"
-                  >
-                    {[
-                      event.subtitle,
-                      event.location,
-                      event.date
-                    ].filter(Boolean).join(" • ")}
-                  </p>
-                </div>
-
-                <!-- Gallery Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
-                  {event.images.map((img, idx) => (
-                    <div
-                      class:list={[
-                        "group relative overflow-hidden rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] cursor-zoom-in transition-all duration-300 hover:border-[var(--color-accent)]",
-                        getGridSpanClass(idx, event.images.length, img.featured)
-                      ]}
-                      data-lightbox-trigger
-                      data-img-src={img.src}
-                      data-img-alt={img.alt}
-                      data-img-caption={img.caption || img.alt}
-                    >
-                      <img
-                        src={img.src}
-                        alt={img.alt}
-                        loading="lazy"
-                        class="w-full h-full object-cover object-[50%_25%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                      <div class="absolute inset-0 bg-black/0 transition-colors duration-200 group-hover:bg-black/15 pointer-events-none" />
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
           </div>
 
-        </div>
-      </div>
-
-      <MobileFooter />
-      <GradientFooter />
-    </main>
-
-    <!-- AI Portfolio Assistant Chatbot -->
-    <Chatbot />
-  </div>
+          <!-- Gallery Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
+            {event.images.map((img, idx) => (
+              <div
+                class:list={[
+                  "group relative overflow-hidden rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] cursor-zoom-in transition-all duration-300 hover:border-[var(--color-accent)]",
+                  getGridSpanClass(idx, event.images.length, img.featured)
+                ]}
+                data-lightbox-trigger
+                data-img-src={img.src}
+                data-img-alt={img.alt}
+                data-img-caption={img.caption || img.alt}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-[50%_25%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div class="absolute inset-0 bg-black/0 transition-colors duration-200 group-hover:bg-black/15 pointer-events-none" />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </SubpageLayout>
 
   <!-- Lightbox Modal for Full View -->
   <div

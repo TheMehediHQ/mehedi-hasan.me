@@ -2,13 +2,10 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
-import TopNav from '../../components/layout/TopNav.astro';
-import MobileFooter from '../../components/layout/MobileFooter.astro';
-import GradientFooter from '../../components/layout/GradientFooter.astro';
+import SubpageLayout from '../../components/layout/SubpageLayout.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import { Icon } from 'astro-icon/components';
 import Newsletter from '../../components/Newsletter.astro';
-import Chatbot from '../../components/chat/Chatbot.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import { useTranslations } from '../../i18n/ui';
 
@@ -41,208 +38,180 @@ const categoryMapBn: Record<string, string> = {
 
 <!doctype html>
 <html lang={currentLocale}>
-
-
-  <BaseHead
-    title={currentLocale === 'bn' ? 'ব্লগ — Mehedi Hasan' : SITE_TITLE}
-    description={currentLocale === 'bn' ? 'প্রযুক্তি, কোডিং এবং জীবনের নানা অভিজ্ঞতার সংকলন।' : SITE_DESCRIPTION}
-  />
+  <head>
+    <BaseHead
+      title={currentLocale === 'bn' ? 'ব্লগ — Mehedi Hasan' : SITE_TITLE}
+      description={currentLocale === 'bn' ? 'প্রযুক্তি, কোডিং এবং জীবনের নানা অভিজ্ঞতার সংকলন।' : SITE_DESCRIPTION}
+    />
+  </head>
 
   <body>
-    <div
-      id="portfolio-layout"
-      class="flex h-screen w-full overflow-hidden"
-      style="background-color: var(--color-background);"
-    >
-      <!-- Main Content -->
-      <main
-        id="main-scroll-container"
-        class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
-      >
-        <!-- Top Navigation -->
-        <TopNav />
+    <SubpageLayout>
+      <!-- Page Title -->
+      <header class="mb-8">
+        <h1
+          class="text-2xl sm:text-3xl font-bold mb-2 tracking-tight"
+          style="color: var(--color-primary-text);"
+        >
+          {t('blog.title')}
+        </h1>
+        <p class="text-sm sm:text-base" style="color: var(--color-secondary-text);">
+          {t('blog.subtitle')}
+        </p>
+      </header>
 
-        <div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
-          <div class="max-w-3xl mx-auto">
+      <!-- Search & Filter -->
+      <div class="mb-8 flex flex-col gap-4">
+        <!-- Search Input -->
+        <div
+          class="flex items-center gap-2.5 h-11 rounded-xl border border-[var(--color-border)] px-3.5 transition-colors focus-within:border-[var(--color-primary-text)]"
+          style="background-color: transparent;"
+        >
+          <Icon
+            name="lucide:search"
+            size={16}
+            class="shrink-0 pointer-events-none"
+            style="color: var(--color-muted-text);"
+          />
+          <input
+            id="blog-search"
+            type="text"
+            inputmode="search"
+            placeholder={t('blog.searchPlaceholder')}
+            class="w-full min-w-0 bg-transparent text-sm placeholder:text-[var(--color-secondary-text)] focus:outline-none"
+            style="color: var(--color-primary-text);"
+          />
+        </div>
 
-            <!-- Page Title -->
-            <div class="mb-8 sm:mb-10">
-              <h1
-                class="text-2xl sm:text-3xl font-bold mb-2"
-                style="color: var(--color-primary-text);"
-              >
-                {t('blog.title')}
-              </h1>
-              <p class="text-sm sm:text-base" style="color: var(--color-secondary-text);">
-                {t('blog.subtitle')}
-              </p>
-            </div>
-
-            <!-- Search & Filter -->
-            <div class="mb-6 flex flex-col gap-4">
-              <!-- Search Input -->
-              <div
-                class="flex items-center gap-2.5 h-11 sm:h-12 rounded-xl border border-[var(--color-border)] px-3.5 transition-colors focus-within:border-[var(--color-primary-text)]"
-                style="background-color: transparent;"
-              >
-                <Icon
-                  name="lucide:search"
-                  size={16}
-                  class="shrink-0 pointer-events-none"
-                  style="color: var(--color-muted-text);"
-                />
-                <input
-                  id="blog-search"
-                  type="text"
-                  inputmode="search"
-                  placeholder={t('blog.searchPlaceholder')}
-                  class="w-full min-w-0 bg-transparent text-sm placeholder:text-[var(--color-secondary-text)] focus:outline-none"
-                  style="color: var(--color-primary-text);"
-                />
-              </div>
-
-              <!-- Category Filters -->
-              <div class="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto scrollbar-none">
-                <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto">
-                  <button
-                    data-category="all"
-                    class="blog-filter-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 sm:py-1.5"
-                    style="background-color: var(--color-hover); color: var(--color-primary-text);"
-                  >
-                    {t('blog.all')}
-                  </button>
-                  {categories.map((cat) => (
-                    <button
-                      data-category={cat}
-                      class="blog-filter-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 sm:py-1.5"
-                      style="background-color: var(--color-card); color: var(--color-secondary-text);"
-                    >
-                      {currentLocale === 'bn' ? (categoryMapBn[cat] || cat) : cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Post Count -->
-              <p
-                id="blog-post-count"
-                class="text-xs"
-                style="color: var(--color-muted-text);"
-                data-locale={currentLocale}
-              >
-                {posts.length} {currentLocale === 'bn' ? 'টি লেখা পাওয়া গেছে' : (posts.length === 1 ? 'post' : 'posts') + ' found'}
-              </p>
-            </div>
-
-            <!-- Posts Grid -->
-            <div id="blog-posts-grid" class="flex flex-col gap-6 lg:gap-10">
-              {posts.map((post) => {
-                const slug = post.id.replace(/^bn\//, '');
-                const postHref = currentLocale === 'bn' ? `/bn/blog/${slug}/` : `/blog/${slug}/`;
-                return (
-                <a
-                  href={postHref}
-                  data-blog-post
-                  data-category={post.data.category}
-                  data-title={post.data.title.toLowerCase()}
-                  data-description={(post.data.description || '').toLowerCase()}
-                  data-tags={post.data.tags.join(',').toLowerCase()}
-                  class="blog-post-card group block rounded-2xl p-5 sm:p-6 transition-all duration-300"
-                  style="background-color: var(--color-card);"
-                >
-                  <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                    <!-- Hero Image -->
-                     {post.data.heroImage && (
-                       <div class="w-full sm:w-48 aspect-[16/10] flex-shrink-0 rounded-xl overflow-hidden bg-[var(--color-hover)]">
-                         <Image
-                           src={post.data.heroImage}
-                           alt={post.data.title}
-                           width={400}
-                           height={250}
-                           loading="lazy"
-                           class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                         />
-                       </div>
-                     )}
-
-                    <!-- Content -->
-                    <div class="flex-1 flex flex-col justify-center">
-                      <div class="flex items-center gap-2 mb-2">
-                        <Icon name="lucide:calendar" size={12} style="color: var(--color-muted-text);" />
-                        <span class="text-xs" style="color: var(--color-muted-text);">
-                          <FormattedDate date={post.data.pubDate} />
-                        </span>
-                        <span
-                          class="rounded-full px-2 py-0.5 text-[10px] font-medium"
-                          style="background-color: var(--color-hover); color: var(--color-secondary-text);"
-                        >
-                          {currentLocale === 'bn' ? (categoryMapBn[post.data.category] || post.data.category) : post.data.category}
-                        </span>
-                      </div>
-
-                      <h2
-                        class="text-lg sm:text-xl font-semibold mb-2 transition-colors duration-200"
-                        style="color: var(--color-primary-text);"
-                      >
-                        {post.data.title}
-                      </h2>
-
-                      {post.data.description && (
-                        <p class="text-sm leading-6 line-clamp-2" style="color: var(--color-secondary-text);">
-                          {post.data.description}
-                        </p>
-                      )}
-
-                      <div class="mt-3 flex items-center gap-1 text-xs font-medium transition-colors duration-200" style="color: var(--color-accent);">
-                        {t('blog.readArticle')}
-                        <Icon name="lucide:arrow-right" size={12} />
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              );
-            })}
-            </div>
-
-            <!-- Empty State -->
-            <div
-              id="blog-empty-state"
-              class="hidden flex-col items-center justify-center py-16 text-center"
+        <!-- Category Filters -->
+        <div class="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto scrollbar-none">
+          <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto">
+            <button
+              data-category="all"
+              class="blog-filter-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
+              style="background-color: var(--color-hover); color: var(--color-primary-text);"
             >
-              <Icon
-                name="lucide:search-x"
-                size={40}
-                style="color: var(--color-muted-text);"
-              />
-              <p
-                class="mt-4 text-sm font-medium"
-                style="color: var(--color-secondary-text);"
+              {t('blog.all')}
+            </button>
+            {categories.map((cat) => (
+              <button
+                data-category={cat}
+                class="blog-filter-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
+                style="background-color: var(--color-card); color: var(--color-secondary-text);"
               >
-                {t('blog.emptyTitle')}
-              </p>
-              <p
-                class="mt-1 text-xs"
-                style="color: var(--color-muted-text);"
-              >
-                {t('blog.emptySubtitle')}
-              </p>
-            </div>
-
-            <!-- Newsletter -->
-            <div class="mt-12">
-              <Newsletter />
-            </div>
-
+                {currentLocale === 'bn' ? (categoryMapBn[cat] || cat) : cat}
+              </button>
+            ))}
           </div>
         </div>
 
-        <MobileFooter />
-        <GradientFooter />
-      </main>
+        <!-- Post Count -->
+        <p
+          id="blog-post-count"
+          class="text-xs"
+          style="color: var(--color-muted-text);"
+          data-locale={currentLocale}
+        >
+          {posts.length} {currentLocale === 'bn' ? 'টি লেখা পাওয়া গেছে' : (posts.length === 1 ? 'post' : 'posts') + ' found'}
+        </p>
+      </div>
 
-      <!-- AI Portfolio Assistant Chatbot -->
-      <Chatbot />
-    </div>
+      <!-- Posts List -->
+      <div id="blog-posts-grid" class="flex flex-col gap-8">
+        {posts.map((post) => {
+          const slug = post.id.replace(/^bn\//, '');
+          const postHref = currentLocale === 'bn' ? `/bn/blog/${slug}/` : `/blog/${slug}/`;
+          return (
+            <a
+              href={postHref}
+              data-blog-post
+              data-category={post.data.category}
+              data-title={post.data.title.toLowerCase()}
+              data-description={(post.data.description || '').toLowerCase()}
+              data-tags={post.data.tags.join(',').toLowerCase()}
+              class="blog-post-card portfolio-card group relative grid gap-4 pb-1 transition-colors sm:grid-cols-[120px_1fr] sm:gap-6"
+            >
+              <div class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block" />
+
+              {post.data.heroImage && (
+                <div class="z-10 sm:mt-1">
+                  <div class="aspect-[16/10] w-[124px] sm:w-[120px] overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]">
+                    <Image
+                      src={post.data.heroImage}
+                      alt={post.data.title}
+                      width={400}
+                      height={250}
+                      loading="lazy"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div class:list={["z-10 flex flex-col justify-center", post.data.heroImage ? "" : "sm:col-span-2"]}>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wide" style="color: var(--color-muted-text);">
+                    <FormattedDate date={post.data.pubDate} />
+                  </span>
+                  <span
+                    class="rounded-full px-2.5 py-0.5 text-[11px] font-medium border border-[var(--color-border)]"
+                    style="background-color: var(--color-surface); color: var(--color-secondary-text);"
+                  >
+                    {currentLocale === 'bn' ? (categoryMapBn[post.data.category] || post.data.category) : post.data.category}
+                  </span>
+                </div>
+
+                <h2
+                  class="text-base sm:text-lg font-semibold leading-snug transition-colors group-hover:text-[var(--color-accent)]"
+                  style="color: var(--color-primary-text);"
+                >
+                  {post.data.title}
+                  <Icon
+                    name="lucide:arrow-up-right"
+                    class="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </h2>
+
+                {post.data.description && (
+                  <p class="mt-1.5 text-sm leading-relaxed line-clamp-2" style="color: var(--color-secondary-text);">
+                    {post.data.description}
+                  </p>
+                )}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <!-- Empty State -->
+      <div
+        id="blog-empty-state"
+        class="hidden flex-col items-center justify-center py-16 text-center"
+      >
+        <Icon
+          name="lucide:search-x"
+          size={40}
+          style="color: var(--color-muted-text);"
+        />
+        <p
+          class="mt-4 text-sm font-medium"
+          style="color: var(--color-secondary-text);"
+        >
+          {t('blog.emptyTitle')}
+        </p>
+        <p
+          class="mt-1 text-xs"
+          style="color: var(--color-muted-text);"
+        >
+          {t('blog.emptySubtitle')}
+        </p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="mt-14">
+        <Newsletter />
+      </div>
+    </SubpageLayout>
   </body>
 </html>
 
@@ -258,7 +227,6 @@ const categoryMapBn: Record<string, string> = {
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
-
 </style>
 
 <script>
@@ -325,11 +293,11 @@ const categoryMapBn: Record<string, string> = {
       activeCategory = (btn as HTMLElement).dataset.category || "all";
 
       filterButtons.forEach((b) => {
-        b.style.backgroundColor = "var(--color-card)";
-        b.style.color = "var(--color-secondary-text)";
+        (b as HTMLElement).style.backgroundColor = "var(--color-card)";
+        (b as HTMLElement).style.color = "var(--color-secondary-text)";
       });
-      btn.style.backgroundColor = "var(--color-hover)";
-      btn.style.color = "var(--color-primary-text)";
+      (btn as HTMLElement).style.backgroundColor = "var(--color-hover)";
+      (btn as HTMLElement).style.color = "var(--color-primary-text)";
 
       filterPosts();
     });

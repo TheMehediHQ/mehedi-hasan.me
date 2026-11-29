@@ -1,222 +1,155 @@
 ---
-import TopNav from "./TopNav.astro";
+import Sidebar from "./Sidebar.astro";
 import MobileFooter from "./MobileFooter.astro";
-import GradientFooter from "./GradientFooter.astro";
+import ScrollProgress from "../ui/ScrollProgress.astro";
 import Chatbot from "../chat/Chatbot.astro";
 
 import HomeSection from "../../sections/HomeSection.astro";
-
 import ExperienceSection from "../../sections/ExperienceSection.astro";
 import ProjectsSection from "../../sections/ProjectsSection.astro";
 import SkillSection from "../../sections/SkillSection.astro";
 import EducationSection from "../../sections/EducationSection.astro";
-//  import InsightSection from "../../sections/InsightSection.astro";
 import GithubSection from "../../sections/GithubSection.astro";
 import ContactSection from "../../sections/ContactSection.astro";
 
 const sections = [
-  { id: "home", component: HomeSection },
+  { id: "about", component: HomeSection },
   { id: "experience", component: ExperienceSection },
   { id: "projects", component: ProjectsSection },
   { id: "skills", component: SkillSection },
   { id: "education", component: EducationSection },
-  //  { id: "insights", component: InsightSection },
   { id: "github", component: GithubSection },
   { id: "contact", component: ContactSection },
 ];
-
-const sectionIds = sections.map((section) => section.id);
 ---
+
+<ScrollProgress />
 
 <div
   id="portfolio-layout"
-  class="flex h-screen w-full overflow-hidden"
+  class="min-h-screen w-full"
   style="background-color: var(--color-background);"
 >
-  <!-- Main Scroll Container -->
-  <main
-    id="main-scroll-container"
-    class="flex-1 overflow-y-auto scroll-smooth pb-0 lg:pb-0"
-  >
-    <!-- Top Navigation -->
-    <TopNav />
+  <div class="mx-auto min-h-screen max-w-[1000px] px-6 py-8 md:px-10 md:py-12 lg:py-0">
+    <div class="lg:flex lg:justify-between lg:gap-12">
+      <!-- Sticky Left Sidebar (232px) -->
+      <Sidebar />
 
-    {
-      sections.map(({ id, component: Component }) => (
-        <section id={id} data-section={id}>
-          <Component />
-        </section>
-      ))
-    }
+      <!-- Scrollable Right Content Column (~640px) -->
+      <main id="content" class="pt-10 lg:w-full lg:max-w-[640px] lg:py-12 xl:py-16">
+        <div class="space-y-16 lg:space-y-20">
+          {
+            sections.map(({ id, component: Component }) => (
+              <section
+                id={id}
+                data-section={id}
+                class="scroll-mt-14 lg:scroll-mt-16"
+              >
+                <Component />
+              </section>
+            ))
+          }
+        </div>
 
-    <MobileFooter />
-    <GradientFooter />
-  </main>
+        <div class="mt-16 pt-3.5 border-t border-[var(--color-border)]">
+          <MobileFooter compact />
+        </div>
+      </main>
+    </div>
+  </div>
 
   <!-- AI Portfolio Assistant Chatbot -->
   <Chatbot />
 </div>
 
 <script>
-  const sectionIds = [
-    "home",
+  const navSectionIds = [
+    "about",
     "experience",
     "projects",
     "skills",
     "education",
-    "github",
     "contact",
   ];
 
-  const main = document.getElementById("main-scroll-container");
+  const trackedSections = navSectionIds
+    .map((id) => document.getElementById(id))
+    .filter((section): section is HTMLElement => section !== null);
 
-  if (main) {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
+  const scrollToSection = (id: string) => {
+    const targetId = id === "home" ? "about" : id;
+    const section = document.getElementById(targetId);
+    if (!section) return;
 
-    /*
-     * Scroll to section
-     */
-    const scrollToSection = (id: string) => {
-      const section = document.getElementById(id);
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", `#${targetId}`);
+  };
 
-      if (!section || !main) return;
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    const navElement = target.closest<HTMLElement>("[data-nav-section]");
+    if (!navElement) return;
 
-      main.scrollTo({
-        top: section.offsetTop,
-        behavior: "smooth",
-      });
+    const id = navElement.dataset.navSection;
+    if (id && navSectionIds.includes(id)) {
+      event.preventDefault();
+      scrollToSection(id);
+    }
+  });
 
-      history.replaceState(null, "", `#${id}`);
-    };
+  let currentActive = "about";
 
-    /*
-     * Navigation click
-     */
-    document.addEventListener("click", (event) => {
-      const target = event.target as HTMLElement;
+  const setActiveNav = (id: string) => {
+    if (id === currentActive) return;
+    currentActive = id;
 
-      const navElement = target.closest<HTMLElement>(
-        "[data-nav-section]",
-      );
-
-      if (!navElement) return;
-
-      const id = navElement.dataset.navSection;
-
-      if (id && sectionIds.includes(id)) {
-        event.preventDefault();
-        scrollToSection(id);
-      }
+    document.querySelectorAll("[data-nav-section]").forEach((element) => {
+      const navId = element.getAttribute("data-nav-section");
+      element.setAttribute("data-active", navId === id ? "true" : "false");
     });
+  };
 
-    /*
-     * Active section tracking via scroll
-     */
-    let currentActive = "home";
+  let ticking = false;
 
-    const setActiveNav = (id: string) => {
-      if (id === currentActive) return;
-      currentActive = id;
+  const updateActiveSection = () => {
+    const triggerY = window.innerHeight * 0.35;
+    let activeId = navSectionIds[0];
 
-      document
-        .querySelectorAll("[data-nav-section]")
-        .forEach((element) => {
-          const navId = element.getAttribute("data-nav-section");
-          element.setAttribute("data-active", navId === id ? "true" : "false");
-        });
-
-      history.replaceState(null, "", `#${id}`);
-    };
-
-    let ticking = false;
-
-    const updateActiveSection = () => {
-      const scrollTop = main.scrollTop;
-      const offset = main.clientHeight * 0.3;
-
-      let activeId = sectionIds[0];
-
-      for (const section of sections) {
-        if (section.offsetTop - offset <= scrollTop) {
-          activeId = section.id;
-        }
+    for (const section of trackedSections) {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        activeId = section.id;
       }
+    }
 
-      setActiveNav(activeId);
-      ticking = false;
-    };
+    if (
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 40
+    ) {
+      activeId = navSectionIds[navSectionIds.length - 1];
+    }
 
-    main.addEventListener("scroll", () => {
+    setActiveNav(activeId);
+    ticking = false;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
       if (!ticking) {
         requestAnimationFrame(updateActiveSection);
         ticking = true;
       }
+    },
+    { passive: true }
+  );
+
+  updateActiveSection();
+
+  const initialHash = window.location.hash.replace("#", "");
+  if (initialHash && (navSectionIds.includes(initialHash) || initialHash === "home")) {
+    requestAnimationFrame(() => {
+      scrollToSection(initialHash);
     });
-
-    updateActiveSection();
-
-    /*
-     * Keyboard navigation
-     */
-    document.addEventListener("keydown", (event) => {
-      const activeElement = document.querySelector(
-        "[data-nav-section][data-active='true']",
-      );
-
-      const activeId =
-        activeElement?.getAttribute("data-nav-section") ||
-        sectionIds[0];
-
-      const currentIndex = sectionIds.indexOf(activeId);
-
-      if (currentIndex === -1) return;
-
-      if (
-        event.key === "ArrowDown" ||
-        event.key === "PageDown"
-      ) {
-        event.preventDefault();
-
-        const nextIndex = Math.min(
-          currentIndex + 1,
-          sectionIds.length - 1,
-        );
-
-        scrollToSection(sectionIds[nextIndex]);
-      }
-
-      if (
-        event.key === "ArrowUp" ||
-        event.key === "PageUp"
-      ) {
-        event.preventDefault();
-
-        const previousIndex = Math.max(
-          currentIndex - 1,
-          0,
-        );
-
-        scrollToSection(sectionIds[previousIndex]);
-      }
-    });
-
-    /*
-     * Handle initial hash
-     */
-    const initialHash = window.location.hash.replace(
-      "#",
-      "",
-    );
-
-    if (
-      initialHash &&
-      sectionIds.includes(initialHash)
-    ) {
-      requestAnimationFrame(() => {
-        scrollToSection(initialHash);
-      });
-    }
   }
 </script>

@@ -1,22 +1,43 @@
 ---
+import { Icon } from "astro-icon/components";
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import ExperienceCard from "@/components/ui/ExperienceCard.astro";
 import { experiences, experiencesBn } from "@/data/experience";
+import { personalInfo } from "@/data/personalInfo";
 import { useTranslations } from "@/i18n/ui";
 
 const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
 const t = useTranslations(currentLocale);
-const currentExperiences = currentLocale === "bn" ? experiencesBn : experiences;
+const currentExperiences = isBn ? experiencesBn : experiences;
 ---
 
-<div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
-  <div class="max-w-3xl mx-auto">
-    <SectionTitle title={t("section.experience")} subtitle="" />
+<div>
+  <SectionTitle title={t("section.experience")} />
 
-    <div class="space-y-6 lg:space-y-10">
-      {currentExperiences.map((experience, index) => (
-        <ExperienceCard experience={experience} index={index} />
-      ))}
-    </div>
+  <ol class="space-y-8">
+    {
+      currentExperiences.map((experience, index) => (
+        <li>
+          <ExperienceCard experience={experience} index={index} />
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="mt-7">
+    <a
+      href={personalInfo.resume}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group inline-flex items-center gap-1.5 text-[13px] font-semibold transition-colors hover:text-[var(--color-accent)]"
+      style="color: var(--color-primary-text);"
+    >
+      <span>{isBn ? "সম্পূর্ণ জীবনবৃত্তান্ত দেখুন" : "View Full Resume"}</span>
+      <Icon
+        name="lucide:arrow-up-right"
+        class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      />
+    </a>
   </div>
 </div>

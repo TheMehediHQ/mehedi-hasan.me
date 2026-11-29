@@ -1,0 +1,61 @@
+---
+import { Icon } from "astro-icon/components";
+import Sidebar from "./Sidebar.astro";
+import MobileFooter from "./MobileFooter.astro";
+import ScrollProgress from "../ui/ScrollProgress.astro";
+import Chatbot from "../chat/Chatbot.astro";
+import { personalInfo } from "../../data/personalInfo";
+
+interface Props {
+  showBackHome?: boolean;
+}
+
+const { showBackHome = true } = Astro.props;
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+---
+
+<ScrollProgress />
+
+<div
+  id="portfolio-layout"
+  class="min-h-screen w-full"
+  style="background-color: var(--color-background);"
+>
+  <div class="mx-auto min-h-screen max-w-[1000px] px-6 py-8 md:px-10 md:py-12 lg:py-0">
+    <div class="lg:flex lg:justify-between lg:gap-12">
+      <!-- Sticky Left Sidebar (232px) -->
+      <Sidebar />
+
+      <!-- Right Content Column (~640px) -->
+      <main id="content" class="pt-10 lg:w-full lg:max-w-[640px] lg:py-12 xl:py-16">
+        {
+          showBackHome && (
+            <div class="mb-6">
+              <a
+                href={isBn ? "/bn" : "/"}
+                class="group inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors"
+                style="color: var(--color-accent);"
+              >
+                <Icon
+                  name="lucide:arrow-left"
+                  class="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
+                />
+                <span>{isBn ? "মেহেদী হাসান" : personalInfo.name}</span>
+              </a>
+            </div>
+          )
+        }
+
+        <slot />
+
+        <div class="mt-16 pt-3.5 border-t border-[var(--color-border)]">
+          <MobileFooter compact />
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- AI Portfolio Assistant Chatbot -->
+  <Chatbot />
+</div>

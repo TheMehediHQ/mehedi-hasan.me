@@ -9,14 +9,16 @@ const t = useTranslations(currentLocale);
 const currentProjects = currentLocale === "bn" ? projectsBn : projects;
 ---
 
-<div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
-  <div class="max-w-3xl mx-auto">
-    <SectionTitle title={t("section.projects")} subtitle="" class="text-left" />
+<div>
+  <SectionTitle title={t("section.projects")} />
 
-    <div class="flex flex-col gap-6 lg:gap-10">
-      {currentProjects.map((project, index) => (
-        <ProjectCard project={project} index={index} />
-      ))}
-    </div>
-  </div>
+  <ul class="space-y-8">
+    {
+      currentProjects.map((project, index) => (
+        <li>
+          <ProjectCard project={project} index={index} />
+        </li>
+      ))
+    }
+  </ul>
 </div>

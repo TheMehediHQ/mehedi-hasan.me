@@ -9,14 +9,16 @@ const t = useTranslations(currentLocale);
 const currentEducations = currentLocale === "bn" ? educationsBn : educations;
 ---
 
-<div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
-  <div class="max-w-3xl mx-auto">
-    <SectionTitle title={t("section.education")} subtitle="" />
+<div>
+  <SectionTitle title={t("section.education")} />
 
-    <div class="space-y-6 lg:space-y-10">
-      {currentEducations.map((education, index) => (
-        <EducationCard education={education} index={index} />
-      ))}
-    </div>
-  </div>
+  <ol class="space-y-8">
+    {
+      currentEducations.map((education, index) => (
+        <li>
+          <EducationCard education={education} index={index} />
+        </li>
+      ))
+    }
+  </ol>
 </div>

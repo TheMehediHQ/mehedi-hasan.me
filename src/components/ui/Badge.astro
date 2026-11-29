@@ -8,7 +8,7 @@ const { variant = "default", class: className = "" } = Astro.props;
 
 const variantStyles = {
   default:
-    "background-color: var(--color-surface); color: var(--color-secondary-text); border: 1px solid var(--color-border);",
+    "background-color: transparent; color: var(--color-secondary-text); border: 1px solid var(--color-border);",
   primary:
     "background-color: var(--color-accent); color: var(--color-button-primary-text); border: none;",
   success: "background-color: #059669; color: #FFFFFF; border: none;",
@@ -16,7 +16,7 @@ const variantStyles = {
 ---
 
 <span
-  class:list={["inline-flex items-center px-3 py-1 rounded-full text-xs font-medium", className]}
+  class:list={["inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium leading-4", className]}
   style={variantStyles[variant]}
 >
   <slot />

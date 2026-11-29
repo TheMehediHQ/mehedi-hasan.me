@@ -7,50 +7,29 @@ const currentLocale = Astro.currentLocale ?? "en";
 const t = useTranslations(currentLocale);
 ---
 
-<section class="px-4 py-8 sm:px-8 sm:py-12 lg:px-16">
-  <div class="mx-auto max-w-3xl">
-    <SectionTitle title={t("section.skills")} subtitle="" />
+<div>
+  <SectionTitle title={t("section.skills")} />
 
-    <div class="animate-on-scroll grid grid-cols-4 gap-x-8 gap-y-10 sm:grid-cols-5 sm:gap-x-10 md:grid-cols-6 lg:grid-cols-7">
-      {skills.slice(0, 20).map((skill) => (
-        <div class="group flex flex-col items-center justify-center">
+  <ul class="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 md:grid-cols-4">
+    {
+      skills.map((skill) => (
+        <li class="flex items-center gap-2.5 py-1">
           <img
             src={`/tech/${skill.icon || "default.svg"}`}
             alt={skill.name}
-            width="40"
-            height="40"
+            width="20"
+            height="20"
             loading="lazy"
-            class="object-contain transition-all duration-300"
+            class="h-5 w-5 shrink-0 object-contain"
           />
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-<style>
-  .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-  .animate-on-scroll.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
-
-<script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: "-20%" }
-  );
-  document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe(el));
-</script>
+          <span
+            class="text-[13px] font-medium truncate"
+            style="color: var(--color-secondary-text);"
+          >
+            {skill.name}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

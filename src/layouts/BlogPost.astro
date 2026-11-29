@@ -2,12 +2,9 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
-import TopNav from '../components/layout/TopNav.astro';
-import MobileFooter from '../components/layout/MobileFooter.astro';
-import GradientFooter from '../components/layout/GradientFooter.astro';
+import SubpageLayout from '../components/layout/SubpageLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Newsletter from '../components/Newsletter.astro';
-import Chatbot from '../components/chat/Chatbot.astro';
 import { Icon } from 'astro-icon/components';
 
 type Props = CollectionEntry<'blog'>['data'];
@@ -22,134 +19,98 @@ const currentLocale = Astro.currentLocale ?? 'en';
   </head>
 
   <body>
-    <div
-      id="portfolio-layout"
-      class="flex h-screen w-full overflow-hidden"
-      style="background-color: var(--color-background);"
-    >
-      <!-- Main Content -->
-      <main
-        id="main-scroll-container"
-        class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
-      >
-        <!-- Top Navigation -->
-        <TopNav />
+    <SubpageLayout showBackHome={false}>
+      <article>
+        <!-- Back Link -->
+        <a
+          href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
+          class="group inline-flex items-center gap-1.5 text-sm font-semibold mb-6 transition-colors duration-200"
+          style="color: var(--color-accent);"
+        >
+          <Icon name="lucide:arrow-left" size={14} class="transition-transform group-hover:-translate-x-1" />
+          {currentLocale === 'bn' ? 'ব্লগে ফিরে যান' : 'Back to Blog'}
+        </a>
 
-        <article>
-          <!-- Hero Image -->
+        <!-- Hero Image -->
         {heroImage && (
-  <div class="px-4 sm:px-8 lg:px-16 pt-6 sm:pt-8">
-    <div class="mx-auto max-w-[820px]">
-      <Image
-        src={heroImage}
-        alt={description || title}
-        width={820}
-        height={460}
-        loading="eager"
-        fetchpriority="high"
-        class="w-full rounded-2xl object-cover"
-      />
-    </div>
-  </div>
-)}
-
-          <div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
-            <div class="max-w-3xl mx-auto">
-
-              <!-- Back Link -->
-              <a
-                href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-                class="inline-flex items-center gap-1.5 text-sm mb-6 transition-colors duration-200 hover:opacity-70"
-                style="color: var(--color-accent);"
-              >
-                <Icon name="lucide:arrow-left" size={14} />
-                {currentLocale === 'bn' ? 'ব্লগে ফিরে যান' : 'Back to Blog'}
-              </a>
-
-              <!-- Header -->
-              <header class="mb-8 sm:mb-10">
-                <div class="flex items-center gap-3 mb-3">
-                  <Icon name="lucide:calendar" size={14} style="color: var(--color-muted-text);" />
-                  <span class="text-sm" style="color: var(--color-muted-text);">
-                    <FormattedDate date={pubDate} />
-                  </span>
-                  {updatedDate && (
-                    <span class="text-xs italic" style="color: var(--color-muted-text);">
-                      · {currentLocale === 'bn' ? 'পরিমার্জিত ' : 'Updated '} <FormattedDate date={updatedDate} />
-                    </span>
-                  )}
-                </div>
-
-                <h1
-                  class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight"
-                  style="color: var(--color-primary-text);"
-                >
-                  {title}
-                </h1>
-
-                {description && (
-                  <p class="mt-3 text-base sm:text-lg" style="color: var(--color-secondary-text);">
-                    {description}
-                  </p>
-                )}
-              </header>
-
-              <!-- Post Content -->
-              <div class="blog-prose">
-                <slot />
-              </div>
-
-
-
-  <!-- Newsletter -->
-              <div class="mt-12">
-                <Newsletter />
-              </div>
-
-
-
-
-
-
-              <!-- Bottom Nav -->
-<div
-  class="mt-12 pt-6 flex items-center justify-between gap-4"
-  style="border-top: 1px solid var(--color-border);"
->
-  <a
-    href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-    class="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 hover:brightness-125"
-    style="color: var(--color-accent);"
-  >
-    <Icon name="lucide:arrow-left" size={14} />
-    {currentLocale === 'bn' ? 'সব লেখা' : 'All Posts'}
-  </a>
-
-  <button
-    id="back-to-top"
-    type="button"
-    class="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 hover:brightness-125 cursor-pointer"
-    style="color: var(--color-accent);"
-    aria-label="Back to top"
-  >
-    {currentLocale === 'bn' ? 'উপরে যান' : 'Back to Top'}
-    <Icon name="lucide:arrow-up" size={14} />
-  </button>
-</div>
-
-            
-
-            </div>
+          <div class="mb-8">
+            <Image
+              src={heroImage}
+              alt={description || title}
+              width={820}
+              height={460}
+              loading="eager"
+              fetchpriority="high"
+              class="w-full rounded-xl border border-[var(--color-border)] object-cover"
+            />
           </div>
-        </article>
+        )}
 
-        <MobileFooter />
-        <GradientFooter />
-      </main>
+        <!-- Header -->
+        <header class="mb-8">
+          <div class="flex items-center gap-3 mb-3">
+            <Icon name="lucide:calendar" size={14} style="color: var(--color-muted-text);" />
+            <span class="text-xs font-semibold uppercase tracking-wide" style="color: var(--color-muted-text);">
+              <FormattedDate date={pubDate} />
+            </span>
+            {updatedDate && (
+              <span class="text-xs italic" style="color: var(--color-muted-text);">
+                · {currentLocale === 'bn' ? 'পরিমার্জিত ' : 'Updated '} <FormattedDate date={updatedDate} />
+              </span>
+            )}
+          </div>
 
-      <!-- AI Portfolio Assistant Chatbot -->
-      <Chatbot />
-    </div>
+          <h1
+            class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight"
+            style="color: var(--color-primary-text);"
+          >
+            {title}
+          </h1>
+
+          {description && (
+            <p class="mt-3 text-base" style="color: var(--color-secondary-text);">
+              {description}
+            </p>
+          )}
+        </header>
+
+        <!-- Post Content -->
+        <div class="blog-prose">
+          <slot />
+        </div>
+
+        <!-- Newsletter -->
+        <div class="mt-12">
+          <Newsletter />
+        </div>
+
+        <!-- Bottom Nav -->
+        <div
+          class="mt-12 pt-6 flex items-center justify-between gap-4"
+          style="border-top: 1px solid var(--color-border);"
+        >
+          <a
+            href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
+            class="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 hover:brightness-125"
+            style="color: var(--color-accent);"
+          >
+            <Icon name="lucide:arrow-left" size={14} />
+            {currentLocale === 'bn' ? 'সব লেখা' : 'All Posts'}
+          </a>
+
+          <button
+            id="back-to-top"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 hover:brightness-125 cursor-pointer"
+            style="color: var(--color-accent);"
+            aria-label="Back to top"
+          >
+            {currentLocale === 'bn' ? 'উপরে যান' : 'Back to Top'}
+            <Icon name="lucide:arrow-up" size={14} />
+          </button>
+        </div>
+      </article>
+    </SubpageLayout>
   </body>
 </html>
 
@@ -348,10 +309,9 @@ const currentLocale = Astro.currentLocale ?? 'en';
 
 <script>
   const backToTop = document.getElementById("back-to-top");
-  const scrollContainer = document.getElementById("main-scroll-container");
 
   backToTop?.addEventListener("click", () => {
-    scrollContainer?.scrollTo({
+    window.scrollTo({
       top: 0,
       behavior: "smooth",
     });

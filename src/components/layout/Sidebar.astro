@@ -250,7 +250,7 @@ const isRouteActive = (path: string) =>
 
     <!-- Identity (hidden on mobile sub-pages; preserved on desktop) -->
     <div class={isHome ? "block" : "hidden lg:block"}>
-      <div class="mb-4 h-12 w-12 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
+      <div class="mb-4 h-12 w-12 overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]">
         <img
           src={personalInfo.profile}
           alt={personalInfo.name}

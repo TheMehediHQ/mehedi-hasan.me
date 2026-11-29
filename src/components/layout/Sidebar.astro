@@ -40,7 +40,7 @@ const isRouteActive = (path: string) =>
 >
   <div>
     <!-- Mobile Top Utility Bar (GitHub mobile style: hamburger + brand left, controls right) -->
-    <div class="mb-8 flex items-center justify-between gap-3 lg:hidden">
+    <div class:list={["flex items-center justify-between gap-3 lg:hidden", isHome ? "mb-8" : "mb-2"]}>
       <div class="flex items-center gap-2.5">
         <button
           id="sidebar-mobile-menu-btn"
@@ -247,8 +247,8 @@ const isRouteActive = (path: string) =>
       </div>
     </aside>
 
-    <!-- Identity -->
-    <div>
+    <!-- Identity (hidden on mobile sub-pages; preserved on desktop) -->
+    <div class={isHome ? "block" : "hidden lg:block"}>
       <div class="mb-4 h-12 w-12 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
         <img
           src={personalInfo.profile}
@@ -337,7 +337,7 @@ const isRouteActive = (path: string) =>
   </div>
 
   <!-- Bottom Socials, Resume & Controls -->
-  <div class="mt-8 space-y-3 lg:mt-4">
+  <div class={isHome ? "mt-8 space-y-3 lg:mt-4" : "hidden lg:block lg:mt-4 lg:space-y-3"}>
     <div class="flex items-center justify-between gap-3">
       <ul class="flex items-center gap-2 lg:gap-4" aria-label="Social media">
         {

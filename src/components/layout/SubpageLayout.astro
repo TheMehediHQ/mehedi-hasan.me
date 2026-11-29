@@ -1,16 +1,7 @@
 ---
-import { Icon } from "astro-icon/components";
 import Sidebar from "./Sidebar.astro";
 import MobileFooter from "./MobileFooter.astro";
 import ScrollProgress from "../ui/ScrollProgress.astro";
-
-interface Props {
-  showBackHome?: boolean;
-}
-
-const { showBackHome = true } = Astro.props;
-const currentLocale = Astro.currentLocale ?? "en";
-const isBn = currentLocale === "bn";
 ---
 
 <ScrollProgress />
@@ -26,26 +17,8 @@ const isBn = currentLocale === "bn";
       <Sidebar />
 
       <!-- Right Content Column (~640px) -->
-      <main id="content" class="min-w-0 pt-10 lg:flex lg:min-h-screen lg:w-full lg:max-w-[640px] lg:flex-col lg:py-12 xl:py-16">
+      <main id="content" class="min-w-0 pt-4 lg:flex lg:min-h-screen lg:w-full lg:max-w-[640px] lg:flex-col lg:py-12 xl:py-16">
         <div class="flex-1">
-          {
-            showBackHome && (
-              <div class="mb-6">
-                <a
-                  href={isBn ? "/bn" : "/"}
-                  class="group inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors"
-                  style="color: var(--color-accent);"
-                >
-                  <Icon
-                    name="lucide:arrow-left"
-                    class="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
-                  />
-                  <span>{isBn ? "হোমে ফিরে যান" : "Back to Home"}</span>
-                </a>
-              </div>
-            )
-          }
-
           <slot />
         </div>
 

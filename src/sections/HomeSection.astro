@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { personalInfo } from "../data/personalInfo";
+import { socials } from "../data/socials";
 import SectionTitle from "../components/ui/SectionTitle.astro";
 import { useTranslations } from "../i18n/ui";
 
@@ -31,7 +32,7 @@ const t = useTranslations(currentLocale);
     </p>
   </div>
 
-  <!-- Focused Actions Row: Copy Email, Resume, Ask Me -->
+  <!-- Minimal Links Row: Email, Socials, Resume, Ask Me -->
   <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] font-medium">
     <button
       id="hero-copy-email-btn"
@@ -48,6 +49,20 @@ const t = useTranslations(currentLocale);
       <span id="hero-email-label">hello@mehedi-hasan.me</span>
       <Icon id="hero-email-copy-icon" name="lucide:copy" class="h-3 w-3 opacity-45 transition-opacity group-hover:opacity-90" />
     </button>
+
+    {
+      socials.map((social) => (
+        <a
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-1 text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)]"
+        >
+          <span>{social.label}</span>
+          <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      ))
+    }
 
     <a
       href={personalInfo.resume}

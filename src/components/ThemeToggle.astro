@@ -3,12 +3,13 @@ import { Icon } from "astro-icon/components";
 ---
 
 <button
-  class="theme-toggle-btn flex min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] items-center justify-center rounded-md text-neutral-500 dark:text-neutral-400 hover:text-[var(--color-primary-text)] hover:bg-[var(--color-hover)] transition-colors cursor-pointer"
+  class="theme-toggle-btn flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-[var(--nav-active-bg)]"
   type="button"
   aria-label="Toggle theme"
+  style="color: var(--color-primary-text);"
 >
-  <Icon name="lucide:moon" class="theme-icon-moon w-4 h-4" aria-hidden="true" />
-  <Icon name="lucide:sun" class="theme-icon-sun w-4 h-4 hidden" aria-hidden="true" />
+  <Icon name="lucide:moon" class="theme-icon-moon h-4 w-4" />
+  <Icon name="lucide:sun" class="theme-icon-sun h-4 w-4 hidden" />
 </button>
 
 <script>

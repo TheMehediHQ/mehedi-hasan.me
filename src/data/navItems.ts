@@ -1,43 +1,71 @@
-export interface NavItem {
+export interface NavDropdownItem {
   id: string;
   label: string;
   path: string;
+  icon?: string;
   href?: string;
+}
+
+export interface NavItem {
+  id: string;
+  label: string;
+  path?: string;
+  icon?: string;
+  href?: string;
+  children?: NavDropdownItem[];
 }
 
 export const navItems: NavItem[] = [
   {
-    id: "home",
-    label: "Home",
-    path: "/",
+    id: "experience",
+    label: "Experience",
+    path: "#experience",
+    icon: "Briefcase",
   },
   {
     id: "projects",
     label: "Projects",
     path: "#projects",
+    icon: "FolderOpen",
   },
   {
     id: "blog",
     label: "Blog",
     path: "/blog",
+    icon: "BookOpen",
   },
   {
-    id: "media",
-    label: "Media",
-    path: "/media",
+    id: "more",
+    label: "More",
+    children: [
+      {
+        id: "certificates",
+        label: "Certificates",
+        path: "/certificates",
+        icon: "Award",
+      },
+      {
+        id: "quotes",
+        label: "Quotes",
+        path: "/quotes",
+        icon: "Quote",
+      },
+      {
+        id: "media",
+        label: "Media",
+        path: "/media",
+        icon: "Film",
+      },
+    ],
   },
   {
-    id: "quotes",
-    label: "Quotes",
-    path: "/quotes",
-  },
-  {
-    id: "certificates",
-    label: "Certificates",
-    path: "/certificates",
+    id: "contact",
+    label: "Contact",
+    path: "#contact",
+    icon: "Mail",
   },
 ];
 
 export const sectionIds = navItems
-  .filter((item) => !item.href && item.path.startsWith("#"))
+  .filter((item) => !item.href && item.path)
   .map((item) => item.id);

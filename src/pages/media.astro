@@ -2,6 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import TopNav from "../components/layout/TopNav.astro";
 import MobileFooter from "../components/layout/MobileFooter.astro";
+import GradientFooter from "../components/layout/GradientFooter.astro";
 import Chatbot from "../components/chat/Chatbot.astro";
 import { mediaEvents, mediaEventsBn } from "../data/media";
 import { Icon } from "astro-icon/components";
@@ -47,30 +48,31 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
 <body>
   <div
     id="portfolio-layout"
-    class="flex h-dvh w-full overflow-hidden"
+    class="flex h-screen w-full overflow-hidden"
     style="background-color: var(--color-background);"
   >
     <!-- Main Content -->
     <main
       id="main-scroll-container"
-      class="flex-1 min-w-0 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
+      class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
     >
       <!-- Top Navigation -->
       <TopNav />
 
-      <div class="mx-auto max-w-[640px] px-6 pt-2 sm:pt-4 pb-20">
+      <div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
+        <div class="max-w-3xl mx-auto">
 
-          <!-- Page Header -->
-          <header class="mb-8">
+          <!-- Page Header (Exact match to reference UI) -->
+          <header class="mb-10 sm:mb-14">
             <h1
-              class="text-[23px] sm:text-[26px] font-medium tracking-tight leading-snug"
+              class="text-2xl sm:text-3xl font-bold tracking-tight"
               style="color: var(--color-primary-text);"
             >
               {isBn ? "মিডিয়া" : "Media"}
             </h1>
             <p
-              class="text-[16px] sm:text-[17px] leading-[1.7] mt-1.5"
-              style="color: var(--color-secondary-text);"
+              class="text-sm italic mt-1.5"
+              style="color: var(--color-muted-text);"
             >
               {isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
             </p>
@@ -83,13 +85,13 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
                 <!-- Event Title & Subtitle / Location / Date -->
                 <div class="mb-3 sm:mb-4">
                   <h2
-                    class="text-[17px] sm:text-[18px] font-medium tracking-tight"
+                    class="text-base sm:text-lg font-bold tracking-tight"
                     style="color: var(--color-primary-text);"
                   >
                     {event.title}
                   </h2>
                   <p
-                    class="text-[14px] sm:text-[15px] mt-0.5"
+                    class="text-xs sm:text-sm mt-0.5"
                     style="color: var(--color-muted-text);"
                   >
                     {[
@@ -126,9 +128,12 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
               </section>
             ))}
           </div>
+
+        </div>
       </div>
 
       <MobileFooter />
+      <GradientFooter />
     </main>
 
     <!-- AI Portfolio Assistant Chatbot -->
@@ -144,18 +149,18 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
     <button
       id="lightbox-close"
       type="button"
-      class="absolute top-4 right-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+      class="absolute top-4 right-4 z-10 rounded-full p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
       aria-label="Close"
     >
       <Icon name="lucide:x" class="w-6 h-6" />
     </button>
 
-    <div class="w-full max-w-4xl max-h-[90dvh] flex flex-col items-center">
+    <div class="max-w-4xl max-h-[90vh] flex flex-col items-center">
       <img
         id="lightbox-img"
         src=""
         alt=""
-        class="max-w-full max-h-[76dvh] sm:max-h-[82dvh] object-contain rounded-lg shadow-2xl"
+        class="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl"
       />
       <p
         id="lightbox-caption"

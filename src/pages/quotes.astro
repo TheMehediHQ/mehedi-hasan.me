@@ -41,7 +41,7 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
 
     <!-- Category Filter Pills -->
     <div class="mb-8 flex flex-col gap-3">
-      <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto scrollbar-none">
+      <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto overflow-y-hidden scrollbar-none">
         <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto" id="inspiration-filters">
           {categories.map((cat, idx) => (
             <button

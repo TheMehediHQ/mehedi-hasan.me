@@ -74,7 +74,7 @@ const categoryMapBn: Record<string, string> = {
         </div>
 
         <!-- Category Filters -->
-        <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto scrollbar-none">
+        <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto overflow-y-hidden scrollbar-none">
           <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto">
             <button
               data-category="all"
@@ -206,14 +206,6 @@ const categoryMapBn: Record<string, string> = {
 
 <style>
   .blog-post-card[hidden] {
-    display: none;
-  }
-
-  .scrollbar-none {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
 </style>

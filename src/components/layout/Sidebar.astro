@@ -37,7 +37,7 @@ const isRouteActive = (path: string) =>
 ---
 
 <header
-  class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[232px] lg:shrink-0 lg:flex-col lg:justify-between lg:overflow-y-auto lg:py-12 xl:py-16"
+  class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[232px] lg:shrink-0 lg:flex-col lg:justify-between lg:overflow-x-hidden lg:overflow-y-auto lg:py-12 xl:py-16"
 >
   <div>
     <!-- Mobile Top Utility Bar (GitHub mobile style: hamburger + brand left, controls right) -->
@@ -339,7 +339,7 @@ const isRouteActive = (path: string) =>
 
   <!-- Bottom Socials, Resume & Controls (desktop sidebar footer; mobile uses About & drawer) -->
   <div class="hidden lg:block lg:mt-4 lg:space-y-3">
-    <div class="flex items-center justify-between gap-3">
+    <div class="flex items-center justify-between gap-3 pr-0.5">
       <ul class="flex items-center gap-2 lg:gap-4" aria-label="Social media">
         {
           socials.map((social) => (

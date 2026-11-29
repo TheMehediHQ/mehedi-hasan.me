@@ -213,3 +213,21 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--color-hover);
   }
 }
+
+.filter-pill {
+  background-color: transparent;
+  color: var(--color-secondary-text);
+  border: 1px solid var(--color-border);
+}
+
+.filter-pill:hover {
+  background-color: var(--color-hover);
+  color: var(--color-primary-text);
+  border-color: var(--color-hover-border);
+}
+
+.filter-pill[data-active="true"] {
+  background-color: var(--color-hover);
+  color: var(--color-primary-text);
+  border-color: var(--color-accent);
+}

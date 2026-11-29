@@ -36,10 +36,9 @@ const t = useTranslations(currentLocale);
   <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] font-medium">
     <a
       href="mailto:hello@mehedi-hasan.me"
-      class="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--color-accent)]"
-      style="color: var(--color-primary-text);"
+      class="inline-flex items-center gap-1.5 text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
     >
-      <Icon name="lucide:mail" class="h-3.5 w-3.5" style="color: var(--color-secondary-text);" />
+      <Icon name="lucide:mail" class="h-3.5 w-3.5 opacity-75" />
       <span>hello@mehedi-hasan.me</span>
     </a>
 
@@ -49,11 +48,10 @@ const t = useTranslations(currentLocale);
           href={social.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 transition-colors hover:text-[var(--color-accent)]"
-          style="color: var(--color-secondary-text);"
+          class="group inline-flex items-center gap-1 text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)]"
         >
           <span>{social.label}</span>
-          <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-70" />
+          <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       ))
     }

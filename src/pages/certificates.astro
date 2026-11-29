@@ -34,9 +34,7 @@ const currentCertificates = isBn ? certificatesBn : certificates;
     <!-- Certificates List -->
     <div class="space-y-8">
       {currentCertificates.map((cert, index) => (
-        <div class="portfolio-card relative rounded-lg transition-colors">
-          <CertificateCard certificate={cert} index={index} />
-        </div>
+        <CertificateCard certificate={cert} index={index} />
       ))}
     </div>
 

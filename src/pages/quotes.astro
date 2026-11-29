@@ -47,11 +47,11 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
             <button
               type="button"
               data-filter={cat.key}
+              data-active={idx === 0 ? "true" : "false"}
               class:list={[
-                "inspiration-filter-btn shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer",
+                "inspiration-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer",
                 idx === 0 ? "active" : ""
               ]}
-              style={idx === 0 ? "background-color: var(--color-hover); color: var(--color-primary-text); border: 1px solid var(--color-border);" : "background-color: transparent; color: var(--color-secondary-text); border: 1px solid transparent;"}
             >
               {cat.label}
             </button>
@@ -100,15 +100,11 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
 
           filterBtns.forEach((b) => {
             b.classList.remove("active");
-            b.style.backgroundColor = "transparent";
-            b.style.color = "var(--color-secondary-text)";
-            b.style.borderColor = "transparent";
+            b.setAttribute("data-active", "false");
           });
 
           btn.classList.add("active");
-          btn.style.backgroundColor = "var(--color-hover)";
-          btn.style.color = "var(--color-primary-text)";
-          btn.style.borderColor = "var(--color-border)";
+          btn.setAttribute("data-active", "true");
 
           let visibleCount = 0;
           items.forEach((item) => {

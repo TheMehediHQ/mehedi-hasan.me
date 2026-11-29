@@ -11,12 +11,14 @@ interface Props {
 const { certificate, index = 0 } = Astro.props;
 ---
 
-<div>
+<div class="portfolio-card group relative pb-1 transition-colors">
+  <div class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block" />
+
   <a
     href={certificate.credentialUrl}
     target="_blank"
     rel="noopener noreferrer"
-    class="transition-colors duration-200 h-full block"
+    class="relative z-10 block h-full"
   >
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4 mb-3 sm:mb-4">
       <div class="flex items-center gap-3 min-w-0">
@@ -32,8 +34,7 @@ const { certificate, index = 0 } = Astro.props;
 
         <div>
           <h3
-            class="text-[17px] font-semibold leading-snug"
-            style="color: var(--color-primary-text);"
+            class="text-[17px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
           >
             {certificate.name}
           </h3>
@@ -67,7 +68,7 @@ const { certificate, index = 0 } = Astro.props;
         style="color: var(--color-accent);"
       >
         {Astro.currentLocale === 'bn' ? 'সনদপত্র দেখুন' : 'View Credential'}
-        <Icon name="lucide:external-link" size={12} />
+        <Icon name="lucide:external-link" size={12} class="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </span>
     </div>
   </a>

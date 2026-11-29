@@ -78,16 +78,16 @@ const categoryMapBn: Record<string, string> = {
           <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto">
             <button
               data-category="all"
-              class="blog-filter-btn shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
-              style="background-color: var(--color-hover); color: var(--color-primary-text);"
+              data-active="true"
+              class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
             >
               {t('blog.all')}
             </button>
             {categories.map((cat) => (
               <button
                 data-category={cat}
-                class="blog-filter-btn shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
-                style="background-color: var(--color-card); color: var(--color-secondary-text);"
+                data-active="false"
+                class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
               >
                 {currentLocale === 'bn' ? (categoryMapBn[cat] || cat) : cat}
               </button>
@@ -152,8 +152,7 @@ const categoryMapBn: Record<string, string> = {
                 </div>
 
                 <h2
-                  class="text-[17px] font-semibold leading-snug transition-colors group-hover:text-[var(--color-accent)]"
-                  style="color: var(--color-primary-text);"
+                  class="text-[17px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
                 >
                   {post.data.title}
                   <Icon
@@ -283,11 +282,9 @@ const categoryMapBn: Record<string, string> = {
       activeCategory = (btn as HTMLElement).dataset.category || "all";
 
       filterButtons.forEach((b) => {
-        (b as HTMLElement).style.backgroundColor = "var(--color-card)";
-        (b as HTMLElement).style.color = "var(--color-secondary-text)";
+        (b as HTMLElement).setAttribute("data-active", "false");
       });
-      (btn as HTMLElement).style.backgroundColor = "var(--color-hover)";
-      (btn as HTMLElement).style.color = "var(--color-primary-text)";
+      (btn as HTMLElement).setAttribute("data-active", "true");
 
       filterPosts();
     });

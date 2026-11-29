@@ -24,8 +24,7 @@ const currentLocale = Astro.currentLocale ?? 'en';
         <!-- Back Link -->
         <a
           href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-          class="group inline-flex items-center gap-1.5 text-sm font-semibold mb-6 transition-colors duration-200"
-          style="color: var(--color-accent);"
+          class="group inline-flex items-center gap-1.5 text-sm font-semibold mb-6 text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)]"
         >
           <Icon name="lucide:arrow-left" size={14} class="transition-transform group-hover:-translate-x-1" />
           {currentLocale === 'bn' ? 'ব্লগে ফিরে যান' : 'Back to Blog'}
@@ -91,22 +90,20 @@ const currentLocale = Astro.currentLocale ?? 'en';
         >
           <a
             href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-            class="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 hover:brightness-125"
-            style="color: var(--color-accent);"
+            class="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)]"
           >
-            <Icon name="lucide:arrow-left" size={14} />
+            <Icon name="lucide:arrow-left" size={14} class="transition-transform group-hover:-translate-x-0.5" />
             {currentLocale === 'bn' ? 'সব লেখা' : 'All Posts'}
           </a>
 
           <button
             id="back-to-top"
             type="button"
-            class="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 hover:brightness-125 cursor-pointer"
-            style="color: var(--color-accent);"
+            class="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)] cursor-pointer"
             aria-label="Back to top"
           >
             {currentLocale === 'bn' ? 'উপরে যান' : 'Back to Top'}
-            <Icon name="lucide:arrow-up" size={14} />
+            <Icon name="lucide:arrow-up" size={14} class="transition-transform group-hover:-translate-y-0.5" />
           </button>
         </div>
       </article>

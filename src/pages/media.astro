@@ -47,13 +47,13 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
 <body>
   <div
     id="portfolio-layout"
-    class="flex h-screen w-full overflow-hidden"
+    class="flex h-dvh w-full overflow-hidden"
     style="background-color: var(--color-background);"
   >
     <!-- Main Content -->
     <main
       id="main-scroll-container"
-      class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
+      class="flex-1 min-w-0 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
     >
       <!-- Top Navigation -->
       <TopNav />
@@ -63,13 +63,13 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
           <!-- Page Header -->
           <header class="mb-8">
             <h1
-              class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug"
+              class="text-[23px] sm:text-[26px] font-medium tracking-tight leading-snug"
               style="color: var(--color-primary-text);"
             >
               {isBn ? "মিডিয়া" : "Media"}
             </h1>
             <p
-              class="text-[15.5px] sm:text-[16px] leading-[1.7] mt-1.5"
+              class="text-[16px] sm:text-[17px] leading-[1.7] mt-1.5"
               style="color: var(--color-secondary-text);"
             >
               {isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
@@ -83,13 +83,13 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
                 <!-- Event Title & Subtitle / Location / Date -->
                 <div class="mb-3 sm:mb-4">
                   <h2
-                    class="text-[16px] sm:text-[16.5px] font-medium tracking-tight"
+                    class="text-[17px] sm:text-[18px] font-medium tracking-tight"
                     style="color: var(--color-primary-text);"
                   >
                     {event.title}
                   </h2>
                   <p
-                    class="text-[13.5px] sm:text-[14px] mt-0.5"
+                    class="text-[14px] sm:text-[15px] mt-0.5"
                     style="color: var(--color-muted-text);"
                   >
                     {[
@@ -117,7 +117,7 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
                         src={img.src}
                         alt={img.alt}
                         loading="lazy"
-                        class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        class="w-full h-full object-cover object-[50%_25%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                       <div class="absolute inset-0 bg-black/0 transition-colors duration-200 group-hover:bg-black/15 pointer-events-none" />
                     </div>
@@ -144,18 +144,18 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
     <button
       id="lightbox-close"
       type="button"
-      class="absolute top-4 right-4 z-10 rounded-full p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+      class="absolute top-4 right-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
       aria-label="Close"
     >
       <Icon name="lucide:x" class="w-6 h-6" />
     </button>
 
-    <div class="max-w-4xl max-h-[90vh] flex flex-col items-center">
+    <div class="w-full max-w-4xl max-h-[90dvh] flex flex-col items-center">
       <img
         id="lightbox-img"
         src=""
         alt=""
-        class="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl"
+        class="max-w-full max-h-[76dvh] sm:max-h-[82dvh] object-contain rounded-lg shadow-2xl"
       />
       <p
         id="lightbox-caption"

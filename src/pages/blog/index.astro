@@ -50,13 +50,13 @@ const categoryMapBn: Record<string, string> = {
   <body>
     <div
       id="portfolio-layout"
-      class="flex h-screen w-full overflow-hidden"
+      class="flex h-dvh w-full overflow-hidden"
       style="background-color: var(--color-background);"
     >
       <!-- Main Content -->
       <main
         id="main-scroll-container"
-        class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
+        class="flex-1 min-w-0 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
       >
         <!-- Top Navigation -->
         <TopNav />
@@ -66,12 +66,12 @@ const categoryMapBn: Record<string, string> = {
             <!-- Page Title -->
             <div class="mb-8">
               <h1
-                class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug mb-1.5"
+                class="text-[23px] sm:text-[26px] font-medium tracking-tight leading-snug mb-1.5"
                 style="color: var(--color-primary-text);"
               >
                 {t('blog.title')}
               </h1>
-              <p class="text-[15.5px] sm:text-[16px] leading-[1.7]" style="color: var(--color-secondary-text);">
+              <p class="text-[16px] sm:text-[17px] leading-[1.7]" style="color: var(--color-secondary-text);">
                 {t('blog.subtitle')}
               </p>
             </div>
@@ -80,7 +80,7 @@ const categoryMapBn: Record<string, string> = {
             <div class="mb-6 flex flex-col gap-4">
               <!-- Search Input -->
               <div
-                class="flex items-center gap-2.5 h-11 sm:h-12 rounded-xl border border-[var(--color-border)] px-3.5 transition-colors focus-within:border-[var(--color-primary-text)]"
+                class="flex items-center gap-2.5 h-12 rounded-xl border border-[var(--color-border)] px-3.5 transition-colors focus-within:border-[var(--color-primary-text)]"
                 style="background-color: transparent;"
               >
                 <Icon
@@ -94,17 +94,17 @@ const categoryMapBn: Record<string, string> = {
                   type="text"
                   inputmode="search"
                   placeholder={t('blog.searchPlaceholder')}
-                  class="w-full min-w-0 bg-transparent text-sm placeholder:text-[var(--color-secondary-text)] focus:outline-none"
+                  class="w-full h-full min-w-0 bg-transparent text-sm placeholder:text-[var(--color-secondary-text)] focus:outline-none"
                   style="color: var(--color-primary-text);"
                 />
               </div>
 
               <!-- Category Filters -->
-              <div class="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto scrollbar-none">
+              <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto scrollbar-none">
                 <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto">
                   <button
                     data-category="all"
-                    class="blog-filter-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 sm:py-1.5"
+                    class="blog-filter-btn inline-flex min-h-[44px] sm:min-h-[36px] items-center shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 sm:py-1.5"
                     style="background-color: var(--color-hover); color: var(--color-primary-text);"
                   >
                     {t('blog.all')}
@@ -112,7 +112,7 @@ const categoryMapBn: Record<string, string> = {
                   {categories.map((cat) => (
                     <button
                       data-category={cat}
-                      class="blog-filter-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 sm:py-1.5"
+                      class="blog-filter-btn inline-flex min-h-[44px] sm:min-h-[36px] items-center shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 sm:py-1.5"
                       style="background-color: var(--color-card); color: var(--color-secondary-text);"
                     >
                       {currentLocale === 'bn' ? (categoryMapBn[cat] || cat) : cat}
@@ -165,7 +165,7 @@ const categoryMapBn: Record<string, string> = {
 
                     <!-- Content -->
                     <div class="flex-1 flex flex-col justify-center">
-                      <div class="flex items-center gap-2 mb-1.5 text-[13.5px] sm:text-[14px]" style="color: var(--color-muted-text);">
+                      <div class="flex items-center gap-2 mb-1.5 text-[14px] sm:text-[15px]" style="color: var(--color-muted-text);">
                         <FormattedDate date={post.data.pubDate} />
                         <span aria-hidden="true">·</span>
                         <span>
@@ -174,19 +174,19 @@ const categoryMapBn: Record<string, string> = {
                       </div>
 
                       <h2
-                        class="text-[16px] sm:text-[16.5px] font-medium mb-1.5 transition-colors duration-200"
+                        class="text-[17px] sm:text-[18px] font-medium mb-1.5 transition-colors duration-200"
                         style="color: var(--color-primary-text);"
                       >
                         {post.data.title}
                       </h2>
 
                       {post.data.description && (
-                        <p class="text-[15.5px] sm:text-[16px] leading-[1.7] line-clamp-2" style="color: var(--color-secondary-text);">
+                        <p class="text-[16px] sm:text-[17px] leading-[1.7] line-clamp-2" style="color: var(--color-secondary-text);">
                           {post.data.description}
                         </p>
                       )}
 
-                      <div class="mt-2.5 inline-flex items-center gap-1 text-[13.5px] sm:text-[14px] text-[#2565EE] transition-colors duration-200">
+                      <div class="mt-2.5 inline-flex items-center gap-1 text-[14px] sm:text-[15px] text-[#2565EE] transition-colors duration-200">
                         {t('blog.readArticle')}
                         <Icon name="lucide:arrow-right" class="w-4 h-4" aria-hidden="true" />
                       </div>

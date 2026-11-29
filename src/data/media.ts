@@ -9,21 +9,13 @@ export const mediaEvents: MediaEvent[] = [
     date: "2026",
     images: [
       {
-        src: "/media/Google Dev Fest 2026/20261128_153002.jpg",
-        alt: "Google DevFest 2026 — GDG Dhaka main stage welcome screen",
+        src: "/media/Google Dev Fest 2026/GDGDhaka1.jpeg",
+        alt: "Google DevFest 2026 — At IUB Auditorium beside the GDG Dhaka banner",
         featured: true,
       },
       {
-        src: "/media/Google Dev Fest 2026/20261128_161745.jpg",
-        alt: "Google DevFest 2026 — Google X Taara tech session",
-      },
-      {
-        src: "/media/Google Dev Fest 2026/20261128_165427.jpg",
-        alt: "Google DevFest 2026 — Keynote on local tech and manufacturing in Bangladesh",
-      },
-      {
-        src: "/media/Google Dev Fest 2026/20261128_170902.jpg",
-        alt: "Google DevFest 2026 — AI vibe coding session on stage",
+        src: "/media/Google Dev Fest 2026/GDGDhaka2.jpg",
+        alt: "Google DevFest 2026 — GDG Dhaka main stage welcome screen",
       },
     ],
   },
@@ -96,21 +88,13 @@ export const mediaEventsBn: MediaEvent[] = [
     date: "২০২৬",
     images: [
       {
-        src: "/media/Google Dev Fest 2026/20261128_153002.jpg",
-        alt: "গুগল ডেভফেস্ট ২০২৬ — জিডিজি ঢাকা মূল মঞ্চের স্বাগত পর্দা",
+        src: "/media/Google Dev Fest 2026/GDGDhaka1.jpeg",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — আইইউবি অডিটোরিয়ামে জিডিজি ঢাকা ব্যানারের পাশে",
         featured: true,
       },
       {
-        src: "/media/Google Dev Fest 2026/20261128_161745.jpg",
-        alt: "গুগল ডেভফেস্ট ২০২৬ — গুগল এক্স তারা প্রযুক্তি সেশন",
-      },
-      {
-        src: "/media/Google Dev Fest 2026/20261128_165427.jpg",
-        alt: "গুগল ডেভফেস্ট ২০২৬ — বাংলাদেশে স্থানীয় প্রযুক্তি ও উৎপাদন বিষয়ক উপস্থাপনা",
-      },
-      {
-        src: "/media/Google Dev Fest 2026/20261128_170902.jpg",
-        alt: "গুগল ডেভফেস্ট ২০২৬ — মঞ্চে এআই ও ভাইব কোডিং সেশন",
+        src: "/media/Google Dev Fest 2026/GDGDhaka2.jpg",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — জিডিজি ঢাকা মূল মঞ্চের স্বাগত পর্দা",
       },
     ],
   },

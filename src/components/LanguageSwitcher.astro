@@ -10,14 +10,14 @@ const bnPath = pathname.startsWith("/bn")
 ---
 
 <div
-  class="language-switcher inline-flex items-center gap-1 text-[12px]"
+  class="language-switcher inline-flex items-center gap-0.5 sm:gap-1 text-[13px]"
   role="group"
   aria-label="Language selection"
 >
   <a
     href={enPath}
     class:list={[
-      "min-h-[32px] inline-flex items-center px-1 transition-colors duration-150",
+      "min-h-[44px] min-w-[36px] sm:min-h-[36px] sm:min-w-0 inline-flex items-center justify-center px-1.5 transition-colors duration-150",
       currentLocale === "en"
         ? "font-medium"
         : "opacity-60 hover:opacity-100"
@@ -33,7 +33,7 @@ const bnPath = pathname.startsWith("/bn")
   <a
     href={bnPath}
     class:list={[
-      "min-h-[32px] inline-flex items-center px-1 transition-colors duration-150",
+      "min-h-[44px] min-w-[36px] sm:min-h-[36px] sm:min-w-0 inline-flex items-center justify-center px-1.5 transition-colors duration-150",
       currentLocale === "bn"
         ? "font-medium"
         : "opacity-60 hover:opacity-100"

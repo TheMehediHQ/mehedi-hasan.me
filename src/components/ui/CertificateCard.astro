@@ -15,12 +15,12 @@ const { certificate, index = 0 } = Astro.props;
     href={certificate.credentialUrl}
     target="_blank"
     rel="noopener noreferrer"
-    class="group block"
+    class="group block min-h-[44px] sm:min-h-0 py-1 sm:py-0"
   >
     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-4 mb-2">
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
         <div
-          class="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-[var(--color-surface)]"
+          class="shrink-0 w-8 h-8 mt-0.5 sm:mt-0 rounded-lg flex items-center justify-center overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-[var(--color-surface)]"
         >
           <img
             src={certificate.issuerIcon}
@@ -29,26 +29,25 @@ const { certificate, index = 0 } = Astro.props;
           />
         </div>
 
-        <div class="min-w-0">
+        <div class="min-w-0 flex-1">
           <h3
-            class="text-[16px] sm:text-[16.5px] font-medium inline-flex items-center gap-1 underline decoration-neutral-600/60 underline-offset-4 group-hover:decoration-[#2565EE] transition-colors"
+            class="text-[17px] sm:text-[18px] font-medium leading-snug break-words underline decoration-neutral-600/60 underline-offset-4 group-hover:decoration-[#2565EE] transition-colors"
             style="color: var(--color-primary-text);"
           >
-            <span class="truncate">{certificate.name}</span>
-            <Icon
+            <span>{certificate.name}</span><Icon
               name="lucide:arrow-up-right"
-              class="w-4 h-4 shrink-0 stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
+              class="w-4 h-4 inline-block ml-1 align-text-bottom shrink-0 stroke-[1.75] text-neutral-400 dark:text-neutral-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2565EE]"
               aria-hidden="true"
             />
           </h3>
-          <p class="text-[13.5px] sm:text-[14px]" style="color: var(--color-secondary-text);">
+          <p class="text-[14px] sm:text-[15px] mt-0.5" style="color: var(--color-secondary-text);">
             {certificate.issuer}
           </p>
         </div>
       </div>
 
       <div
-        class="text-[13.5px] sm:text-[14px] shrink-0 tabular-nums pl-11 sm:pl-0"
+        class="text-[14px] sm:text-[15px] shrink-0 tabular-nums pl-11 sm:pl-0"
         style="color: var(--color-muted-text);"
       >
         {certificate.date}
@@ -56,7 +55,7 @@ const { certificate, index = 0 } = Astro.props;
     </div>
 
     {certificate.tags.length > 0 && (
-      <p class="text-[13.5px] sm:text-[14px] pl-11 leading-relaxed" style="color: var(--color-muted-text);">
+      <p class="text-[14px] sm:text-[15px] pl-11 leading-relaxed" style="color: var(--color-muted-text);">
         {certificate.tags.join(" · ")}
       </p>
     )}

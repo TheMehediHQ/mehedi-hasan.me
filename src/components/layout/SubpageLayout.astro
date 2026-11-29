@@ -3,7 +3,6 @@ import { Icon } from "astro-icon/components";
 import Sidebar from "./Sidebar.astro";
 import MobileFooter from "./MobileFooter.astro";
 import ScrollProgress from "../ui/ScrollProgress.astro";
-import { personalInfo } from "../../data/personalInfo";
 
 interface Props {
   showBackHome?: boolean;
@@ -41,7 +40,7 @@ const isBn = currentLocale === "bn";
                     name="lucide:arrow-left"
                     class="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
                   />
-                  <span>{isBn ? "মেহেদী হাসান" : personalInfo.name}</span>
+                  <span>{isBn ? "হোমে ফিরে যান" : "Back to Home"}</span>
                 </a>
               </div>
             )

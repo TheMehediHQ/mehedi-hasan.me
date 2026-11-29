@@ -21,14 +21,14 @@ const isBn = currentLocale === "bn";
   <body>
   <main class="min-h-screen flex flex-col px-6 sm:px-10 py-14">
   <div
-    class="w-full max-w-3xl mx-auto flex-1 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-8 sm:gap-6"
+    class="w-full max-w-[720px] mx-auto flex-1 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-8 sm:gap-6"
   >
     <!-- Index -->
     <div>
       <a
         href={isBn ? "/bn" : "/"}
-        class="group inline-flex items-center gap-1.5 text-sm transition-opacity hover:opacity-70"
-        style="color: var(--color-primary-text);"
+        class="group inline-flex items-center gap-1.5 text-[13px] font-medium transition-opacity hover:opacity-75"
+        style="color: var(--color-accent);"
       >
         <Icon
           name="lucide:arrow-left"
@@ -41,14 +41,14 @@ const isBn = currentLocale === "bn";
     <!-- 404 Content -->
     <div>
       <h1
-        class="text-base sm:text-[16px] font-semibold tracking-tight mb-7"
+        class="text-base font-semibold tracking-tight mb-6"
         style="color: var(--color-primary-text);"
       >
-        {isBn ? "৪০৪—" : "404—"}<span class="font-bold">{t("404.notFound")}</span>
+        {isBn ? "৪০৪ — " : "404 — "}{t("404.notFound")}
       </h1>
 
       <p
-        class="max-w-xl text-sm sm:text-[16px] leading-6"
+        class="max-w-xl text-[15px] leading-[1.68]"
         style="color: var(--color-secondary-text);"
       >
         {t("404.message")}
@@ -69,8 +69,8 @@ const isBn = currentLocale === "bn";
   </div>
 
   <!-- Footer -->
-  <div class="w-full mt-auto">
-    <MobileFooter />
+  <div class="w-full max-w-[720px] mx-auto mt-auto pt-3.5 border-t border-[var(--color-border)]">
+    <MobileFooter compact />
   </div>
 </main>
 

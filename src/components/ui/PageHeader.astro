@@ -1,0 +1,30 @@
+---
+/**
+ * Consistent subpage header matching the home SectionTitle eyebrow typography.
+ */
+interface Props {
+  title: string;
+  subtitle?: string;
+  class?: string;
+}
+
+const { title, subtitle, class: className = "" } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<header class:list={["mb-8", hasActions && "flex items-start justify-between gap-4", className]}>
+  <div class="min-w-0">
+    <h1
+      class="text-[13px] font-semibold uppercase tracking-[0.12em]"
+      style="color: var(--color-primary-text);"
+    >
+      {title}
+    </h1>
+    {subtitle && (
+      <p class="mt-2 text-[15px] leading-[1.68]" style="color: var(--color-secondary-text);">
+        {subtitle}
+      </p>
+    )}
+  </div>
+  {hasActions && <slot name="actions" />}
+</header>

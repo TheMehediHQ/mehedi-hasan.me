@@ -1,6 +1,7 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import SubpageLayout from "../components/layout/SubpageLayout.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
 import { mediaEvents, mediaEventsBn } from "../data/media";
 import { Icon } from "astro-icon/components";
 
@@ -44,21 +45,10 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
 
 <body>
   <SubpageLayout>
-    <!-- Page Header -->
-    <header class="mb-8">
-      <h1
-        class="text-2xl sm:text-[28px] font-semibold mb-2 tracking-tight"
-        style="color: var(--color-primary-text);"
-      >
-        {isBn ? "মিডিয়া" : "Media"}
-      </h1>
-      <p
-        class="text-[15px] leading-[1.68]"
-        style="color: var(--color-secondary-text);"
-      >
-        {isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
-      </p>
-    </header>
+    <PageHeader
+      title={isBn ? "মিডিয়া" : "Media"}
+      subtitle={isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
+    />
 
     <!-- Events & Image Galleries -->
     <div class="space-y-12 sm:space-y-16">

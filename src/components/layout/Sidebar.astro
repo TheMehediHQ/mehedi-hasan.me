@@ -12,6 +12,7 @@ const t = useTranslations(currentLocale);
 
 const pathname = Astro.url.pathname;
 const isHome = pathname === "/" || pathname === "/bn" || pathname === "/bn/";
+const BrandTag = isHome ? "h1" : "p";
 const homePrefix = isBn ? "/bn" : "";
 
 const sectionNavItems = [
@@ -259,14 +260,14 @@ const isRouteActive = (path: string) =>
         />
       </div>
 
-      <h1
+      <BrandTag
         class="text-[28px] sm:text-[30px] font-semibold tracking-tight leading-tight"
         style="color: var(--color-primary-text);"
       >
         <a href={isBn ? "/bn" : "/"}>
           {isBn ? "মেহেদী হাসান" : personalInfo.name}
         </a>
-      </h1>
+      </BrandTag>
 
       <h2
         class="mt-1 text-sm font-medium"

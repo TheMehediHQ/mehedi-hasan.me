@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import SubpageLayout from '../../components/layout/SubpageLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import { Icon } from 'astro-icon/components';
 import Newsletter from '../../components/Newsletter.astro';
@@ -47,18 +48,7 @@ const categoryMapBn: Record<string, string> = {
 
   <body>
     <SubpageLayout>
-      <!-- Page Title -->
-      <header class="mb-8">
-        <h1
-          class="text-2xl sm:text-[28px] font-semibold mb-2 tracking-tight"
-          style="color: var(--color-primary-text);"
-        >
-          {t('blog.title')}
-        </h1>
-        <p class="text-[15px] leading-[1.68]" style="color: var(--color-secondary-text);">
-          {t('blog.subtitle')}
-        </p>
-      </header>
+      <PageHeader title={t('blog.title')} subtitle={t('blog.subtitle')} />
 
       <!-- Search & Filter -->
       <div class="mb-8 flex flex-col gap-4">
@@ -78,7 +68,7 @@ const categoryMapBn: Record<string, string> = {
             type="text"
             inputmode="search"
             placeholder={t('blog.searchPlaceholder')}
-            class="w-full min-w-0 bg-transparent text-sm placeholder:text-[var(--color-secondary-text)] focus:outline-none"
+            class="w-full min-w-0 bg-transparent text-base sm:text-[15px] placeholder:text-[var(--color-muted-text)] focus:outline-none"
             style="color: var(--color-primary-text);"
           />
         </div>
@@ -194,7 +184,7 @@ const categoryMapBn: Record<string, string> = {
           style="color: var(--color-muted-text);"
         />
         <p
-          class="mt-4 text-sm font-medium"
+          class="mt-4 text-[15px] font-medium"
           style="color: var(--color-secondary-text);"
         >
           {t('blog.emptyTitle')}

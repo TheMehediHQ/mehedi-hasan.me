@@ -1,6 +1,7 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import SubpageLayout from "../components/layout/SubpageLayout.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
 import CertificateCard from "../components/ui/CertificateCard.astro";
 import { certificates, certificatesBn } from "../data/certificates";
 
@@ -20,18 +21,10 @@ const currentCertificates = isBn ? certificatesBn : certificates;
 
 <body>
   <SubpageLayout>
-    <!-- Page Title -->
-    <header class="mb-8">
-      <h1
-        class="text-2xl sm:text-[28px] font-semibold mb-2 tracking-tight"
-        style="color: var(--color-primary-text);"
-      >
-        {isBn ? "সার্টিফিকেট ও সনদ" : "Certificates"}
-      </h1>
-      <p class="text-[15px] leading-[1.68]" style="color: var(--color-secondary-text);">
-        {isBn ? "পেশাগত দক্ষতা বৃদ্ধির জন্য সম্পন্ন করা কোর্স ও সার্টিফিকেশনসমূহ।" : "Professional certifications and courses I've completed."}
-      </p>
-    </header>
+    <PageHeader
+      title={isBn ? "সার্টিফিকেট ও সনদ" : "Certificates"}
+      subtitle={isBn ? "পেশাগত দক্ষতা বৃদ্ধির জন্য সম্পন্ন করা কোর্স ও সার্টিফিকেশনসমূহ।" : "Professional certifications and courses I've completed."}
+    />
 
     <!-- Certificate Count -->
     <p class="mb-6 text-xs" style="color: var(--color-muted-text);">
@@ -49,7 +42,7 @@ const currentCertificates = isBn ? certificatesBn : certificates;
 
     <!-- CTA -->
     <div class="mt-12">
-      <p class="text-sm" style="color: var(--color-muted-text);">
+      <p class="text-[15px] leading-[1.68]" style="color: var(--color-muted-text);">
         {isBn ? "সার্টিফিকেশন ও ব্যবহারিক অনুশীলনের মাধ্যমে প্রতিনিয়ত নতুন প্রযুক্তি শিখছি।" : "Continuously expanding my knowledge through certifications and hands-on learning."}
       </p>
     </div>

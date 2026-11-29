@@ -1,6 +1,7 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import SubpageLayout from "../components/layout/SubpageLayout.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
 import InspirationCard from "../components/ui/InspirationCard.astro";
 import { inspirationItems, inspirationItemsBn } from "../data/inspiration";
 
@@ -33,18 +34,10 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
 
 <body>
   <SubpageLayout>
-    <!-- Page Title -->
-    <header class="mb-8">
-      <h1
-        class="text-2xl sm:text-[28px] font-semibold mb-2 tracking-tight"
-        style="color: var(--color-primary-text);"
-      >
-        {isBn ? "উক্তি ও দর্শন" : "Quotes"}
-      </h1>
-      <p class="text-[15px] leading-[1.68]" style="color: var(--color-secondary-text);">
-        {isBn ? "জীবনদর্শন, প্রভাবশালী চিন্তাবিদ এবং যে উক্তিগুলো আমার কাজ ও চিন্তাধারাকে অনুপ্রাণিত করে।" : "Guiding principles, influential thinkers, and quotes that shape my craft and worldview."}
-      </p>
-    </header>
+    <PageHeader
+      title={isBn ? "উক্তি ও দর্শন" : "Quotes"}
+      subtitle={isBn ? "জীবনদর্শন, প্রভাবশালী চিন্তাবিদ এবং যে উক্তিগুলো আমার কাজ ও চিন্তাধারাকে অনুপ্রাণিত করে।" : "Guiding principles, influential thinkers, and quotes that shape my craft and worldview."}
+    />
 
     <!-- Category Filter Pills -->
     <div class="mb-8 flex flex-col gap-3">
@@ -88,7 +81,7 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
 
     <!-- CTA / Footer note -->
     <div class="mt-12">
-      <p class="text-sm" style="color: var(--color-muted-text);">
+      <p class="text-[15px] leading-[1.68]" style="color: var(--color-muted-text);">
         {isBn ? '"কৌতূহলী থাকুন, নিয়মানুবর্তিতা বজায় রাখুন এবং এমন কিছু তৈরি করুন যা মানুষের উপকারে আসে।"' : '"Stay curious, embrace discipline, and build things that genuinely help people."'}
       </p>
     </div>

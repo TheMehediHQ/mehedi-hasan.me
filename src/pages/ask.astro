@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import BaseHead from "../components/BaseHead.astro";
 import SubpageLayout from "../components/layout/SubpageLayout.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
 import { personalInfo } from "../data/personalInfo";
 import { useTranslations } from "../i18n/ui";
 
@@ -44,36 +45,26 @@ const suggestedPrompts = isBn
   <body>
     <SubpageLayout>
       <div id="ask-page" data-locale={currentLocale} class="flex flex-col">
-        <!-- Page Header (matches blog, certificates, quotes) -->
-        <header class="mb-8 flex items-start justify-between gap-4">
-          <div>
-            <h1
-              class="text-2xl sm:text-[28px] font-semibold mb-2 tracking-tight"
-              style="color: var(--color-primary-text);"
-            >
-              {isBn ? "আমাকে জিজ্ঞাসা করুন" : "Ask Me"}
-            </h1>
-
-            <p class="text-[15px] leading-[1.68]" style="color: var(--color-secondary-text);">
-              {
-                isBn
-                  ? "আমার কাজ, টেক স্ট্যাক, প্রজেক্ট অথবা কাজের সুযোগ সম্পর্কে যেকোনো প্রশ্ন করুন।"
-                  : "Ask anything about my engineering experience, tech stack, projects, or availability."
-              }
-            </p>
-          </div>
-
+        <PageHeader
+          title={isBn ? "আমাকে জিজ্ঞাসা করুন" : "Ask Me"}
+          subtitle={
+            isBn
+              ? "আমার কাজ, টেক স্ট্যাক, প্রজেক্ট অথবা কাজের সুযোগ সম্পর্কে যেকোনো প্রশ্ন করুন।"
+              : "Ask anything about my engineering experience, tech stack, projects, or availability."
+          }
+        >
           <button
+            slot="actions"
             id="ask-clear-btn"
             type="button"
-            class="hidden mt-1 shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium transition-colors hover:bg-[var(--color-hover)] cursor-pointer"
+            class="hidden shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium transition-colors hover:bg-[var(--color-hover)] cursor-pointer"
             style="color: var(--color-secondary-text);"
             aria-label={isBn ? "নতুন কথোপকথন শুরু করুন" : "Reset conversation"}
           >
             <Icon name="lucide:rotate-ccw" class="h-3.5 w-3.5" />
             <span>{isBn ? "রিসেট" : "Reset"}</span>
           </button>
-        </header>
+        </PageHeader>
 
         <!-- Transparent Minimal Input (matches blog search & contact inputs) -->
         <form id="ask-form" class="mb-6">
@@ -95,7 +86,7 @@ const suggestedPrompts = isBn
               autocomplete="off"
               autofocus
               placeholder={t("chatbot.placeholder")}
-              class="w-full min-w-0 bg-transparent text-sm placeholder:text-[var(--color-muted-text)] focus:outline-none"
+              class="w-full min-w-0 bg-transparent text-base sm:text-[15px] placeholder:text-[var(--color-muted-text)] focus:outline-none"
               style="color: var(--color-primary-text);"
             />
             <button

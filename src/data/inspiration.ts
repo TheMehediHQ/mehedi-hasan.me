@@ -31,6 +31,26 @@ export const inspirationItems: InspirationItem[] = [
     sourceOrContext: "What I Talk About When I Talk About Running",
     tags: ["Discipline", "Endurance", "Mindset", "Craftsmanship"],
   },
+  {
+    id: "4",
+    type: "science",
+    author: "Albert Einstein",
+    authorRole: "Theoretical Physicist & Nobel Laureate",
+    authorImage: "/authors/albert-einstein.webp",
+    quote: "Life is like riding a bicycle. To keep your balance, you must keep moving.",
+    sourceOrContext: "Letter to his son Eduard (1930)",
+    tags: ["Momentum", "Balance", "Perseverance", "Growth"],
+  },
+  {
+    id: "5",
+    type: "engineering",
+    author: "Steve Jobs",
+    authorRole: "Co-founder of Apple & NeXT",
+    authorImage: "/authors/steve-jobs.webp",
+    quote: "Stay hungry. Stay foolish.",
+    sourceOrContext: "Stanford Commencement Address (2005) — Whole Earth Catalog",
+    tags: ["Curiosity", "Ambition", "Innovation", "Courage"],
+  },
 ];
 
 export const inspirationItemsBn: InspirationItem[] = [
@@ -63,5 +83,25 @@ export const inspirationItemsBn: InspirationItem[] = [
     quote: "কষ্ট অনিবার্য, কিন্তু ভেঙে পড়া বা যন্ত্রণা বেছে নেওয়া ঐচ্ছিক।",
     sourceOrContext: "হোয়াট আই টক অ্যাবাউট হোয়েন আই টক অ্যাবাউট রানিং",
     tags: ["নিয়মানুবর্তিতা", "সহনশীলতা", "মনোভাব", "কারুশিল্প"],
+  },
+  {
+    id: "4",
+    type: "science",
+    author: "অ্যালবার্ট আইনস্টাইন",
+    authorRole: "তাত্ত্বিক পদার্থবিদ ও নোবেল বিজয়ী",
+    authorImage: "/authors/albert-einstein.webp",
+    quote: "জীবন সাইকেল চালানোর মতো। ভারসাম্য বজায় রাখতে হলে তোমাকে প্রতিনিয়ত এগিয়ে যেতে হবে।",
+    sourceOrContext: "পুত্র এডুয়ার্ডকে লেখা চিঠি (১৯৩০)",
+    tags: ["গতি", "ভারসাম্য", "অধ্যবসায়", "উন্নয়ন"],
+  },
+  {
+    id: "5",
+    type: "engineering",
+    author: "স্টিভ জবস",
+    authorRole: "অ্যাপল ও নেক্সট-এর সহ-প্রতিষ্ঠাতা",
+    authorImage: "/authors/steve-jobs.webp",
+    quote: "ক্ষুধার্ত থাকো, নির্বোধ থাকো (নতুন কিছু শেখার তৃষ্ণা ধরে রাখো)।",
+    sourceOrContext: "স্ট্যানফোর্ড সমাবর্তন বক্তৃতা (২০০৫) — হোল আর্থ ক্যাটালগ",
+    tags: ["কৌতূহল", "উচ্চাকাঙ্ক্ষা", "উদ্ভাবন", "সাহস"],
   },
 ];

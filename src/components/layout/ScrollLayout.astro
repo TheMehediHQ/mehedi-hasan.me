@@ -1,7 +1,6 @@
 ---
 import TopNav from "./TopNav.astro";
 import MobileFooter from "./MobileFooter.astro";
-import GradientFooter from "./GradientFooter.astro";
 import Chatbot from "../chat/Chatbot.astro";
 
 import HomeSection from "../../sections/HomeSection.astro";
@@ -36,7 +35,7 @@ const sectionIds = sections.map((section) => section.id);
   <!-- Main Scroll Container -->
   <main
     id="main-scroll-container"
-    class="flex-1 overflow-y-auto scroll-smooth pb-0 lg:pb-0"
+    class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth pb-0 lg:pb-0"
   >
     <!-- Top Navigation -->
     <TopNav />
@@ -50,7 +49,6 @@ const sectionIds = sections.map((section) => section.id);
     }
 
     <MobileFooter />
-    <GradientFooter />
   </main>
 
   <!-- AI Portfolio Assistant Chatbot -->
@@ -84,11 +82,11 @@ const sectionIds = sections.map((section) => section.id);
       if (!section || !main) return;
 
       main.scrollTo({
-        top: section.offsetTop,
+        top: id === "home" ? 0 : section.offsetTop,
         behavior: "smooth",
       });
 
-      history.replaceState(null, "", `#${id}`);
+      history.replaceState(null, "", id === "home" ? window.location.pathname : `#${id}`);
     };
 
     /*

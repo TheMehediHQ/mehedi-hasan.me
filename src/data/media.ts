@@ -2,6 +2,32 @@ import type { MediaEvent } from "@/types";
 
 export const mediaEvents: MediaEvent[] = [
   {
+    id: "google-devfest-2026",
+    title: "Google DevFest 2026",
+    subtitle: "Google Developer Groups Dhaka",
+    location: "Dhaka, Bangladesh",
+    date: "2026",
+    images: [
+      {
+        src: "/media/Google Dev Fest 2026/20261128_153002.jpg",
+        alt: "Google DevFest 2026 — GDG Dhaka main stage welcome screen",
+        featured: true,
+      },
+      {
+        src: "/media/Google Dev Fest 2026/20261128_161745.jpg",
+        alt: "Google DevFest 2026 — Google X Taara tech session",
+      },
+      {
+        src: "/media/Google Dev Fest 2026/20261128_165427.jpg",
+        alt: "Google DevFest 2026 — Keynote on local tech and manufacturing in Bangladesh",
+      },
+      {
+        src: "/media/Google Dev Fest 2026/20261128_170902.jpg",
+        alt: "Google DevFest 2026 — AI vibe coding session on stage",
+      },
+    ],
+  },
+  {
     id: "nexvibe-launch-party",
     title: "NexVibe Team Reunion & Lunch",
     subtitle: "Team Gathering & Launch Celebration",
@@ -62,6 +88,32 @@ export const mediaEvents: MediaEvent[] = [
 ];
 
 export const mediaEventsBn: MediaEvent[] = [
+  {
+    id: "google-devfest-2026",
+    title: "গুগল ডেভফেস্ট ২০২৬",
+    subtitle: "গুগল ডেভেলপার গ্রুপস ঢাকা",
+    location: "ঢাকা, বাংলাদেশ",
+    date: "২০২৬",
+    images: [
+      {
+        src: "/media/Google Dev Fest 2026/20261128_153002.jpg",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — জিডিজি ঢাকা মূল মঞ্চের স্বাগত পর্দা",
+        featured: true,
+      },
+      {
+        src: "/media/Google Dev Fest 2026/20261128_161745.jpg",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — গুগল এক্স তারা প্রযুক্তি সেশন",
+      },
+      {
+        src: "/media/Google Dev Fest 2026/20261128_165427.jpg",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — বাংলাদেশে স্থানীয় প্রযুক্তি ও উৎপাদন বিষয়ক উপস্থাপনা",
+      },
+      {
+        src: "/media/Google Dev Fest 2026/20261128_170902.jpg",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — মঞ্চে এআই ও ভাইব কোডিং সেশন",
+      },
+    ],
+  },
   {
     id: "nexvibe-launch-party",
     title: "নেক্সভাইব টিম পুনর্মিলনী ও মধ্যাহ্নভোজ",

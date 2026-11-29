@@ -2,7 +2,6 @@
 import BaseHead from "../components/BaseHead.astro";
 import TopNav from "../components/layout/TopNav.astro";
 import MobileFooter from "../components/layout/MobileFooter.astro";
-import GradientFooter from "../components/layout/GradientFooter.astro";
 import Chatbot from "../components/chat/Chatbot.astro";
 import SectionTitle from "../components/ui/SectionTitle.astro";
 import CertificateCard from "../components/ui/CertificateCard.astro";
@@ -32,23 +31,22 @@ const currentCertificates = isBn ? certificatesBn : certificates;
     <!-- Main Content -->
     <main
       id="main-scroll-container"
-      class="flex-1 overflow-y-auto scroll-smooth lg:pb-0"
+      class="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth lg:pb-0"
     >
       <!-- Top Navigation -->
       <TopNav />
 
-      <div class="px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
-        <div class="max-w-3xl mx-auto">
+      <div class="mx-auto max-w-[640px] px-6 pt-2 sm:pt-4 pb-20">
 
           <!-- Page Title -->
-          <div class="mb-8 sm:mb-10">
+          <div class="mb-8">
             <h1
-              class="text-2xl sm:text-3xl font-bold mb-2"
+              class="text-[22px] sm:text-[24px] font-medium tracking-tight leading-snug mb-1.5"
               style="color: var(--color-primary-text);"
             >
               {isBn ? "সার্টিফিকেট ও সনদ" : "Certificates"}
             </h1>
-            <p class="text-sm sm:text-base" style="color: var(--color-secondary-text);">
+            <p class="text-[15.5px] sm:text-[16px] leading-[1.7]" style="color: var(--color-secondary-text);">
               {isBn ? "পেশাগত দক্ষতা বৃদ্ধির জন্য সম্পন্ন করা কোর্স ও সার্টিফিকেশনসমূহ।" : "Professional certifications and courses I've completed."}
             </p>
           </div>
@@ -71,12 +69,9 @@ const currentCertificates = isBn ? certificatesBn : certificates;
               {isBn ? "সার্টিফিকেশন ও ব্যবহারিক অনুশীলনের মাধ্যমে প্রতিনিয়ত নতুন প্রযুক্তি শিখছি।" : "Continuously expanding my knowledge through certifications and hands-on learning."}
             </p>
           </div>
-
-        </div>
       </div>
 
       <MobileFooter />
-      <GradientFooter />
     </main>
 
     <!-- AI Portfolio Assistant Chatbot -->

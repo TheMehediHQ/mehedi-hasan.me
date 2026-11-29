@@ -1,6 +1,4 @@
 ---
-import { cn } from "@/lib/utils";
-
 interface Props {
   title: string;
   subtitle?: string;
@@ -10,17 +8,17 @@ interface Props {
 const { title, subtitle, class: className = "" } = Astro.props;
 ---
 
-<div class:list={["animate-on-scroll mb-6 sm:mb-8 lg:mb-10", className]}>
+<div class:list={["animate-on-scroll mb-5", className]}>
   <h2
-    class="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3"
+    class="text-[15px] font-medium tracking-tight"
     style="color: var(--color-primary-text);"
   >
     {title}
   </h2>
   {subtitle && (
     <p
-      class="text-sm sm:text-base lg:text-lg"
-      style="color: var(--color-secondary-text);"
+      class="mt-1 text-[14px]"
+      style="color: var(--color-muted-text);"
     >
       {subtitle}
     </p>
@@ -30,7 +28,7 @@ const { title, subtitle, class: className = "" } = Astro.props;
 <style>
   .animate-on-scroll {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
   .animate-on-scroll.visible {
@@ -49,7 +47,7 @@ const { title, subtitle, class: className = "" } = Astro.props;
         }
       });
     },
-    { threshold: 0.1, rootMargin: "-20%" }
+    { threshold: 0.1, rootMargin: "-10%" }
   );
   document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe(el));
 </script>

@@ -45,15 +45,15 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
 <body>
   <SubpageLayout>
     <!-- Page Header -->
-    <header class="mb-10">
+    <header class="mb-8">
       <h1
-        class="text-2xl sm:text-3xl font-bold tracking-tight"
+        class="text-2xl sm:text-[28px] font-semibold mb-2 tracking-tight"
         style="color: var(--color-primary-text);"
       >
         {isBn ? "মিডিয়া" : "Media"}
       </h1>
       <p
-        class="text-sm sm:text-base mt-1.5"
+        class="text-[15px] leading-[1.68]"
         style="color: var(--color-secondary-text);"
       >
         {isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
@@ -67,13 +67,13 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
           <!-- Event Title & Subtitle / Location / Date -->
           <div class="mb-3 sm:mb-4">
             <h2
-              class="text-base sm:text-lg font-bold tracking-tight"
+              class="text-base font-semibold tracking-tight"
               style="color: var(--color-primary-text);"
             >
               {event.title}
             </h2>
             <p
-              class="text-xs sm:text-sm mt-0.5"
+              class="text-[13px] mt-0.5"
               style="color: var(--color-muted-text);"
             >
               {[

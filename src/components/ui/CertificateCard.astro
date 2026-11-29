@@ -32,13 +32,13 @@ const { certificate, index = 0 } = Astro.props;
 
         <div>
           <h3
-            class="text-base sm:text-lg font-semibold"
+            class="text-base font-semibold leading-snug"
             style="color: var(--color-primary-text);"
           >
             {certificate.name}
           </h3>
           <p
-            class="text-xs sm:text-sm"
+            class="text-[13px] mt-0.5"
             style="color: var(--color-accent);"
           >
             {certificate.issuer}
@@ -47,7 +47,7 @@ const { certificate, index = 0 } = Astro.props;
       </div>
 
       <div
-        class="flex items-center gap-1.5 text-xs sm:text-sm shrink-0"
+        class="flex items-center gap-1.5 text-xs shrink-0"
         style="color: var(--color-muted-text);"
       >
         <Icon name="lucide:calendar" size={12} />

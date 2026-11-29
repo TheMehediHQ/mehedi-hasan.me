@@ -28,16 +28,16 @@ export const PORTFOLIO_KNOWLEDGE: KnowledgeSection[] = [
       "mehedi", "hasan", "who", "about", "bio", "title", "developer", "engineer", "location", "bangladesh", "dhaka", "intro"
     ],
     content: `Mehedi Hasan is a Full-Stack Software Engineer based in Dhaka, Bangladesh.
-He specializes in building modern, scalable, high-performance web applications and reliable, event-driven backend systems.
-Core expertise: React, Next.js, TypeScript, Node.js, Express.js, Golang, PostgreSQL, MongoDB, Prisma ORM, Docker, and AWS.
-Professional Title: "Full-Stack Software Engineer".
+He specializes in building modern, scalable, high-performance web applications, reliable event-driven backend systems, cloud/DevOps infrastructure, and automated QA & testing pipelines.
+Core expertise: Go, TypeScript, JavaScript, Python, Node.js, Hono, Express.js, FastAPI, REST/GraphQL, PostgreSQL, MongoDB, Redis, Prisma ORM, Docker, Kubernetes, Terraform, Linux, Nginx, GitHub Actions, AWS, Cloudflare, Vercel, Playwright, Cypress, Selenium, Postman, k6, Jest, Vitest, React, Next.js, and Astro.
+Professional Title: "Software Engineer".
 Location: Dhaka, Bangladesh (Timezone: GMT+6 / BST).
 Current Focus:
-- Building high-performance, scalable software systems
-- Developing modern web applications with Next.js and TypeScript
-- Architecting event-driven backends with Node.js, Hono, and Golang
-- Managing cloud infrastructure, Docker, and Linux environments
-- Improving backend architecture, APIs, and production stability.`,
+- Building high-performance, scalable backend services with Go, Node.js, Hono, and FastAPI
+- Automating end-to-end, API, and load testing workflows (Playwright, Cypress, Postman, k6)
+- Managing cloud infrastructure, CI/CD, and containers (Docker, Kubernetes, Terraform, GitHub Actions, AWS)
+- Developing modern web applications with React, Next.js, Astro, and TypeScript
+- Improving backend architecture, APIs, reliability, and production stability.`,
     actions: [
       { type: "resume", label: "Read Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
       { type: "booking", label: "Schedule a Call", url: "https://cal.com/TheMehediHQ/15min" }
@@ -48,30 +48,32 @@ Current Focus:
     category: "skills",
     title: "Technical Skills & Technologies",
     keywords: [
-      "skills", "tech", "technologies", "stack", "frontend", "backend", "database", "tools", "languages",
-      "react", "next.js", "nextjs", "typescript", "javascript", "node", "nodejs", "express", "golang", "go",
-      "prisma", "hono", "postgresql", "postgres", "mongodb", "docker", "aws", "git", "linux"
+      "skills", "tech", "technologies", "stack", "frontend", "backend", "database", "caching", "tools", "languages",
+      "devops", "cloud", "qa", "testing", "automation", "sdet", "ci/cd", "observability", "monitoring",
+      "go", "golang", "typescript", "javascript", "python", "node", "nodejs", "hono", "express", "fastapi", "graphql", "rest",
+      "postgresql", "postgres", "mongodb", "redis", "prisma",
+      "docker", "kubernetes", "k8s", "terraform", "linux", "nginx", "github actions", "aws", "cloudflare", "vercel",
+      "playwright", "cypress", "selenium", "postman", "k6", "jest", "vitest",
+      "react", "next.js", "nextjs", "astro", "tailwind",
+      "cursor", "claude", "gemini", "openai", "git"
     ],
     content: `Mehedi's technical skills and proficiencies:
-- Frontend:
-  * React.js (Proficiency: 95%) - Component architecture, hooks, state management, modern UI/UX
-  * Next.js (Proficiency: 92%) - App Router, Server Components, SSR/SSG, server actions, performance optimization
-- Programming Languages:
-  * JavaScript (Proficiency: 95%) - ES6+, asynchronous patterns, event loop, DOM manipulation
-  * TypeScript (Proficiency: 90%) - Strong typing, type safety, generics, modern standards
-  * Golang (Proficiency: 80%) - High-performance, concurrent backend services
-- Backend & APIs:
-  * Node.js (Proficiency: 90%) - Scalable server runtimes, event-driven services
-  * Express.js (Proficiency: 88%) - RESTful APIs, middleware, and routing
-- Databases:
-  * PostgreSQL (Proficiency: 85%) - Relational data modeling, SQL queries, indexing
-  * Prisma ORM (Proficiency: 85%) - Type-safe database access and schema migrations
-  * MongoDB (Proficiency: 82%) - Document schemas, aggregation pipelines, NoSQL
-- DevOps, Cloud & Tools:
-  * Docker (Proficiency: 80%) - Containerization, dev/prod environments
-  * AWS (Proficiency: 75%) - Cloud deployment, storage, serverless services
-  * Linux (Proficiency: 88%) - Server administration, command line, bash scripting
-  * Git (Proficiency: 92%) - Version control, code reviews, collaboration`
+- Backend & Languages:
+  * Go (Golang), TypeScript, JavaScript (ES6+), Python
+  * Node.js, Hono, Express.js, FastAPI, REST & GraphQL APIs
+- Databases & Caching:
+  * PostgreSQL, MongoDB, Redis, Prisma ORM
+- DevOps & Cloud:
+  * Docker, Kubernetes, Terraform (IaC), Linux, Nginx
+  * CI/CD & Cloud: GitHub Actions, AWS, Cloudflare, Vercel
+- Testing & QA:
+  * E2E & Browser Automation: Playwright, Cypress, Selenium
+  * API & Load Testing: Postman, k6
+  * Unit & Integration Testing: Jest, Vitest
+- Frontend (Supporting):
+  * React, Next.js, Astro, Tailwind CSS
+- Tools & AI:
+  * Cursor, Claude, Gemini, OpenAI, Git`
   },
   {
     id: "work-experience",
@@ -178,9 +180,9 @@ Current Focus:
       "available", "availability", "hire", "hiring", "work", "job", "contract", "freelance", "full-time", "remote", "opportunity", "schedule", "call", "meet"
     ],
     content: `Availability & Hiring:
-- Mehedi is actively available for full-time software engineering opportunities.
+- Mehedi is actively available for full-time remote and global opportunities across Software Engineering, Backend Engineering, DevOps/Cloud, and QA Automation (SDET).
 - He is open to remote worldwide roles, high-impact contract projects, and forward-thinking engineering teams.
-- Primary working focus: Full Stack Development (Next.js/React/Node/TypeScript) and scalable, event-driven backend engineering (Node.js, Hono, Golang).
+- Primary working focus: Backend & API Engineering (Go, TypeScript, Node.js, Hono, FastAPI), DevOps & Cloud Infrastructure (Docker, Kubernetes, Terraform, GitHub Actions, AWS), and QA Automation (Playwright, Cypress, Postman, k6), backed by full-stack React/Next.js/Astro experience.
 - Interested recruiters, founders, or clients can schedule a direct 15-minute introductory call or email him directly.`,
     actions: [
       { type: "booking", label: "Book a 15-min Call", url: "https://cal.com/TheMehediHQ/15min" },

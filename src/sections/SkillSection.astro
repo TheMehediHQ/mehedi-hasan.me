@@ -1,29 +1,55 @@
 ---
 import SectionTitle from "@/components/ui/SectionTitle.astro";
-import { skills } from "@/data/skills";
+import { skills, skillCategories } from "@/data/skills";
 import { useTranslations } from "@/i18n/ui";
 
 const currentLocale = Astro.currentLocale ?? "en";
 const t = useTranslations(currentLocale);
+
+const groupedSkills = skillCategories
+  .map((category) => ({
+    category,
+    label: t(`skills.cat.${category}` as any),
+    items: skills.filter((s) => s.category === category),
+  }))
+  .filter((group) => group.items.length > 0);
 ---
 
 <section class="mx-auto max-w-[640px] px-6 py-10">
-  <SectionTitle title={t("section.skills")} subtitle="" />
+  <SectionTitle title={t("section.skills")} subtitle={t("skills.subtitle")} />
 
-  <div class="animate-on-scroll flex flex-wrap items-center gap-3.5 sm:gap-4">
-    {skills.slice(0, 20).map((skill) => (
-      <div class="group flex items-center justify-center p-1" title={skill.name}>
-        <img
-          src={`/tech/${skill.icon || "default.svg"}`}
-          alt={skill.name}
-          width="20"
-          height="20"
-          loading="lazy"
-          class:list={[
-            "h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110",
-            skill.icon === "linux.svg" && "dark:brightness-115 dark:drop-shadow-[0_0_1px_rgba(255,255,255,0.25)]",
-          ]}
-        />
+  <div class="animate-on-scroll space-y-5 sm:space-y-4">
+    {groupedSkills.map(({ label, items }) => (
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <span
+          class="w-full sm:w-44 shrink-0 text-[14px] sm:text-[15px]"
+          style="color: var(--color-muted-text);"
+        >
+          {label}
+        </span>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
+          {items.map((skill) => (
+            <div
+              class="group flex items-center justify-center p-1"
+              title={skill.name}
+              aria-label={skill.name}
+            >
+              <img
+                src={`/tech/${skill.icon || "default.svg"}`}
+                alt={skill.name}
+                width="20"
+                height="20"
+                loading="lazy"
+                class:list={[
+                  "h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110",
+                  (skill.icon === "openai.svg" || skill.icon === "astro.svg" || skill.icon === "vercel.svg" || skill.icon === "cursor.svg") && "dark:invert",
+                  skill.icon === "linux.svg" && "dark:brightness-125 dark:drop-shadow-[0_0_1px_rgba(255,255,255,0.25)]",
+                ]}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     ))}
   </div>

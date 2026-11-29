@@ -34,13 +34,21 @@ const t = useTranslations(currentLocale);
 
   <!-- Minimal Links Row: Email, Socials, Resume -->
   <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] font-medium">
-    <a
-      href="mailto:hello@mehedi-hasan.me"
-      class="inline-flex items-center gap-1.5 text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
+    <button
+      id="hero-copy-email-btn"
+      type="button"
+      data-email="hello@mehedi-hasan.me"
+      data-copied-label={isBn ? "কপি হয়েছে!" : "Copied!"}
+      data-default-label="hello@mehedi-hasan.me"
+      title={isBn ? "ইমেইল কপি করুন" : "Copy email address"}
+      aria-label={isBn ? "ইমেইল hello@mehedi-hasan.me কপি করুন" : "Copy email address hello@mehedi-hasan.me"}
+      class="group inline-flex items-center gap-1.5 text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)] cursor-pointer"
     >
-      <Icon name="lucide:mail" class="h-3.5 w-3.5 opacity-75" />
-      <span>hello@mehedi-hasan.me</span>
-    </a>
+      <Icon id="hero-email-mail-icon" name="lucide:mail" class="h-3.5 w-3.5 opacity-75 transition-opacity group-hover:opacity-100" />
+      <Icon id="hero-email-check-icon" name="lucide:check" class="hidden h-3.5 w-3.5 text-emerald-500" />
+      <span id="hero-email-label">hello@mehedi-hasan.me</span>
+      <Icon id="hero-email-copy-icon" name="lucide:copy" class="h-3 w-3 opacity-45 transition-opacity group-hover:opacity-90" />
+    </button>
 
     {
       socials.map((social) => (
@@ -75,3 +83,62 @@ const t = useTranslations(currentLocale);
     </a>
   </div>
 </div>
+
+<script>
+  function setupCopyEmail() {
+    const btn = document.getElementById("hero-copy-email-btn");
+    if (!btn || btn.dataset.bound === "true") return;
+    btn.dataset.bound = "true";
+
+    const labelEl = document.getElementById("hero-email-label");
+    const mailIcon = document.getElementById("hero-email-mail-icon");
+    const checkIcon = document.getElementById("hero-email-check-icon");
+    const copyIcon = document.getElementById("hero-email-copy-icon");
+    const email = btn.dataset.email || "hello@mehedi-hasan.me";
+    const defaultLabel = btn.dataset.defaultLabel || email;
+    const copiedLabel = btn.dataset.copiedLabel || "Copied!";
+    let resetTimer: ReturnType<typeof setTimeout> | null = null;
+
+    btn.addEventListener("click", async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+
+      if (!copied) {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = email;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      }
+
+      if (!copied) return;
+
+      if (resetTimer) clearTimeout(resetTimer);
+      if (labelEl) labelEl.textContent = copiedLabel;
+      mailIcon?.classList.add("hidden");
+      copyIcon?.classList.add("hidden");
+      checkIcon?.classList.remove("hidden");
+
+      resetTimer = setTimeout(() => {
+        if (labelEl) labelEl.textContent = defaultLabel;
+        checkIcon?.classList.add("hidden");
+        mailIcon?.classList.remove("hidden");
+        copyIcon?.classList.remove("hidden");
+      }, 1800);
+    });
+  }
+
+  setupCopyEmail();
+  document.addEventListener("astro:page-load", setupCopyEmail);
+</script>

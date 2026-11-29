@@ -2,7 +2,6 @@
 import Sidebar from "./Sidebar.astro";
 import MobileFooter from "./MobileFooter.astro";
 import ScrollProgress from "../ui/ScrollProgress.astro";
-import Chatbot from "../chat/Chatbot.astro";
 
 import HomeSection from "../../sections/HomeSection.astro";
 import ExperienceSection from "../../sections/ExperienceSection.astro";
@@ -36,8 +35,8 @@ const sections = [
       <Sidebar />
 
       <!-- Scrollable Right Content Column (~640px) -->
-      <main id="content" class="pt-10 lg:w-full lg:max-w-[640px] lg:py-12 xl:py-16">
-        <div class="space-y-16 lg:space-y-20">
+      <main id="content" class="min-w-0 pt-10 lg:flex lg:min-h-screen lg:w-full lg:max-w-[640px] lg:flex-col lg:py-12 xl:py-16">
+        <div class="flex-1 space-y-16 lg:space-y-20">
           {
             sections.map(({ id, component: Component }) => (
               <section
@@ -57,9 +56,6 @@ const sections = [
       </main>
     </div>
   </div>
-
-  <!-- AI Portfolio Assistant Chatbot -->
-  <Chatbot />
 </div>
 
 <script>

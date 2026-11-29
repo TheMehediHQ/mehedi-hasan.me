@@ -68,5 +68,14 @@ const t = useTranslations(currentLocale);
       <span>{isBn ? "জীবনবৃত্তান্ত" : "Resume"}</span>
       <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" />
     </a>
+
+    <a
+      href={isBn ? "/bn/ask" : "/ask"}
+      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-hover)]"
+      style="color: var(--color-primary-text);"
+    >
+      <Icon name="lucide:sparkles" class="h-3 w-3" style="color: var(--color-accent);" />
+      <span>{t("chatbot.askMe")}</span>
+    </a>
   </div>
 </div>

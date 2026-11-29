@@ -7,18 +7,18 @@ const t = useTranslations(currentLocale);
 ---
 
 <section
-  class="animate-on-scroll w-full rounded-2xl p-4 sm:p-6"
-  style="background-color: var(--color-card);"
+  class="w-full pt-8 border-t border-[var(--color-border)]"
+  style="background-color: transparent;"
 >
   <div class="flex flex-col items-start text-left w-full">
 
     <h3
-      class="text-lg sm:text-xl font-semibold mb-2"
+      class="text-base sm:text-lg font-semibold mb-1.5"
       style="color: var(--color-primary-text);"
     >
       {t("newsletter.title")}
     </h3>
-    <p class="text-sm leading-6 mb-6" style="color: var(--color-secondary-text);">
+    <p class="text-sm leading-6 mb-5" style="color: var(--color-secondary-text);">
       {t("newsletter.subtitle")}
     </p>
 
@@ -40,14 +40,14 @@ const t = useTranslations(currentLocale);
         type="email"
         placeholder={t("newsletter.placeholder")}
         required
-        class="w-full sm:flex-1 sm:min-w-0 h-12 rounded-xl border border-[var(--color-border)] bg-transparent px-4 text-sm placeholder:text-[var(--color-secondary-text)] focus:outline-none focus:border-[var(--color-primary-text)] disabled:opacity-50"
+        class="w-full sm:flex-1 sm:min-w-0 h-11 rounded-xl border border-[var(--color-border)] bg-transparent px-3.5 text-sm placeholder:text-[var(--color-muted-text)] focus:outline-none focus:border-[var(--color-accent)] disabled:opacity-50"
         style="color: var(--color-primary-text);"
       />
 
       <button
         id="newsletter-btn"
         type="submit"
-        class="inline-flex items-center justify-center gap-2 h-12 w-full sm:w-auto px-6 rounded-xl text-sm font-medium bg-transparent border border-[var(--secondary-border)] transition-all duration-200 hover:!bg-[var(--color-hover)] hover:!border-[var(--color-hover-border)] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0"
+        class="inline-flex items-center justify-center gap-2 h-11 w-full sm:w-auto px-5 rounded-xl text-sm font-medium bg-transparent border border-[var(--secondary-border)] transition-colors duration-200 hover:!bg-[var(--color-hover)] hover:!border-[var(--color-hover-border)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0"
         style="color: var(--color-button-secondary-text);"
       >
         <span id="newsletter-btn-text">{t("newsletter.btn")}</span>
@@ -59,18 +59,6 @@ const t = useTranslations(currentLocale);
     <p id="newsletter-success" class="text-sm text-emerald-500 hidden mt-3" role="status"></p>
   </div>
 </section>
-
-<style>
-  .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  .animate-on-scroll.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
 
 <script>
   const form = document.getElementById("newsletter-form") as HTMLFormElement;
@@ -90,19 +78,6 @@ const t = useTranslations(currentLocale);
     net: form?.dataset.errNet || "Network error. Please try again.",
     fail: form?.dataset.errFail || "Failed to subscribe",
   };
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: "-20%" }
-  );
-  document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe(el));
 
   function showError(msg: string) {
     if (errorEl) { errorEl.textContent = msg; errorEl.classList.remove("hidden"); }

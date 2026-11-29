@@ -1,0 +1,512 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseHead from "../components/BaseHead.astro";
+import SubpageLayout from "../components/layout/SubpageLayout.astro";
+import { personalInfo } from "../data/personalInfo";
+import { useTranslations } from "../i18n/ui";
+
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
+
+const suggestedPrompts = isBn
+  ? [
+      t("chatbot.prompt1"),
+      t("chatbot.prompt2"),
+      t("chatbot.prompt3"),
+      t("chatbot.prompt4"),
+      t("chatbot.prompt5"),
+      t("chatbot.prompt6"),
+    ]
+  : [
+      "What does Mehedi do?",
+      "What's his tech stack?",
+      "Show me his projects",
+      "Where has he worked?",
+      "Is he available for hire?",
+      "Can I book a call?",
+    ];
+---
+
+<!doctype html>
+<html lang={currentLocale}>
+  <head>
+    <BaseHead
+      title={isBn ? "জিজ্ঞাসা করুন — Mehedi Hasan" : "Ask Me — Mehedi Hasan"}
+      description={
+        isBn
+          ? "মেহেদী হাসানের কাজ, দক্ষতা, প্রজেক্ট বা অভিজ্ঞতা সম্পর্কে সরাসরি জিজ্ঞাসা করুন।"
+          : "Ask anything about Mehedi Hasan's engineering experience, projects, tech stack, or availability."
+      }
+    />
+  </head>
+
+  <body>
+    <SubpageLayout>
+      <div id="ask-page" data-locale={currentLocale} class="flex flex-col">
+        <!-- Page Header (matches blog, certificates, quotes) -->
+        <header class="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1
+              class="text-2xl sm:text-3xl font-bold mb-2 tracking-tight"
+              style="color: var(--color-primary-text);"
+            >
+              {isBn ? "আমাকে জিজ্ঞাসা করুন" : "Ask Me"}
+            </h1>
+
+            <p class="text-sm sm:text-base" style="color: var(--color-secondary-text);">
+              {
+                isBn
+                  ? "আমার কাজ, টেক স্ট্যাক, প্রজেক্ট অথবা কাজের সুযোগ সম্পর্কে যেকোনো প্রশ্ন করুন।"
+                  : "Ask anything about my engineering experience, tech stack, projects, or availability."
+              }
+            </p>
+          </div>
+
+          <button
+            id="ask-clear-btn"
+            type="button"
+            class="hidden mt-1 shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium transition-colors hover:bg-[var(--color-hover)] cursor-pointer"
+            style="color: var(--color-secondary-text);"
+            aria-label={isBn ? "নতুন কথোপকথন শুরু করুন" : "Reset conversation"}
+          >
+            <Icon name="lucide:rotate-ccw" class="h-3.5 w-3.5" />
+            <span>{isBn ? "রিসেট" : "Reset"}</span>
+          </button>
+        </header>
+
+        <!-- Transparent Minimal Input (matches blog search & contact inputs) -->
+        <form id="ask-form" class="mb-6">
+          <div
+            class="flex items-center gap-2.5 h-11 rounded-xl border border-[var(--color-border)] px-3.5 transition-colors focus-within:border-[var(--color-primary-text)]"
+            style="background-color: transparent;"
+          >
+            <Icon
+              name="lucide:sparkles"
+              size={15}
+              class="shrink-0 pointer-events-none"
+              style="color: var(--color-muted-text);"
+            />
+            <input
+              id="ask-input"
+              type="text"
+              name="query"
+              maxlength="500"
+              autocomplete="off"
+              autofocus
+              placeholder={t("chatbot.placeholder")}
+              class="w-full min-w-0 bg-transparent text-sm placeholder:text-[var(--color-muted-text)] focus:outline-none"
+              style="color: var(--color-primary-text);"
+            />
+            <button
+              id="ask-send-btn"
+              type="submit"
+              disabled
+              aria-label={isBn ? "প্রশ্ন পাঠান" : "Send question"}
+              class="flex h-9 w-9 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer hover:bg-[var(--color-hover)]"
+              style="color: var(--color-accent);"
+            >
+              <Icon name="lucide:arrow-up" class="h-4 w-4" />
+            </button>
+          </div>
+          <p class="mt-2 text-xs" style="color: var(--color-muted-text);">
+            {t("chatbot.groundedNote")}
+          </p>
+        </form>
+
+        <!-- Suggested Prompts (matches blog/quotes pill style) -->
+        <div id="ask-suggestions">
+          <div class="flex flex-wrap gap-2">
+            {
+              suggestedPrompts.map((prompt) => (
+                <button
+                  type="button"
+                  data-ask-prompt={prompt}
+                  class="rounded-full border border-[var(--color-border)] px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-colors hover:bg-[var(--color-hover)] hover:border-[var(--color-hover-border)] cursor-pointer"
+                  style="color: var(--color-secondary-text);"
+                >
+                  {prompt}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Flat Editorial Conversation Thread -->
+        <div id="ask-thread" class="hidden mt-2 space-y-6" aria-live="polite"></div>
+
+        <!-- Typing Indicator -->
+        <div
+          id="ask-typing"
+          class="hidden mt-6 flex items-center gap-2.5 text-xs"
+          style="color: var(--color-muted-text);"
+        >
+          <div class="h-5 w-5 shrink-0 overflow-hidden rounded-full border border-[var(--color-border)]">
+            <img src={personalInfo.avatar} alt={personalInfo.name} width="20" height="20" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:150ms]"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:300ms]"></span>
+            <span class="ml-1 font-medium">{t("chatbot.thinking")}</span>
+          </div>
+        </div>
+      </div>
+    </SubpageLayout>
+  </body>
+</html>
+
+<script>
+  interface ActionItem {
+    type: "booking" | "resume" | "email" | "whatsapp" | "link";
+    label: string;
+    url: string;
+  }
+
+  interface ChatMessage {
+    role: "user" | "assistant";
+    content: string;
+    actions?: ActionItem[];
+  }
+
+  const STORAGE_KEY = "portfolio_chat_session_v1";
+
+  const askPage = document.getElementById("ask-page");
+  const form = document.getElementById("ask-form") as HTMLFormElement | null;
+  const input = document.getElementById("ask-input") as HTMLInputElement | null;
+  const sendBtn = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
+  const clearBtn = document.getElementById("ask-clear-btn") as HTMLButtonElement | null;
+  const suggestions = document.getElementById("ask-suggestions");
+  const thread = document.getElementById("ask-thread");
+  const typingIndicator = document.getElementById("ask-typing");
+
+  const isBn =
+    askPage?.dataset.locale === "bn" || window.location.pathname.startsWith("/bn");
+
+  let isGenerating = false;
+  let conversationHistory: ChatMessage[] = [];
+
+  function formatMarkdown(text: string): string {
+    const escaped = text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+    return escaped
+      .replace(/\*\*(.*?)\*\*/g, "<strong style='color: var(--color-primary-text); font-weight: 600;'>$1</strong>")
+      .replace(/(?:^|\n)[•*-]\s+(.+)/g, "<br/>• $1")
+      .replace(/\n\n/g, "<br/><br/>")
+      .replace(/\n/g, "<br/>");
+  }
+
+  function createActionButtons(actions?: ActionItem[]): HTMLElement | null {
+    if (!actions || actions.length === 0) return null;
+
+    const container = document.createElement("div");
+    container.className = "mt-3 flex flex-wrap gap-2";
+
+    actions.forEach((act) => {
+      const a = document.createElement("a");
+      a.href = act.url;
+      a.target = act.url.startsWith("mailto:") ? "_self" : "_blank";
+      a.rel = "noopener noreferrer";
+      a.className =
+        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors hover:border-[var(--color-accent)]";
+
+      if (act.type === "booking") {
+        a.style.backgroundColor = "var(--color-accent)";
+        a.style.color = "var(--color-button-primary-text)";
+        a.style.borderColor = "transparent";
+      } else {
+        a.style.backgroundColor = "transparent";
+        a.style.color = "var(--color-primary-text)";
+        a.style.borderColor = "var(--color-border)";
+      }
+
+      a.textContent = act.label;
+      container.appendChild(a);
+    });
+
+    return container;
+  }
+
+  function updateEmptyUi() {
+    const hasMessages = conversationHistory.length > 0;
+    if (suggestions) {
+      suggestions.classList.toggle("hidden", hasMessages);
+    }
+    if (thread) {
+      thread.classList.toggle("hidden", !hasMessages);
+    }
+    if (clearBtn) {
+      clearBtn.classList.toggle("hidden", !hasMessages);
+      clearBtn.classList.toggle("inline-flex", hasMessages);
+    }
+  }
+
+  function appendMessageNode(msg: ChatMessage) {
+    if (!thread) return;
+
+    const wrapper = document.createElement("div");
+
+    if (msg.role === "user") {
+      wrapper.className = "ask-msg-user border-l-2 pl-3.5 py-0.5";
+      wrapper.style.borderColor = "var(--color-accent)";
+
+      const label = document.createElement("p");
+      label.className = "text-[11px] font-semibold uppercase tracking-wider mb-0.5";
+      label.style.color = "var(--color-muted-text)";
+      label.textContent = isBn ? "আপনার প্রশ্ন" : "You";
+
+      const text = document.createElement("p");
+      text.className = "text-[14.5px] font-medium leading-[1.6]";
+      text.style.color = "var(--color-primary-text)";
+      text.textContent = msg.content;
+
+      wrapper.appendChild(label);
+      wrapper.appendChild(text);
+    } else {
+      wrapper.className = "ask-msg-assistant !mt-3 pb-6 border-b border-[var(--color-border)] last:border-b-0 last:pb-0";
+
+      const header = document.createElement("div");
+      header.className = "mb-2 flex items-center gap-2";
+      header.innerHTML = `
+        <img src="/profile/mh.webp" alt="Mehedi Hasan" width="20" height="20" class="h-5 w-5 rounded-full object-cover border border-[var(--color-border)]" />
+        <span class="text-xs font-semibold" style="color: var(--color-primary-text);">${isBn ? "মেহেদীর অ্যাসিস্ট্যান্ট" : "Mehedi's Assistant"}</span>
+      `;
+
+      const body = document.createElement("div");
+      body.className = "text-[14.5px] leading-[1.65]";
+      body.style.color = "var(--color-secondary-text)";
+      body.innerHTML = formatMarkdown(msg.content);
+
+      wrapper.appendChild(header);
+      wrapper.appendChild(body);
+
+      const actionButtons = createActionButtons(msg.actions);
+      if (actionButtons) {
+        wrapper.appendChild(actionButtons);
+      }
+    }
+
+    thread.appendChild(wrapper);
+  }
+
+  function renderAllMessages() {
+    if (!thread) return;
+    thread.innerHTML = "";
+    conversationHistory.forEach(appendMessageNode);
+    updateEmptyUi();
+  }
+
+  function saveHistory() {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(conversationHistory));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }
+
+  function loadHistory() {
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          conversationHistory = parsed;
+          renderAllMessages();
+        }
+      }
+    } catch {
+      // Ignore malformed sessionStorage
+    }
+  }
+
+  async function sendMessage(text: string) {
+    const query = text.trim();
+    if (!query || isGenerating) return;
+
+    if (input) input.value = "";
+    if (sendBtn) sendBtn.disabled = true;
+
+    const userMessage: ChatMessage = { role: "user", content: query };
+    conversationHistory.push(userMessage);
+    appendMessageNode(userMessage);
+    updateEmptyUi();
+    saveHistory();
+
+    if (typingIndicator) typingIndicator.classList.remove("hidden");
+    isGenerating = true;
+
+    let botMessageText = "";
+    let botActions: ActionItem[] = [];
+    const botMessageObj: ChatMessage = { role: "assistant", content: "", actions: [] };
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "ask-msg-assistant !mt-3 pb-6 border-b border-[var(--color-border)] last:border-b-0 last:pb-0";
+
+    const header = document.createElement("div");
+    header.className = "mb-2 flex items-center gap-2";
+    header.innerHTML = `
+      <img src="/profile/mh.webp" alt="Mehedi Hasan" width="20" height="20" class="h-5 w-5 rounded-full object-cover border border-[var(--color-border)]" />
+      <span class="text-xs font-semibold" style="color: var(--color-primary-text);">${isBn ? "মেহেদীর অ্যাসিস্ট্যান্ট" : "Mehedi's Assistant"}</span>
+    `;
+
+    const body = document.createElement("div");
+    body.className = "text-[14.5px] leading-[1.65]";
+    body.style.color = "var(--color-secondary-text)";
+
+    wrapper.appendChild(header);
+    wrapper.appendChild(body);
+
+    let appended = false;
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: query,
+          history: conversationHistory.slice(-4),
+          locale: isBn ? "bn" : "en",
+        }),
+      });
+
+      if (typingIndicator) typingIndicator.classList.add("hidden");
+
+      if (!response.ok) {
+        let errMessage = isBn
+          ? "দুঃখিত, সংযোগে একটি সমস্যা হয়েছে। দয়া করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা সরাসরি hello@mehedi-hasan.me ঠিকানায় যোগাযোগ করুন।"
+          : "Sorry, I ran into an error connecting to the service. Please try again shortly or contact Mehedi directly at hello@mehedi-hasan.me.";
+        try {
+          const errData = await response.json();
+          if (errData.error) errMessage = errData.error;
+        } catch {
+          // ignore
+        }
+        body.textContent = errMessage;
+        if (!appended && thread) {
+          thread.appendChild(wrapper);
+          appended = true;
+        }
+        botMessageObj.content = errMessage;
+        conversationHistory.push(botMessageObj);
+        saveHistory();
+        return;
+      }
+
+      const contentType = response.headers.get("content-type") || "";
+
+      if (contentType.includes("text/event-stream") && response.body) {
+        if (!appended && thread) {
+          thread.appendChild(wrapper);
+          appended = true;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() || "";
+
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed || !trimmed.startsWith("data: ")) continue;
+
+            try {
+              const parsed = JSON.parse(trimmed.slice(6));
+              if (parsed.token) {
+                botMessageText += parsed.token;
+                body.innerHTML = formatMarkdown(botMessageText);
+              }
+              if (parsed.done && parsed.actions) {
+                botActions = parsed.actions;
+              }
+            } catch {
+              // ignore partial JSON
+            }
+          }
+        }
+      } else {
+        const data = await response.json();
+        botMessageText = data.text || "I have received your message.";
+        botActions = data.actions || [];
+        body.innerHTML = formatMarkdown(botMessageText);
+        if (!appended && thread) {
+          thread.appendChild(wrapper);
+          appended = true;
+        }
+      }
+
+      const actionButtons = createActionButtons(botActions);
+      if (actionButtons) {
+        wrapper.appendChild(actionButtons);
+      }
+
+      botMessageObj.content = botMessageText;
+      botMessageObj.actions = botActions;
+      conversationHistory.push(botMessageObj);
+      saveHistory();
+    } catch (err) {
+      console.error("Ask request failed:", err);
+      if (typingIndicator) typingIndicator.classList.add("hidden");
+      const fallbackText = isBn
+        ? "সংযোগ স্থাপন করতে সমস্যা হচ্ছে। আপনি সরাসরি hello@mehedi-hasan.me ঠিকানায় ইমেইল করতে পারেন অথবা একটি কল বুক করতে পারেন।"
+        : "I had trouble connecting. You can email Mehedi directly at hello@mehedi-hasan.me or schedule a call.";
+      body.textContent = fallbackText;
+      if (!appended && thread) {
+        thread.appendChild(wrapper);
+      }
+      const bookingAction = createActionButtons([
+        { type: "booking", label: isBn ? "কল শিডিউল করুন" : "Schedule a Call", url: "https://cal.com/TheMehediHQ/15min" },
+        { type: "email", label: isBn ? "ইমেইল পাঠান" : "Email Directly", url: "mailto:hello@mehedi-hasan.me" },
+      ]);
+      if (bookingAction) wrapper.appendChild(bookingAction);
+
+      botMessageObj.content = fallbackText;
+      conversationHistory.push(botMessageObj);
+      saveHistory();
+    } finally {
+      isGenerating = false;
+      if (input) {
+        input.disabled = false;
+        input.focus();
+      }
+    }
+  }
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (input?.value.trim()) {
+      sendMessage(input.value);
+    }
+  });
+
+  input?.addEventListener("input", () => {
+    if (sendBtn) {
+      sendBtn.disabled = !input.value.trim() || isGenerating;
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement)?.closest("[data-ask-prompt]") as HTMLElement | null;
+    if (btn?.dataset.askPrompt) {
+      sendMessage(btn.dataset.askPrompt);
+    }
+  });
+
+  clearBtn?.addEventListener("click", () => {
+    conversationHistory = [];
+    sessionStorage.removeItem(STORAGE_KEY);
+    renderAllMessages();
+    input?.focus();
+  });
+
+  loadHistory();
+</script>

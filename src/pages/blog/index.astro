@@ -84,11 +84,11 @@ const categoryMapBn: Record<string, string> = {
         </div>
 
         <!-- Category Filters -->
-        <div class="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto scrollbar-none">
+        <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto scrollbar-none">
           <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto">
             <button
               data-category="all"
-              class="blog-filter-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
+              class="blog-filter-btn shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
               style="background-color: var(--color-hover); color: var(--color-primary-text);"
             >
               {t('blog.all')}
@@ -96,7 +96,7 @@ const categoryMapBn: Record<string, string> = {
             {categories.map((cat) => (
               <button
                 data-category={cat}
-                class="blog-filter-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
+                class="blog-filter-btn shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
                 style="background-color: var(--color-card); color: var(--color-secondary-text);"
               >
                 {currentLocale === 'bn' ? (categoryMapBn[cat] || cat) : cat}

@@ -86,7 +86,7 @@ const suggestedPrompts = isBn
               autocomplete="off"
               autofocus
               placeholder={t("chatbot.placeholder")}
-              class="w-full min-w-0 bg-transparent text-base sm:text-[15px] placeholder:text-[var(--color-muted-text)] focus:outline-none"
+              class="w-full min-w-0 bg-transparent text-base placeholder:text-[var(--color-muted-text)] focus:outline-none"
               style="color: var(--color-primary-text);"
             />
             <button
@@ -250,7 +250,7 @@ const suggestedPrompts = isBn
       label.textContent = isBn ? "আপনার প্রশ্ন" : "You";
 
       const text = document.createElement("p");
-      text.className = "text-[15px] font-medium leading-[1.6]";
+      text.className = "text-base font-medium leading-[1.65]";
       text.style.color = "var(--color-primary-text)";
       text.textContent = msg.content;
 
@@ -267,7 +267,7 @@ const suggestedPrompts = isBn
       `;
 
       const body = document.createElement("div");
-      body.className = "text-[15px] leading-[1.68]";
+      body.className = "text-base leading-[1.7]";
       body.style.color = "var(--color-secondary-text)";
       body.innerHTML = formatMarkdown(msg.content);
 
@@ -344,7 +344,7 @@ const suggestedPrompts = isBn
     `;
 
     const body = document.createElement("div");
-    body.className = "text-[15px] leading-[1.68]";
+    body.className = "text-base leading-[1.7]";
     body.style.color = "var(--color-secondary-text)";
 
     wrapper.appendChild(header);

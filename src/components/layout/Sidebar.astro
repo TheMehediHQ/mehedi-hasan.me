@@ -375,11 +375,10 @@ const isRouteActive = (path: string) =>
         href={personalInfo.resume}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 text-[13px] font-medium transition-opacity hover:opacity-80"
-        style="color: var(--color-accent);"
+        class="group inline-flex items-center gap-1 text-[13px] font-medium text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)]"
       >
         <span>{isBn ? "জীবনবৃত্তান্ত" : "Resume"}</span>
-        <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" />
+        <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
     </div>
 
@@ -388,8 +387,7 @@ const isRouteActive = (path: string) =>
       <div class="flex items-center gap-1.5">
         <a
           href="/rss.xml"
-          class="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-[var(--nav-active-bg)]"
-          style="color: var(--color-secondary-text);"
+          class="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--nav-active-bg)] hover:text-[var(--color-primary-text)]"
           aria-label="RSS feed"
           title="RSS"
         >

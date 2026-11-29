@@ -66,8 +66,7 @@ const primaryHref = project.liveDemo || project.github || "https://github.com/Th
             href={project.liveDemo}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 transition-colors hover:underline underline-offset-4"
-            style="color: var(--color-accent);"
+            class="inline-flex items-center gap-1 text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)] hover:underline underline-offset-4"
           >
             <Icon name="lucide:external-link" class="h-3 w-3" />
             <span>Live Demo</span>
@@ -80,8 +79,7 @@ const primaryHref = project.liveDemo || project.github || "https://github.com/Th
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 transition-colors hover:text-[var(--color-primary-text)]"
-            style="color: var(--color-secondary-text);"
+            class="inline-flex items-center gap-1 text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-primary-text)]"
           >
             <Icon name="fa6-brands:github" class="h-3 w-3" />
             <span>GitHub</span>

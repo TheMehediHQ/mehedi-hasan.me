@@ -27,7 +27,7 @@ const t = useTranslations(currentLocale);
             class="group mt-0.5 inline-flex items-center gap-1 font-medium text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
           >
             <span>hello@mehedi-hasan.me</span>
-            <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-60" />
+            <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
 
@@ -40,7 +40,7 @@ const t = useTranslations(currentLocale);
             class="group mt-0.5 inline-flex items-center gap-1 font-medium text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
           >
             <span>+880 1747 874 773</span>
-            <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-60" />
+            <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
 
@@ -58,7 +58,7 @@ const t = useTranslations(currentLocale);
             class="group mt-0.5 inline-flex items-center gap-1 font-medium text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
           >
             <span>cal.com/themehedihq</span>
-            <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-60" />
+            <Icon name="lucide:arrow-up-right" class="h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
 
@@ -73,8 +73,7 @@ const t = useTranslations(currentLocale);
                   rel="noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] opacity-75 transition-all hover:opacity-100 hover:border-[var(--color-accent)]"
-                  style="color: var(--color-primary-text);"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-primary-text)] opacity-75 transition-all hover:opacity-100 hover:bg-[var(--color-hover)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)]"
                 >
                   <Icon name={social.icon} class="h-4 w-4" />
                 </a>

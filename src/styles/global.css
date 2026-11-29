@@ -147,35 +147,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* -------------------------------------------------------
-   INTERACTIVE BUTTONS & SUBTLE HOVER SURFACES
--------------------------------------------------------- */
-.btn-flicker-fix {
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.secondary-btn {
-  border-color: var(--secondary-border);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.secondary-btn:hover {
-  background-color: var(--color-hover) !important;
-  border-color: var(--color-hover-border);
-}
-
-.primary-btn:hover {
-  background-color: var(--color-accent-hover) !important;
-}
-
-.ghost-btn:hover {
-  background-color: var(--color-hover) !important;
-}
-
-.btn-active:active {
-  transform: scale(0.99);
-}
-
-/* -------------------------------------------------------
    SIDEBAR NAV INDICATOR & SUBTLE ROW HIGHLIGHT
 -------------------------------------------------------- */
 .sidebar-nav-link .nav-indicator {

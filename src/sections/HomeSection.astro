@@ -60,17 +60,15 @@ const t = useTranslations(currentLocale);
       href={personalInfo.resume}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-1 font-semibold transition-opacity hover:opacity-80"
-      style="color: var(--color-accent);"
+      class="group inline-flex items-center gap-1 font-semibold text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)]"
     >
       <span>{isBn ? "জীবনবৃত্তান্ত" : "Resume"}</span>
-      <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" />
+      <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
 
     <a
       href={isBn ? "/bn/ask" : "/ask"}
-      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-hover)]"
-      style="color: var(--color-primary-text);"
+      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-primary-text)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-hover)]"
     >
       <Icon name="lucide:sparkles" class="h-3 w-3" style="color: var(--color-accent);" />
       <span>{t("chatbot.askMe")}</span>

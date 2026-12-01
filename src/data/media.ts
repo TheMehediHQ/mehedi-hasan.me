@@ -15,7 +15,7 @@ export const mediaEvents: MediaEvent[] = [
       },
       {
         src: "/media/GDGDhaka2026/GDGDhaka2.webp",
-        alt: "Google DevFest 2026 — GDG Dhaka main stage welcome screen",
+        alt: "Google DevFest 2026 — GDG Dhaka - Group photo.",
       },
     ],
   },
@@ -94,7 +94,7 @@ export const mediaEventsBn: MediaEvent[] = [
       },
       {
         src: "/media/GDGDhaka2026/GDGDhaka2.webp",
-        alt: "গুগল ডেভফেস্ট ২০২৬ — জিডিজি ঢাকা মূল মঞ্চের স্বাগত পর্দা",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — জিডিজি ঢাকা — গ্রুপ ফটো",
       },
     ],
   },

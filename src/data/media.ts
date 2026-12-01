@@ -15,7 +15,7 @@ export const mediaEvents: MediaEvent[] = [
       },
       {
         src: "/media/GDGDhaka2026/GDGDhaka2.webp",
-        alt: "Google DevFest 2026 — GDG Dhaka - Group photo.",
+        alt: "Google DevFest 2026 — GDG Dhaka group photo.",
       },
     ],
   },
@@ -94,7 +94,7 @@ export const mediaEventsBn: MediaEvent[] = [
       },
       {
         src: "/media/GDGDhaka2026/GDGDhaka2.webp",
-        alt: "গুগল ডেভফেস্ট ২০২৬ — জিডিজি ঢাকা — গ্রুপ ফটো",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — জিডিজি ঢাকা গ্রুপ ফটো",
       },
     ],
   },

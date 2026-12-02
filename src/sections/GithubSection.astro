@@ -19,13 +19,25 @@ const t = useTranslations(currentLocale);
         loading="lazy"
       />
     </div>
-    <div class="mt-2.5 flex items-center justify-end">
+    <div class="mt-2.5 flex flex-wrap items-center justify-between gap-3">
+      <a
+        href="https://www.hackerrank.com/profile/TheMehediHQ"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)]"
+      >
+        <Icon name="fa6-brands:hackerrank" class="h-3.5 w-3.5" />
+        <span>HackerRank</span>
+        <Icon name="lucide:arrow-up-right" class="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </a>
+
       <a
         href="https://github.com/themehedihq"
         target="_blank"
         rel="noopener noreferrer"
-        class="group inline-flex items-center gap-1 text-xs font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)]"
+        class="group inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)]"
       >
+        <Icon name="fa6-brands:github" class="h-3.5 w-3.5" />
         <span>@themehedihq</span>
         <Icon name="lucide:arrow-up-right" class="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>

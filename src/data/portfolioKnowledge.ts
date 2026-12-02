@@ -192,13 +192,14 @@ Current Focus:
     category: "contact",
     title: "Contact Information & Social Profiles",
     keywords: [
-      "contact", "email", "phone", "whatsapp", "call", "message", "social", "github", "linkedin", "twitter", "x", "reach"
+      "contact", "email", "phone", "whatsapp", "call", "message", "social", "github", "linkedin", "twitter", "x", "hackerrank", "coding", "problem solving", "dsa", "reach"
     ],
     content: `Public Contact & Social Links:
 - Email: hello@mehedi-hasan.me
 - WhatsApp: +880 1747 874 773 (Direct link: https://wa.me/8801747874773)
 - Schedule a Call: https://cal.com/TheMehediHQ/15min
 - GitHub: https://github.com/themehedihq
+- HackerRank: https://www.hackerrank.com/profile/TheMehediHQ
 - LinkedIn: https://linkedin.com/in/themehedihq
 - X / Twitter: https://twitter.com/themehedihq
 - Location: Dhaka, Bangladesh

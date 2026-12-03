@@ -26,19 +26,21 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
         type="button"
         data-layout-option="list"
         aria-pressed="false"
-        class="projects-layout-btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all duration-150 cursor-pointer"
+        aria-label={isBn ? "লিস্ট ভিউ" : "List view"}
+        title={isBn ? "লিস্ট ভিউ" : "List view"}
+        class="projects-layout-btn inline-flex items-center justify-center rounded-md p-1.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
       >
-        <Icon name="lucide:list" class="h-3.5 w-3.5" />
-        <span>{isBn ? "লিস্ট" : "List"}</span>
+        <Icon name="lucide:list" class="h-4 w-4" aria-hidden="true" />
       </button>
       <button
         type="button"
         data-layout-option="grid"
         aria-pressed="true"
-        class="projects-layout-btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all duration-150 cursor-pointer"
+        aria-label={isBn ? "গ্রিড ভিউ" : "Grid view"}
+        title={isBn ? "গ্রিড ভিউ" : "Grid view"}
+        class="projects-layout-btn inline-flex items-center justify-center rounded-md p-1.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
       >
-        <Icon name="lucide:layout-grid" class="h-3.5 w-3.5" />
-        <span>{isBn ? "গ্রিড" : "Grid"}</span>
+        <Icon name="lucide:layout-grid" class="h-4 w-4" aria-hidden="true" />
       </button>
     </div>
   </SectionTitle>

@@ -108,9 +108,9 @@ Current Focus:
   {
     id: "projects-professional",
     category: "projects",
-    title: "Professional Projects (AY Voice & NexVibe)",
+    title: "Professional Projects (AY Voice, XGari, Meghpeon, NexVibe)",
     keywords: [
-      "projects", "ay voice", "ayvoice", "nexvibe", "professional", "client", "commercial", "sms", "voice", "platform", "agency"
+      "projects", "ay voice", "ayvoice", "xgari", "meghpeon", "nexvibe", "professional", "client", "commercial", "sms", "voice", "ecommerce", "automotive", "platform", "agency"
     ],
     content: `Professional projects built by Mehedi:
 1. AY Voice (Live at https://ayvoice.com)
@@ -123,14 +123,24 @@ Current Focus:
    - Third-party telecommunication API integration.
    Tech Stack: Next.js, Hono, PostgreSQL.
 
-2. NexVibe Website (Live at https://nexvibe.tech)
+2. XGari (Live at https://xgari.com | Case Study: https://github.com/TheMehediHQ/xgari-case-study)
+   Type: Professional Automotive Marketplace
+   Description: An automotive marketplace and vehicle inspection platform allowing users to buy and sell verified used cars with transparent pricing, consultation, and maintenance support.
+   Tech Stack: Next.js, TypeScript, Hono, PostgreSQL, Tailwind CSS.
+
+3. Meghpeon (Live at https://meghpeon.shop | Case Study: https://github.com/TheMehediHQ/meghpeon-case-study)
+   Type: Professional E-Commerce Gifting Platform
+   Description: A curated gifting storefront featuring collections, custom 'Build Your Gift' hamper flows, cart & checkout, and nationwide 64-district order tracking.
+   Tech Stack: Next.js, TypeScript, Node.js, MongoDB, Tailwind CSS.
+
+4. NexVibe Website (Live at https://nexvibe.tech | Case Study: https://github.com/TheMehediHQ/nexvibe-case-study)
    Type: Professional Agency Platform
-   Description: A modern software agency website showcasing services, portfolio items, and business digital solutions.
+   Description: A modern software and AI agency website showcasing web/mobile services, portfolio items, and business digital solutions.
    Key Features:
    - Fast, SEO-optimized business platform.
    - Clean, responsive layouts with smooth micro-interactions.
    - High Lighthouse performance scores and premium UX design.
-   Tech Stack: Next.js, Tailwind CSS.`
+   Tech Stack: Next.js, TypeScript, Tailwind CSS.`
   },
   {
     id: "projects-personal",

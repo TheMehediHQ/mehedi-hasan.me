@@ -50,7 +50,7 @@ export function retrievePortfolioKnowledge(query: string, maxSections = 3): Retr
     detectedIntents.push("hiring");
   }
   if (
-    /\b(project|projects|built|kashly|foodly|ayvoice|nexvibe|app|software)\b/i.test(normalizedQuery) ||
+    /\b(project|projects|built|kashly|foodly|ayvoice|xgari|meghpeon|nexvibe|app|software)\b/i.test(normalizedQuery) ||
     /ay\s*voice/i.test(normalizedQuery) ||
     /(প্রজেক্ট|কাজগুলো|তৈরি|অ্যাপ|সফটওয়্যার)/.test(query)
   ) {
@@ -365,17 +365,21 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   if (retrieval.detectedIntents.includes("projects") || /\b(project|projects|built)\b/i.test(q) || /(প্রজেক্ট|কাজগুলো|তৈরি)/.test(query)) {
     if (isBengali) {
       return {
-        text: "মেহেদী বেশ কয়েকটি প্রফেশনাল ও ওপেন-সোর্স প্রজেক্ট তৈরি করেছেন:\n\n• **AY Voice:** ক্লাউড-ভিত্তিক এসএমএস ও ভয়েস প্ল্যাটফর্ম (Next.js, Hono, PostgreSQL)।\n• **নেক্সভাইব:** আধুনিক সফটওয়্যার এজেন্সি ওয়েবসাইট (Next.js, Tailwind CSS)।\n• **Kashly:** রিয়েল-টাইম আয়-ব্যয় ট্র্যাকিং পার্সোনাল মানি অ্যাপ (Next.js, TypeScript, Express, MongoDB)।\n• **Foodly:** খাবারের মেয়াদ ও সতেজতা পর্যবেক্ষণকারী ইনভেন্টরি অ্যাপ (React, Express, MongoDB, Firebase)।",
+        text: "মেহেদী বেশ কয়েকটি প্রফেশনাল ও ওপেন-সোর্স প্রজেক্ট তৈরি করেছেন:\n\n• **AY Voice:** ক্লাউড-ভিত্তিক এসএমএস ও ভয়েস প্ল্যাটফর্ম (Next.js, Hono, PostgreSQL)।\n• **XGari:** ভেরিফায়েড ব্যবহৃত গাড়ি কেনাবেচা ও ইন্সপেকশন মার্কেটপ্লেস (Next.js, TypeScript, Hono, PostgreSQL)।\n• **Meghpeon:** কাস্টম গিফট বিল্ডার ও অর্ডার ট্র্যাকিংসহ ই-কমার্স স্টোর (Next.js, TypeScript, Node.js, MongoDB)।\n• **নেক্সভাইব:** আধুনিক সফটওয়্যার ও এআই এজেন্সি ওয়েবসাইট (Next.js, TypeScript, Tailwind CSS)।\n• **Kashly:** রিয়েল-টাইম আয়-ব্যয় ট্র্যাকিং পার্সোনাল মানি অ্যাপ (Next.js, TypeScript, Express, MongoDB)।\n• **Foodly:** খাবারের মেয়াদ ও সতেজতা পর্যবেক্ষণকারী ইনভেন্টরি অ্যাপ (React, Express, MongoDB, Firebase)।",
         actions: localizeActions([
           { type: "link", label: "Visit AY Voice", url: "https://ayvoice.com" },
+          { type: "link", label: "Visit XGari", url: "https://xgari.com" },
+          { type: "link", label: "Visit Meghpeon", url: "https://meghpeon.shop" },
           { type: "link", label: "Kashly on GitHub", url: "https://github.com/TheMehediHQ/Kashly" },
         ]),
       };
     }
     return {
-      text: "Mehedi has built both professional and open-source applications:\n\n• **AY Voice:** Cloud-based bulk SMS & voice calling communication platform (Next.js, Hono, PostgreSQL).\n• **NexVibe:** Modern software agency website (Next.js, Tailwind CSS).\n• **Kashly:** Smart money management app with Clerk auth and real-time expense monitoring (Next.js, Express, MongoDB).\n• **Foodly:** Real-time food inventory and freshness tracking app (React, Express, MongoDB, Firebase).",
+      text: "Mehedi has built both professional and open-source applications:\n\n• **AY Voice:** Cloud-based bulk SMS & voice calling communication platform (Next.js, Hono, PostgreSQL).\n• **XGari:** Automotive marketplace & vehicle inspection platform for buying and selling verified used cars (Next.js, TypeScript, Hono, PostgreSQL).\n• **Meghpeon:** Curated e-commerce gifting storefront with custom 'Build Your Gift' builder and nationwide tracking (Next.js, TypeScript, Node.js, MongoDB).\n• **NexVibe:** Modern software and AI agency platform (Next.js, TypeScript, Tailwind CSS).\n• **Kashly:** Smart money management app with Clerk auth and real-time expense monitoring (Next.js, Express, MongoDB).\n• **Foodly:** Real-time food inventory and freshness tracking app (React, Express, MongoDB, Firebase).",
       actions: [
         { type: "link", label: "Visit AY Voice", url: "https://ayvoice.com" },
+        { type: "link", label: "Visit XGari", url: "https://xgari.com" },
+        { type: "link", label: "Visit Meghpeon", url: "https://meghpeon.shop" },
         { type: "link", label: "Kashly on GitHub", url: "https://github.com/TheMehediHQ/Kashly" },
       ],
     };

@@ -4,6 +4,7 @@ import SectionTitle from "@/components/ui/SectionTitle.astro";
 import { useTranslations } from "@/i18n/ui";
 
 const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
 const t = useTranslations(currentLocale);
 ---
 
@@ -11,13 +12,33 @@ const t = useTranslations(currentLocale);
   <SectionTitle title={t("section.github")} />
 
   <div class="rounded-lg border border-[var(--color-border)] p-3">
-    <div class="overflow-hidden">
+    <div id="github-chart-wrapper" class="overflow-hidden">
       <img
+        id="github-chart-img"
         src="https://ghchart.rshah.org/3B82F6/themehedihq"
         alt="Mehedi Hasan's GitHub Contribution Graph"
         class="block w-full h-auto"
         loading="lazy"
       />
+    </div>
+    <div
+      id="github-chart-fallback"
+      class="hidden rounded-md border border-dashed border-[var(--color-border)] px-3 py-4 text-center text-xs text-[var(--color-muted-text)]"
+    >
+      <p>
+        {isBn
+          ? "GitHub অ্যাক্টিভিটি চার্ট এই মুহূর্তে লোড করা যাচ্ছে না।"
+          : "GitHub contribution chart is temporarily unavailable."}
+      </p>
+      <a
+        href="https://github.com/themehedihq"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-1 inline-flex items-center gap-1 font-medium text-[var(--color-accent)] hover:underline"
+      >
+        <span>{isBn ? "GitHub প্রোফাইলে দেখুন" : "View activity on GitHub"}</span>
+        <Icon name="lucide:arrow-up-right" class="h-3 w-3" />
+      </a>
     </div>
     <div class="mt-2.5 flex flex-wrap items-center justify-between gap-3">
       <a
@@ -44,3 +65,27 @@ const t = useTranslations(currentLocale);
     </div>
   </div>
 </div>
+
+<script>
+  function setupGithubChartFallback() {
+    const img = document.getElementById("github-chart-img") as HTMLImageElement | null;
+    const wrapper = document.getElementById("github-chart-wrapper");
+    const fallback = document.getElementById("github-chart-fallback");
+    if (!img || !wrapper || !fallback) return;
+
+    const showFallback = () => {
+      wrapper.classList.add("hidden");
+      fallback.classList.remove("hidden");
+    };
+
+    if (img.complete && img.naturalWidth === 0) {
+      showFallback();
+      return;
+    }
+
+    img.addEventListener("error", showFallback, { once: true });
+  }
+
+  setupGithubChartFallback();
+  document.addEventListener("astro:page-load", setupGithubChartFallback);
+</script>

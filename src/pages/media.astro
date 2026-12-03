@@ -77,15 +77,17 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
           <!-- Gallery Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
             {event.images.map((img, idx) => (
-              <div
+              <button
+                type="button"
                 class:list={[
-                  "group relative overflow-hidden rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] cursor-zoom-in transition-all duration-300 hover:border-[var(--color-accent)]",
+                  "group relative block w-full overflow-hidden rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] cursor-zoom-in text-left transition-all duration-300 hover:border-[var(--color-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]",
                   getGridSpanClass(idx, event.images.length, img.featured)
                 ]}
                 data-lightbox-trigger
                 data-img-src={img.src}
                 data-img-alt={img.alt}
                 data-img-caption={img.caption || img.alt}
+                aria-label={isBn ? `ছবি বড় করে দেখুন: ${img.alt}` : `View full image: ${img.alt}`}
               >
                 <img
                   src={img.src}
@@ -94,7 +96,7 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
                   class="w-full h-full object-cover object-[50%_25%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
                 <div class="absolute inset-0 bg-black/0 transition-colors duration-200 group-hover:bg-black/15 pointer-events-none" />
-              </div>
+              </button>
             ))}
           </div>
         </section>
@@ -105,98 +107,203 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
   <!-- Lightbox Modal for Full View -->
   <div
     id="media-lightbox"
-    class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm transition-opacity duration-200 opacity-0"
+    role="dialog"
+    aria-modal="true"
+    aria-label={isBn ? "ছবি গ্যালারি লাইটবক্স" : "Media gallery lightbox"}
     aria-hidden="true"
+    tabindex="-1"
+    class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm transition-opacity duration-200 opacity-0"
   >
     <button
       id="lightbox-close"
       type="button"
-      class="absolute top-4 right-4 z-10 rounded-full p-2.5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-      aria-label="Close"
+      class="absolute top-4 right-4 z-10 rounded-full p-2.5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      aria-label={isBn ? "লাইটবক্স বন্ধ করুন" : "Close lightbox"}
     >
       <Icon name="lucide:x" class="w-6 h-6" />
     </button>
 
-    <div class="max-w-4xl max-h-[90vh] flex flex-col items-center">
+    <button
+      id="lightbox-prev"
+      type="button"
+      class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 rounded-full p-2.5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      aria-label={isBn ? "আগের ছবি" : "Previous image"}
+    >
+      <Icon name="lucide:chevron-left" class="w-6 h-6" />
+    </button>
+
+    <button
+      id="lightbox-next"
+      type="button"
+      class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 rounded-full p-2.5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      aria-label={isBn ? "পরের ছবি" : "Next image"}
+    >
+      <Icon name="lucide:chevron-right" class="w-6 h-6" />
+    </button>
+
+    <div class="max-w-4xl max-h-[90vh] px-10 sm:px-14 flex flex-col items-center">
       <img
         id="lightbox-img"
         src=""
         alt=""
-        class="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl"
+        class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
       />
       <p
         id="lightbox-caption"
-        class="text-xs sm:text-sm text-center text-white/80 mt-3 px-4 max-w-2xl"
+        class="text-xs sm:text-sm text-center text-white/85 mt-3 px-4 max-w-2xl"
+      >
+      </p>
+      <p
+        id="lightbox-counter"
+        class="text-[11px] text-white/60 mt-1 tabular-nums"
       >
       </p>
     </div>
   </div>
 
   <script>
+    declare global {
+      interface Window {
+        __mediaLightboxAbort?: AbortController;
+      }
+    }
+
     function setupLightbox() {
-      const triggers = document.querySelectorAll<HTMLElement>("[data-lightbox-trigger]");
+      window.__mediaLightboxAbort?.abort();
+      const controller = new AbortController();
+      window.__mediaLightboxAbort = controller;
+      const { signal } = controller;
+
+      const triggers = Array.from(document.querySelectorAll<HTMLElement>("[data-lightbox-trigger]"));
       const lightbox = document.getElementById("media-lightbox");
       const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
       const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxCounter = document.getElementById("lightbox-counter");
       const closeBtn = document.getElementById("lightbox-close");
+      const prevBtn = document.getElementById("lightbox-prev");
+      const nextBtn = document.getElementById("lightbox-next");
 
       if (!lightbox || !lightboxImg || !triggers.length) return;
 
-      function openModal(src: string, alt: string, caption: string) {
-        if (!lightbox || !lightboxImg) return;
-        lightboxImg.src = src;
-        lightboxImg.alt = alt;
-        if (lightboxCaption) lightboxCaption.textContent = caption;
+      let currentIndex = 0;
+      let lastTrigger: HTMLElement | null = null;
+      let closeTimer: number | null = null;
+
+      function renderSlide(index: number) {
+        if (!lightboxImg || !triggers.length) return;
+        const normalized = ((index % triggers.length) + triggers.length) % triggers.length;
+        currentIndex = normalized;
+        const trigger = triggers[normalized];
+        lightboxImg.src = trigger.dataset.imgSrc || "";
+        lightboxImg.alt = trigger.dataset.imgAlt || "";
+        if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.imgCaption || "";
+        if (lightboxCounter) lightboxCounter.textContent = `${normalized + 1} / ${triggers.length}`;
+      }
+
+      function openModal(index: number, triggerEl: HTMLElement) {
+        if (!lightbox) return;
+        if (closeTimer !== null) {
+          window.clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        lastTrigger = triggerEl;
+        renderSlide(index);
+
+        const hasMultiple = triggers.length > 1;
+        prevBtn?.classList.toggle("hidden", !hasMultiple);
+        nextBtn?.classList.toggle("hidden", !hasMultiple);
 
         lightbox.classList.remove("hidden");
         lightbox.classList.add("flex");
-        // Trigger opacity transition
         requestAnimationFrame(() => {
           lightbox.classList.remove("opacity-0");
           lightbox.classList.add("opacity-100");
         });
         lightbox.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        closeBtn?.focus();
       }
 
       function closeModal() {
-        if (!lightbox) return;
+        if (!lightbox || lightbox.classList.contains("hidden")) return;
         lightbox.classList.remove("opacity-100");
         lightbox.classList.add("opacity-0");
-        setTimeout(() => {
+        closeTimer = window.setTimeout(() => {
           lightbox.classList.remove("flex");
           lightbox.classList.add("hidden");
           if (lightboxImg) lightboxImg.src = "";
           document.body.style.overflow = "";
+          closeTimer = null;
         }, 200);
         lightbox.setAttribute("aria-hidden", "true");
+        lastTrigger?.focus();
       }
 
-      triggers.forEach((trigger) => {
-        trigger.addEventListener("click", () => {
-          const src = trigger.dataset.imgSrc || "";
-          const alt = trigger.dataset.imgAlt || "";
-          const caption = trigger.dataset.imgCaption || "";
-          openModal(src, alt, caption);
-        });
+      triggers.forEach((trigger, idx) => {
+        trigger.addEventListener(
+          "click",
+          () => openModal(idx, trigger),
+          { signal }
+        );
       });
 
-      closeBtn?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        closeModal();
-      });
-
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox || (e.target as HTMLElement).tagName !== "IMG") {
+      closeBtn?.addEventListener(
+        "click",
+        (e) => {
+          e.stopPropagation();
           closeModal();
-        }
-      });
+        },
+        { signal }
+      );
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !lightbox.classList.contains("hidden")) {
-          closeModal();
-        }
-      });
+      prevBtn?.addEventListener(
+        "click",
+        (e) => {
+          e.stopPropagation();
+          renderSlide(currentIndex - 1);
+        },
+        { signal }
+      );
+
+      nextBtn?.addEventListener(
+        "click",
+        (e) => {
+          e.stopPropagation();
+          renderSlide(currentIndex + 1);
+        },
+        { signal }
+      );
+
+      lightbox.addEventListener(
+        "click",
+        (e) => {
+          const target = e.target as HTMLElement | null;
+          if (
+            target === lightbox ||
+            (!target?.closest("button, img, #lightbox-caption, #lightbox-counter"))
+          ) {
+            closeModal();
+          }
+        },
+        { signal }
+      );
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (lightbox.classList.contains("hidden")) return;
+          if (e.key === "Escape") {
+            closeModal();
+          } else if (e.key === "ArrowLeft" && triggers.length > 1) {
+            e.preventDefault();
+            renderSlide(currentIndex - 1);
+          } else if (e.key === "ArrowRight" && triggers.length > 1) {
+            e.preventDefault();
+            renderSlide(currentIndex + 1);
+          }
+        },
+        { signal }
+      );
     }
 
     setupLightbox();

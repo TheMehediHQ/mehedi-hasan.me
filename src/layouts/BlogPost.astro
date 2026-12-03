@@ -15,7 +15,14 @@ const currentLocale = Astro.currentLocale ?? 'en';
 
 <html lang={currentLocale}>
   <head>
-    <BaseHead title={`${title} — Mehedi Hasan`} description={description} />
+    <BaseHead
+      title={`${title} — Mehedi Hasan`}
+      description={description}
+      image={heroImage}
+      ogType="article"
+      publishedTime={pubDate}
+      modifiedTime={updatedDate}
+    />
   </head>
 
   <body>

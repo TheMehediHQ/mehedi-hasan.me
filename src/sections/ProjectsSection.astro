@@ -1,24 +1,221 @@
 ---
+import { Icon } from "astro-icon/components";
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import ProjectCard from "@/components/ui/ProjectCard.astro";
 import { projects, projectsBn } from "@/data/projects";
 import { useTranslations } from "@/i18n/ui";
 
 const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
 const t = useTranslations(currentLocale);
-const currentProjects = currentLocale === "bn" ? projectsBn : projects;
+const currentProjects = isBn ? projectsBn : projects;
+const professionalCount = currentProjects.filter((p) => p.type === "professional").length;
+const openSourceCount = currentProjects.filter((p) => p.type === "personal").length;
 ---
 
 <div>
-  <SectionTitle title={t("section.projects")} />
+  <SectionTitle title={t("section.projects")}>
+    <div
+      slot="actions"
+      id="projects-layout-switcher"
+      class="inline-flex shrink-0 items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-hover)] p-0.5"
+      role="group"
+      aria-label={isBn ? "প্রজেক্ট লেআউট পরিবর্তন করুন" : "Switch projects layout"}
+    >
+      <button
+        type="button"
+        data-layout-option="list"
+        aria-pressed="false"
+        class="projects-layout-btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all duration-150 cursor-pointer"
+      >
+        <Icon name="lucide:list" class="h-3.5 w-3.5" />
+        <span>{isBn ? "লিস্ট" : "List"}</span>
+      </button>
+      <button
+        type="button"
+        data-layout-option="grid"
+        aria-pressed="true"
+        class="projects-layout-btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all duration-150 cursor-pointer"
+      >
+        <Icon name="lucide:layout-grid" class="h-3.5 w-3.5" />
+        <span>{isBn ? "গ্রিড" : "Grid"}</span>
+      </button>
+    </div>
+  </SectionTitle>
 
-  <ul class="space-y-8">
+  <div
+    id="projects-filter-group"
+    class="mb-6 flex flex-wrap items-center gap-2"
+    role="group"
+    aria-label={isBn ? "প্রজেক্ট ক্যাটাগরি ফিল্টার" : "Filter projects by category"}
+  >
+    <button
+      type="button"
+      data-filter-option="all"
+      aria-pressed="true"
+      class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer"
+    >
+      {isBn ? `সব (${currentProjects.length})` : `All (${currentProjects.length})`}
+    </button>
+    <button
+      type="button"
+      data-filter-option="professional"
+      aria-pressed="false"
+      class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer"
+    >
+      {isBn ? `প্রফেশনাল (${professionalCount})` : `Professional (${professionalCount})`}
+    </button>
+    <button
+      type="button"
+      data-filter-option="personal"
+      aria-pressed="false"
+      class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer"
+    >
+      {isBn ? `ওপেন সোর্স (${openSourceCount})` : `Open Source (${openSourceCount})`}
+    </button>
+  </div>
+
+  <ul id="projects-list" data-layout="grid" class="flex flex-col gap-8">
     {
       currentProjects.map((project, index) => (
-        <li>
+        <li data-project-type={project.type}>
           <ProjectCard project={project} index={index} />
         </li>
       ))
     }
   </ul>
 </div>
+
+<style>
+  .projects-filter-btn {
+    color: var(--color-secondary-text);
+    background-color: transparent;
+  }
+
+  .projects-filter-btn:hover {
+    color: var(--color-primary-text);
+    border-color: var(--color-secondary-text);
+  }
+
+  .projects-filter-btn[aria-pressed="true"] {
+    background-color: var(--color-hover);
+    border-color: var(--color-accent);
+    color: var(--color-primary-text);
+  }
+
+  .projects-layout-btn {
+    color: var(--color-secondary-text);
+  }
+
+  .projects-layout-btn:hover {
+    color: var(--color-primary-text);
+  }
+
+  .projects-layout-btn[aria-pressed="true"] {
+    background-color: var(--color-background);
+    color: var(--color-primary-text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+
+  #projects-list[data-layout="grid"] {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    #projects-list[data-layout="grid"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  #projects-list[data-layout="grid"] :global(.project-card-root) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0.875rem;
+    height: 100%;
+  }
+
+  #projects-list[data-layout="grid"] :global(.project-thumb-wrap) {
+    margin-top: 0;
+  }
+
+  #projects-list[data-layout="grid"] :global(.project-thumb-box) {
+    width: 100%;
+  }
+
+  #projects-list[data-layout="grid"] :global(.project-desc) {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  #projects-list[data-layout="grid"] :global(.project-links) {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+</style>
+
+<script>
+  function setupProjectsControls() {
+    const switcher = document.getElementById("projects-layout-switcher");
+    const filterGroup = document.getElementById("projects-filter-group");
+    const list = document.getElementById("projects-list") as HTMLUListElement | null;
+    if (!switcher || !list || switcher.dataset.bound === "true") return;
+    switcher.dataset.bound = "true";
+
+    const layoutButtons = switcher.querySelectorAll<HTMLButtonElement>(".projects-layout-btn");
+
+    const applyLayout = (layout: "list" | "grid") => {
+      list.dataset.layout = layout;
+      layoutButtons.forEach((btn) => {
+        const active = btn.dataset.layoutOption === layout;
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    };
+
+    try {
+      const saved = localStorage.getItem("projects-layout");
+      applyLayout(saved === "list" ? "list" : "grid");
+    } catch {
+      applyLayout("grid");
+    }
+
+    layoutButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.layoutOption === "list" ? "list" : "grid";
+        applyLayout(next);
+        try {
+          localStorage.setItem("projects-layout", next);
+        } catch {
+          // Ignore storage access restrictions
+        }
+      });
+    });
+
+    if (filterGroup) {
+      const filterButtons = filterGroup.querySelectorAll<HTMLButtonElement>(".projects-filter-btn");
+      const items = list.querySelectorAll<HTMLLIElement>("li[data-project-type]");
+
+      const applyFilter = (filter: string) => {
+        filterButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.filterOption === filter));
+        });
+        items.forEach((item) => {
+          const matches = filter === "all" || item.dataset.projectType === filter;
+          item.classList.toggle("hidden", !matches);
+        });
+      };
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyFilter(btn.dataset.filterOption || "all");
+        });
+      });
+    }
+  }
+
+  setupProjectsControls();
+  document.addEventListener("astro:page-load", setupProjectsControls);
+</script>

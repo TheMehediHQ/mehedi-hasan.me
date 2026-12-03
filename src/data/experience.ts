@@ -8,8 +8,13 @@ export const experiences: Experience[] = [
     companyUrl: "https://www.nexvibe.tech",
     period: "January 2026 - October 2026",
     description:
-      "Worked with Astro, Hono, and full-stack tools on projects like AYVoice (bulk call, SMS, and email management), Meghpeon, and XGari. Gained hands-on experience in end-to-end feature development, API integration, and project delivery.",
-    technologies: ["React", "Next.js", "TypeScript","PostgreSQL", "Node.js"]
+      "Full-stack software engineer building production SaaS, communication, and e-commerce platforms from architecture through deployment.",
+    highlights: [
+      "Built end-to-end features and third-party API integrations across AYVoice (bulk call, SMS & email), Meghpeon, and XGari.",
+      "Engineered full-stack web modules and REST/Hono endpoints using Astro, Hono, Next.js, TypeScript, and PostgreSQL.",
+      "Owned responsive UI delivery, data modeling, and release workflows across multiple client products."
+    ],
+    technologies: ["Astro", "Hono", "Next.js", "TypeScript", "PostgreSQL", "Node.js"]
   },
   {
     id: "2",
@@ -18,7 +23,12 @@ export const experiences: Experience[] = [
     companyUrl: "https://www.apexiumstechnologies.com",
     period: "October 2025 - December 2025",
     description:
-      "I've seen up close how an idea turns into a live project. Working on the School Management SaaS and client work at Apexiums, I built live projects using React and RESTful APIs.",
+      "Contributed to production client applications and the core School Management SaaS platform.",
+    highlights: [
+      "Developed live React interfaces and RESTful API integrations for the School Management SaaS suite.",
+      "Implemented backend endpoints and database workflows using Node.js, Express, and PostgreSQL.",
+      "Collaborated across product and engineering to take feature specs into live production builds."
+    ],
     technologies: ["React", "Node.js", "Express", "PostgreSQL", "AWS"],
   },
   {
@@ -28,7 +38,11 @@ export const experiences: Experience[] = [
     companyUrl: "https://quantummethod.org",
     period: "January 2015 - Present",
     description:
-      "Since January 2015, I’ve been trying to stand by people through Quantum Foundation—sometimes by donating blood, sometimes by mentoring students, and other times by volunteering in social and humanitarian work.",
+      "Long-term community volunteer supporting humanitarian outreach, student mentoring, and voluntary blood donation initiatives.",
+    highlights: [
+      "Actively supported regular voluntary blood donation drives and community relief activities.",
+      "Mentored students and coordinated local youth outreach, leadership, and public speaking programs."
+    ],
     technologies: ["Motivational Speaking", "Community Outreach", "Leadership", "Public Speaking"],
     type: "volunteer",
   }
@@ -42,8 +56,13 @@ export const experiencesBn: Experience[] = [
     companyUrl: "https://www.nexvibe.tech",
     period: "জানুয়ারি ২০২৬ - অক্টোবর ২০২৬",
     description:
-      "AYVoice (বাল্ক কল, SMS ও ইমেইল ম্যানেজমেন্ট), Meghpeon এবং XGari-এর মতো প্রজেক্টে Astro, Hono এবং ফুল-স্ট্যাক টুলস নিয়ে কাজ করেছি। এন্ড-টু-এন্ড ফিচার ডেভেলপমেন্ট, API ইন্টিগ্রেশন এবং প্রজেক্ট ডেলিভারির বাস্তব অভিজ্ঞতা অর্জন করেছি।",
-    technologies: ["React", "Next.js", "TypeScript", "PostgreSQL", "Node.js"]
+      "প্রোডাকশন SaaS, কমিউনিকেশন এবং ই-কমার্স প্ল্যাটফর্মের আর্কিটেকচার থেকে ডিপ্লয়মেন্ট পর্যন্ত ফুল-স্ট্যাক ইঞ্জিনিয়ারিংয়ের কাজ করেছি।",
+    highlights: [
+      "AYVoice (বাল্ক কল, SMS ও ইমেইল), Meghpeon এবং XGari-তে এন্ড-টু-এন্ড ফিচার ও থার্ড-পার্টি API ইন্টিগ্রেশন তৈরি করেছি।",
+      "Astro, Hono, Next.js, TypeScript ও PostgreSQL ব্যবহার করে ফুল-স্ট্যাক ওয়েব মডিউল ও API এন্ডপয়েন্ট ডেভেলপ করেছি।",
+      "একাধিক ক্লায়েন্ট প্রজেক্টে রেস্পন্সিভ UI ডেলিভারি, ডেটা মডেলিং ও প্রোডাকশন রিলিজ ওয়ার্কফ্লো পরিচালনা করেছি।"
+    ],
+    technologies: ["Astro", "Hono", "Next.js", "TypeScript", "PostgreSQL", "Node.js"]
   },
   {
     id: "2",
@@ -52,7 +71,12 @@ export const experiencesBn: Experience[] = [
     companyUrl: "https://www.apexiumstechnologies.com",
     period: "অক্টোবর ২০২৫ - ডিসেম্বর ২০২৫",
     description:
-      "একটা আইডিয়া কীভাবে লাইভ প্রজেক্টে রূপ নেয়, সেটা খুব কাছ থেকে দেখেছি। অ্যাপেক্সিয়ামস-এ School Management SaaS আর ক্লায়েন্টদের কাজ করতে গিয়ে React আর RESTful API দিয়ে লাইভ প্রজেক্ট তৈরি করেছি।",
+      "মূল School Management SaaS প্ল্যাটফর্ম এবং প্রোডাকশন ক্লায়েন্ট অ্যাপ্লিকেশনে ফুল-স্ট্যাক ডেভেলপমেন্টের কাজ করেছি।",
+    highlights: [
+      "School Management SaaS স্যুটের জন্য React ভিত্তিক লাইভ ইন্টারফেস ও RESTful API ইন্টিগ্রেশন তৈরি করেছি।",
+      "Node.js, Express ও PostgreSQL দিয়ে ব্যাকএন্ড এন্ডপয়েন্ট ও ডেটাবেস ওয়ার্কফ্লো বাস্তবায়ন করেছি।",
+      "প্রোডাক্ট স্পেসিফিকেশন থেকে লাইভ প্রোডাকশন বিল্ড পর্যন্ত টিমের সাথে সমন্বয় করে কাজ করেছি।"
+    ],
     technologies: ["React", "Node.js", "Express", "PostgreSQL", "AWS"],
   },
   {
@@ -62,7 +86,11 @@ export const experiencesBn: Experience[] = [
     companyUrl: "https://quantummethod.org",
     period: "জানুয়ারি ২০১৫ - বর্তমান",
     description:
-      "২০১৫ সালের জানুয়ারি থেকে কোয়ান্টাম ফাউন্ডেশনের সাথে যুক্ত থেকে মানুষের পাশে দাঁড়ানোর চেষ্টা করছি—কখনও রক্তদানের মাধ্যমে, কখনও শিক্ষার্থীদের পথ দেখিয়ে, আবার কখনও বিভিন্ন সামাজিক ও মানবিক কাজে স্বেচ্ছাসেবী হিসেবে।",
+      "মানবিক সহায়তা, শিক্ষার্থী মেন্টরিং এবং স্বেচ্ছায় রক্তদান কর্মসূচিতে দীর্ঘদিন ধরে সক্রিয়ভাবে কাজ করছি।",
+    highlights: [
+      "নিয়মিত স্বেচ্ছায় রক্তদান ক্যাম্পেইন ও সামাজিক মানবিক কার্যক্রমে সক্রিয়ভাবে অংশ নিয়েছি।",
+      "শিক্ষার্থীদের মেন্টরিং ও স্থানীয় যুব নেতৃত্ব এবং পাবলিক স্পিকিং প্রোগ্রাম সমন্বয়ে সহায়তা করেছি।"
+    ],
     technologies: ["Motivational Speaking", "Community Outreach", "Leadership", "Public Speaking"],
     type: "volunteer",
   }

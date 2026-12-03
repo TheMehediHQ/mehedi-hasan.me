@@ -11,6 +11,7 @@ export interface Experience {
   companyUrl?: string;
   period: string;
   description: string;
+  highlights?: string[];
   technologies?: string[];
   type?: "full-time" | "internship" | "volunteer";
 }

@@ -6,28 +6,33 @@ interface Props {
 }
 
 const { title, subtitle, class: className = "" } = Astro.props;
+const hasActions = Astro.slots.has("actions");
 ---
 
 <div
   class:list={[
     "sticky top-0 z-20 -mx-6 mb-5 bg-[var(--color-background)]/90 px-6 py-3 backdrop-blur-md md:-mx-10 md:px-10 lg:static lg:mx-0 lg:mb-5 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none",
+    hasActions && "flex items-center justify-between gap-4",
     className,
   ]}
 >
-  <h2
-    class="text-[13px] font-semibold uppercase tracking-[0.12em]"
-    style="color: var(--color-primary-text);"
-  >
-    {title}
-  </h2>
-  {
-    subtitle && (
-      <p
-        class="mt-1 text-[13px]"
-        style="color: var(--color-secondary-text);"
-      >
-        {subtitle}
-      </p>
-    )
-  }
+  <div class="min-w-0">
+    <h2
+      class="text-[13px] font-semibold uppercase tracking-[0.12em]"
+      style="color: var(--color-primary-text);"
+    >
+      {title}
+    </h2>
+    {
+      subtitle && (
+        <p
+          class="mt-1 text-[13px]"
+          style="color: var(--color-secondary-text);"
+        >
+          {subtitle}
+        </p>
+      )
+    }
+  </div>
+  {hasActions && <slot name="actions" />}
 </div>

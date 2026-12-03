@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import type { Project } from "@/types";
+import { useTranslations } from "@/i18n/ui";
 import Badge from "./Badge.astro";
 
 interface Props {
@@ -9,18 +10,24 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
 const primaryHref = project.liveDemo || project.github || "https://github.com/TheMehediHQ";
+const typeLabel = project.type === "professional"
+  ? (isBn ? "প্রফেশনাল" : "Professional")
+  : (isBn ? "ওপেন সোর্স" : "Open Source");
 ---
 
-<div class="portfolio-card group relative grid gap-4 pb-1 transition-colors sm:grid-cols-[132px_1fr] sm:gap-6">
+<div class="project-card-root portfolio-card group relative grid gap-4 pb-1 transition-colors sm:grid-cols-[132px_1fr] sm:gap-6">
   <div
     class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block"
   ></div>
 
-  <!-- Thumbnail (~132px) -->
-  <div class="z-10 sm:mt-1">
+  <!-- Thumbnail (~132px in list, full width in grid) -->
+  <div class="project-thumb-wrap z-10 sm:mt-1">
     <div
-      class="aspect-[16/10] w-[132px] overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]"
+      class="project-thumb-box aspect-[16/10] w-[132px] overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]"
     >
       <img
         src={project.image}
@@ -34,32 +41,40 @@ const primaryHref = project.liveDemo || project.github || "https://github.com/Th
   </div>
 
   <!-- Content -->
-  <div class="z-10">
-    <h3 class="text-[17px] font-semibold leading-snug" style="color: var(--color-primary-text);">
-      <a
-        href={primaryHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group/link inline-flex items-baseline transition-colors hover:text-[var(--color-accent)]"
+  <div class="project-card-body z-10 flex flex-col">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-[17px] font-semibold leading-snug" style="color: var(--color-primary-text);">
+        <a
+          href={primaryHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group/link inline-flex items-baseline transition-colors hover:text-[var(--color-accent)]"
+        >
+          <span>
+            {project.title}
+            <Icon
+              name="lucide:arrow-up-right"
+              class="ml-1 inline-block h-3.5 w-3.5 translate-y-px transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+            />
+          </span>
+        </a>
+      </h3>
+      <span
+        class="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 text-[11px] font-medium"
+        style="color: var(--color-muted-text);"
       >
-        <span>
-          {project.title}
-          <Icon
-            name="lucide:arrow-up-right"
-            class="ml-1 inline-block h-3.5 w-3.5 translate-y-px transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-          />
-        </span>
-      </a>
-    </h3>
+        {typeLabel}
+      </span>
+    </div>
 
     <p
-      class="mt-1.5 text-base leading-[1.7]"
+      class="project-desc mt-1.5 text-base leading-[1.7]"
       style="color: var(--color-secondary-text);"
     >
       {project.description}
     </p>
 
-    <div class="mt-2.5 flex flex-wrap items-center gap-4 text-xs font-medium">
+    <div class="project-links mt-2.5 flex flex-wrap items-center gap-4 text-xs font-medium">
       {
         project.liveDemo && (
           <a
@@ -69,7 +84,7 @@ const primaryHref = project.liveDemo || project.github || "https://github.com/Th
             class="inline-flex items-center gap-1 text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)] hover:underline underline-offset-4"
           >
             <Icon name="lucide:external-link" class="h-3 w-3" />
-            <span>Live Demo</span>
+            <span>{t("project.liveDemo")}</span>
           </a>
         )
       }
@@ -82,7 +97,7 @@ const primaryHref = project.liveDemo || project.github || "https://github.com/Th
             class="inline-flex items-center gap-1 text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-primary-text)]"
           >
             <Icon name="fa6-brands:github" class="h-3 w-3" />
-            <span>GitHub</span>
+            <span>{t("project.github")}</span>
           </a>
         )
       }

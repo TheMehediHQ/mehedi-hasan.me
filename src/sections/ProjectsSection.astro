@@ -1,5 +1,4 @@
 ---
-import { Icon } from "astro-icon/components";
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import ProjectCard from "@/components/ui/ProjectCard.astro";
 import { projects, projectsBn } from "@/data/projects";
@@ -14,36 +13,7 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
 ---
 
 <div>
-  <SectionTitle title={t("section.projects")}>
-    <div
-      slot="actions"
-      id="projects-layout-switcher"
-      class="inline-flex shrink-0 items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-hover)] p-0.5"
-      role="group"
-      aria-label={isBn ? "প্রজেক্ট লেআউট পরিবর্তন করুন" : "Switch projects layout"}
-    >
-      <button
-        type="button"
-        data-layout-option="list"
-        aria-pressed="false"
-        aria-label={isBn ? "লিস্ট ভিউ" : "List view"}
-        title={isBn ? "লিস্ট ভিউ" : "List view"}
-        class="projects-layout-btn inline-flex items-center justify-center rounded-md p-1.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-      >
-        <Icon name="lucide:list" class="h-4 w-4" aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        data-layout-option="grid"
-        aria-pressed="true"
-        aria-label={isBn ? "গ্রিড ভিউ" : "Grid view"}
-        title={isBn ? "গ্রিড ভিউ" : "Grid view"}
-        class="projects-layout-btn inline-flex items-center justify-center rounded-md p-1.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-      >
-        <Icon name="lucide:layout-grid" class="h-4 w-4" aria-hidden="true" />
-      </button>
-    </div>
-  </SectionTitle>
+  <SectionTitle title={t("section.projects")} />
 
   <div
     id="projects-filter-group"
@@ -65,7 +35,7 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
       aria-pressed="false"
       class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer"
     >
-      {isBn ? `প্রফেশনাল (${professionalCount})` : `Professional (${professionalCount})`}
+      {isBn ? `কমার্শিয়াল (${professionalCount})` : `Commercial (${professionalCount})`}
     </button>
     <button
       type="button"
@@ -73,11 +43,11 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
       aria-pressed="false"
       class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer"
     >
-      {isBn ? `ওপেন সোর্স (${openSourceCount})` : `Open Source (${openSourceCount})`}
+      {isBn ? `সাইড প্রজেক্ট (${openSourceCount})` : `Side Projects (${openSourceCount})`}
     </button>
   </div>
 
-  <ul id="projects-list" data-layout="grid" class="flex flex-col gap-8">
+  <ul id="projects-list" class="flex flex-col gap-8">
     {
       currentProjects.map((project, index) => (
         <li data-project-type={project.type}>
@@ -104,120 +74,35 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
     border-color: var(--color-accent);
     color: var(--color-primary-text);
   }
-
-  .projects-layout-btn {
-    color: var(--color-secondary-text);
-  }
-
-  .projects-layout-btn:hover {
-    color: var(--color-primary-text);
-  }
-
-  .projects-layout-btn[aria-pressed="true"] {
-    background-color: var(--color-background);
-    color: var(--color-primary-text);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-  }
-
-  #projects-list[data-layout="grid"] {
-    display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 1.75rem 1.5rem;
-  }
-
-  @media (min-width: 640px) {
-    #projects-list[data-layout="grid"] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  #projects-list[data-layout="grid"] :global(.project-card-root) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: 0.875rem;
-    height: 100%;
-  }
-
-  #projects-list[data-layout="grid"] :global(.project-thumb-wrap) {
-    margin-top: 0;
-  }
-
-  #projects-list[data-layout="grid"] :global(.project-thumb-box) {
-    width: 100%;
-  }
-
-  #projects-list[data-layout="grid"] :global(.project-desc) {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  #projects-list[data-layout="grid"] :global(.project-links) {
-    margin-top: auto;
-    padding-top: 0.75rem;
-  }
 </style>
 
 <script>
-  function setupProjectsControls() {
-    const switcher = document.getElementById("projects-layout-switcher");
+  function setupProjectsFilter() {
     const filterGroup = document.getElementById("projects-filter-group");
     const list = document.getElementById("projects-list") as HTMLUListElement | null;
-    if (!switcher || !list || switcher.dataset.bound === "true") return;
-    switcher.dataset.bound = "true";
+    if (!filterGroup || !list || filterGroup.dataset.bound === "true") return;
+    filterGroup.dataset.bound = "true";
 
-    const layoutButtons = switcher.querySelectorAll<HTMLButtonElement>(".projects-layout-btn");
+    const filterButtons = filterGroup.querySelectorAll<HTMLButtonElement>(".projects-filter-btn");
+    const items = list.querySelectorAll<HTMLLIElement>("li[data-project-type]");
 
-    const applyLayout = (layout: "list" | "grid") => {
-      list.dataset.layout = layout;
-      layoutButtons.forEach((btn) => {
-        const active = btn.dataset.layoutOption === layout;
-        btn.setAttribute("aria-pressed", String(active));
+    const applyFilter = (filter: string) => {
+      filterButtons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.filterOption === filter));
+      });
+      items.forEach((item) => {
+        const matches = filter === "all" || item.dataset.projectType === filter;
+        item.classList.toggle("hidden", !matches);
       });
     };
 
-    try {
-      const saved = localStorage.getItem("projects-layout");
-      applyLayout(saved === "list" ? "list" : "grid");
-    } catch {
-      applyLayout("grid");
-    }
-
-    layoutButtons.forEach((btn) => {
+    filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const next = btn.dataset.layoutOption === "list" ? "list" : "grid";
-        applyLayout(next);
-        try {
-          localStorage.setItem("projects-layout", next);
-        } catch {
-          // Ignore storage access restrictions
-        }
+        applyFilter(btn.dataset.filterOption || "all");
       });
     });
-
-    if (filterGroup) {
-      const filterButtons = filterGroup.querySelectorAll<HTMLButtonElement>(".projects-filter-btn");
-      const items = list.querySelectorAll<HTMLLIElement>("li[data-project-type]");
-
-      const applyFilter = (filter: string) => {
-        filterButtons.forEach((btn) => {
-          btn.setAttribute("aria-pressed", String(btn.dataset.filterOption === filter));
-        });
-        items.forEach((item) => {
-          const matches = filter === "all" || item.dataset.projectType === filter;
-          item.classList.toggle("hidden", !matches);
-        });
-      };
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyFilter(btn.dataset.filterOption || "all");
-        });
-      });
-    }
   }
 
-  setupProjectsControls();
-  document.addEventListener("astro:page-load", setupProjectsControls);
+  setupProjectsFilter();
+  document.addEventListener("astro:page-load", setupProjectsFilter);
 </script>

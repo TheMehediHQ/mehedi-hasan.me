@@ -36,10 +36,10 @@ export const ui = {
     "section.contact": "Contact Me",
 
     // Contact Section
-    "contact.availability": "I'm currently available for full‑time opportunities. Feel free to reach out.",
+    "contact.availability": "Open to full-time remote Software Engineer roles worldwide, as well as on-site roles in Bangladesh. Feel free to get in touch.",
     "contact.email": "Email",
     "contact.location": "Location",
-    "contact.locationValue": "Dhaka, Bangladesh",
+    "contact.locationValue": "Dhaka, Bangladesh (GMT+6)",
     "contact.whatsapp": "WhatsApp",
     "contact.scheduleCall": "Schedule a Call",
     "contact.social": "Social",
@@ -140,10 +140,10 @@ export const ui = {
     "section.contact": "যোগাযোগ",
 
     // Contact Section
-    "contact.availability": "আমি বর্তমানে ফুল-টাইম কাজের সুযোগের জন্য উন্মুক্ত। যেকোনো প্রয়োজনে নির্দ্বিধায় যোগাযোগ করতে পারেন।",
+    "contact.availability": "আমি বর্তমানে বিশ্বব্যাপী ফুল-টাইম রিমোট এবং বাংলাদেশে অন-সাইট সফটওয়্যার ইঞ্জিনিয়ার পজিশনের জন্য উন্মুক্ত। যেকোনো প্রয়োজনে নির্দ্বিধায় যোগাযোগ করতে পারেন।",
     "contact.email": "ইমেইল",
     "contact.location": "ঠিকানা",
-    "contact.locationValue": "ঢাকা, বাংলাদেশ",
+    "contact.locationValue": "ঢাকা, বাংলাদেশ (GMT+6)",
     "contact.whatsapp": "হোয়াটসঅ্যাপ",
     "contact.scheduleCall": "মিটিং শিডিউল করুন",
     "contact.social": "সোশ্যাল মিডিয়া",

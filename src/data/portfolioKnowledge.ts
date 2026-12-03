@@ -106,13 +106,13 @@ Current Focus:
   {
     id: "projects-professional",
     category: "projects",
-    title: "Professional Projects (AY Voice, XGari, Meghpeon, NexVibe)",
+    title: "Commercial Projects (AY Voice, XGari, Meghpeon, NexVibe)",
     keywords: [
       "projects", "ay voice", "ayvoice", "xgari", "meghpeon", "nexvibe", "professional", "client", "commercial", "sms", "voice", "ecommerce", "automotive", "platform", "agency"
     ],
-    content: `Professional projects built by Mehedi:
+    content: `Commercial projects built by Mehedi:
 1. AY Voice (Live at https://ayvoice.com)
-   Type: Professional Software Application
+   Type: Commercial Software Application
    Description: A cloud-based bulk SMS and voice calling communication platform that empowers businesses to manage campaigns, contacts, and customer outreach efficiently.
    Key Features:
    - Campaign management for mass SMS and voice calls.
@@ -143,19 +143,19 @@ Current Focus:
   {
     id: "projects-personal",
     category: "projects",
-    title: "Open Source & Personal Projects (Kashly, Foodly)",
+    title: "Side Projects (Kashly, Foodly)",
     keywords: [
-      "kashly", "foodly", "personal", "open source", "finance", "food", "inventory", "clerk", "mongodb"
+      "kashly", "foodly", "personal", "side project", "open source", "finance", "food", "inventory", "clerk", "mongodb"
     ],
-    content: `Open Source & Personal Projects:
+    content: `Side Projects built by Mehedi:
 1. Kashly (https://kashly.mehedi-hasan.me | GitHub: https://github.com/TheMehediHQ/Kashly)
-   Type: Personal / Open Source Full-Stack App
+   Type: Full-Stack Side Project
    Description: A modern money management application helping users track income and expenses, set monthly budgets, and achieve financial goals with real-time dashboards.
    Features: Secure authentication via Clerk, real-time expense monitoring, smart budgeting, categorized transaction history, responsive UI.
    Tech Stack: Next.js, TypeScript, Express, MongoDB, Tailwind CSS.
 
 2. Foodly (https://foodly.mehedi-hasan.me | GitHub: https://github.com/TheMehediHQ/Foodly)
-   Type: Personal / Open Source Full-Stack App
+   Type: Full-Stack Side Project
    Description: A smart food inventory tracking application that monitors expiry dates, tracks item freshness, and prevents food waste in real-time.
    Features: Clerk authentication, expiry date alerts, freshness monitoring, waste prevention metrics.
    Tech Stack: React, Express, MongoDB, Firebase, Tailwind CSS.`,
@@ -182,13 +182,13 @@ Current Focus:
     category: "availability",
     title: "Availability & Work Inquiries",
     keywords: [
-      "available", "availability", "hire", "hiring", "work", "job", "contract", "freelance", "full-time", "remote", "opportunity", "schedule", "call", "meet"
+      "available", "availability", "hire", "hiring", "work", "job", "contract", "freelance", "full-time", "remote", "uk", "united kingdom", "london", "opportunity", "schedule", "call", "meet", "cv", "resume"
     ],
     content: `Availability & Hiring:
-- Mehedi is actively available for full-time software engineering opportunities.
-- He is open to remote worldwide roles, high-impact contract projects, and forward-thinking engineering teams.
-- Primary working focus: Full Stack Development (Next.js/React/Node/TypeScript) and scalable, event-driven backend engineering (Node.js, Hono, Golang).
-- Interested recruiters, founders, or clients can schedule a direct 15-minute introductory call or email him directly.`,
+- Mehedi is actively available for full-time remote Software Engineer roles worldwide (including UK, European, and global remote teams), as well as on-site roles in Bangladesh.
+- Based in Dhaka, Bangladesh (GMT+6), with reliable daily working-hours overlap for UK and international remote engineering teams.
+- Primary working focus: Full-Stack Development (Next.js, React, TypeScript, Node.js) and scalable backend engineering (Hono, Express, PostgreSQL, Golang).
+- Interested global recruiters, founders, or engineering managers can book a direct 15-minute introductory call or email him directly.`,
     actions: [
       { type: "booking", label: "Book a 15-min Call", url: "https://cal.com/TheMehediHQ/15min" },
       { type: "email", label: "Email Mehedi", url: "mailto:hello@mehedi-hasan.me" }
@@ -209,7 +209,7 @@ Current Focus:
 - HackerRank: https://www.hackerrank.com/profile/TheMehediHQ
 - LinkedIn: https://linkedin.com/in/themehedihq
 - X / Twitter: https://twitter.com/themehedihq
-- Location: Dhaka, Bangladesh
+- Location: Dhaka, Bangladesh (GMT+6)
 - Resume: /Resume_of_Mehedi_Hasan.pdf`,
     actions: [
       { type: "booking", label: "Schedule Call on Cal.com", url: "https://cal.com/TheMehediHQ/15min" },

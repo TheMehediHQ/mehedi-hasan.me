@@ -278,7 +278,7 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
       };
     }
     return {
-      text: "Sure! Here's Mehedi's resume — it covers his full-stack experience, skills, education, and projects.",
+      text: "Sure! Here's Mehedi's resume — it covers his commercial experience, full-stack skills, education, and projects.",
       actions: [
         { type: "resume", label: "View Resume (PDF)", url: "/Resume_of_Mehedi_Hasan.pdf" },
       ],
@@ -327,7 +327,7 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   if (retrieval.detectedIntents.includes("hiring") || /\b(available|hire|freelance|job|opportunity)\b/i.test(q) || /(কাজের জন্য|চাকরি|হায়ার|নিয়োগ|কাজে উন্মুক্ত|কাজের সুযোগ)/.test(query)) {
     if (isBengali) {
       return {
-        text: "হ্যাঁ! মেহেদী বর্তমানে ফুল-টাইম সফটওয়্যার ইঞ্জিনিয়ারিং চাকরির সুযোগের জন্য সম্পূর্ণভাবে উন্মুক্ত। এছাড়া তিনি মানসম্মত কনট্রাক্ট ও ফ্রিল্যান্স প্রজেক্টেও কাজ করতে আগ্রহী। সরাসরি যোগাযোগ করতে পারেন বা একটি কল শিডিউল করতে পারেন!",
+        text: "হ্যাঁ! মেহেদী বর্তমানে বিশ্বব্যাপী ফুল-টাইম রিমোট (UK ও আন্তর্জাতিক টিমসহ) এবং বাংলাদেশে অন-সাইট সফটওয়্যার ইঞ্জিনিয়ার পজিশনের জন্য সম্পূর্ণভাবে উন্মুক্ত। GMT+6 টাইমজোন থেকে তিনি আন্তর্জাতিক রিমোট টিমের সাথে সহজেই সমন্বয় করে কাজ করেন — সরাসরি যোগাযোগ করতে পারেন বা কল শিডিউল করতে পারেন!",
         actions: localizeActions([
           { type: "booking", label: "Schedule a 15-min Call", url: "https://cal.com/TheMehediHQ/15min" },
           { type: "email", label: "hello@mehedi-hasan.me", url: "mailto:hello@mehedi-hasan.me" },
@@ -335,7 +335,7 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
       };
     }
     return {
-      text: "Yes, Mehedi is actively looking for full-time software engineering roles. He's also open to high-impact contract work. Feel free to reach out or book a call!",
+      text: "Yes, Mehedi is actively open to full-time remote Software Engineer roles worldwide (including the UK and global remote teams), as well as on-site roles in Bangladesh. Based in GMT+6 with reliable remote overlap, he's also open to high-impact contract work — feel free to reach out or book a call!",
       actions: [
         { type: "booking", label: "Schedule a 15-min Call", url: "https://cal.com/TheMehediHQ/15min" },
         { type: "email", label: "hello@mehedi-hasan.me", url: "mailto:hello@mehedi-hasan.me" },
@@ -365,7 +365,7 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   if (retrieval.detectedIntents.includes("projects") || /\b(project|projects|built)\b/i.test(q) || /(প্রজেক্ট|কাজগুলো|তৈরি)/.test(query)) {
     if (isBengali) {
       return {
-        text: "মেহেদী বেশ কয়েকটি প্রফেশনাল ও ওপেন-সোর্স প্রজেক্ট তৈরি করেছেন:\n\n• **AY Voice:** ক্লাউড-ভিত্তিক এসএমএস ও ভয়েস প্ল্যাটফর্ম (Next.js, Hono, PostgreSQL)।\n• **XGari:** ভেরিফায়েড ব্যবহৃত গাড়ি কেনাবেচা ও ইন্সপেকশন মার্কেটপ্লেস (Next.js, TypeScript, Hono, PostgreSQL)।\n• **Meghpeon:** কাস্টম গিফট বিল্ডার ও অর্ডার ট্র্যাকিংসহ ই-কমার্স স্টোর (Next.js, TypeScript, Node.js, MongoDB)।\n• **নেক্সভাইব:** আধুনিক সফটওয়্যার ও এআই এজেন্সি ওয়েবসাইট (Next.js, TypeScript, Tailwind CSS)।\n• **Kashly:** রিয়েল-টাইম আয়-ব্যয় ট্র্যাকিং পার্সোনাল মানি অ্যাপ (Next.js, TypeScript, Express, MongoDB)।\n• **Foodly:** খাবারের মেয়াদ ও সতেজতা পর্যবেক্ষণকারী ইনভেন্টরি অ্যাপ (React, Express, MongoDB, Firebase)।",
+        text: "মেহেদী বেশ কয়েকটি কমার্শিয়াল প্রোডাকশন অ্যাপ ও সাইড প্রজেক্ট তৈরি করেছেন:\n\n• **AY Voice:** ক্লাউড-ভিত্তিক এসএমএস ও ভয়েস প্ল্যাটফর্ম (Next.js, Hono, PostgreSQL)।\n• **XGari:** ভেরিফায়েড ব্যবহৃত গাড়ি কেনাবেচা ও ইন্সপেকশন মার্কেটপ্লেস (Next.js, TypeScript, Hono, PostgreSQL)।\n• **Meghpeon:** কাস্টম গিফট বিল্ডার ও অর্ডার ট্র্যাকিংসহ ই-কমার্স স্টোর (Next.js, TypeScript, Node.js, MongoDB)।\n• **নেক্সভাইব:** আধুনিক সফটওয়্যার ও এআই এজেন্সি ওয়েবসাইট (Next.js, TypeScript, Tailwind CSS)।\n• **Kashly:** রিয়েল-টাইম আয়-ব্যয় ট্র্যাকিং সাইড প্রজেক্ট (Next.js, TypeScript, Express, MongoDB)।\n• **Foodly:** খাবারের মেয়াদ ও সতেজতা পর্যবেক্ষণকারী ইনভেন্টরি অ্যাপ (React, Express, MongoDB, Firebase)।",
         actions: localizeActions([
           { type: "link", label: "Visit AY Voice", url: "https://ayvoice.com" },
           { type: "link", label: "Visit XGari", url: "https://xgari.com" },
@@ -375,7 +375,7 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
       };
     }
     return {
-      text: "Mehedi has built both professional and open-source applications:\n\n• **AY Voice:** Cloud-based bulk SMS & voice calling communication platform (Next.js, Hono, PostgreSQL).\n• **XGari:** Automotive marketplace & vehicle inspection platform for buying and selling verified used cars (Next.js, TypeScript, Hono, PostgreSQL).\n• **Meghpeon:** Curated e-commerce gifting storefront with custom 'Build Your Gift' builder and nationwide tracking (Next.js, TypeScript, Node.js, MongoDB).\n• **NexVibe:** Modern software and AI agency platform (Next.js, TypeScript, Tailwind CSS).\n• **Kashly:** Smart money management app with Clerk auth and real-time expense monitoring (Next.js, Express, MongoDB).\n• **Foodly:** Real-time food inventory and freshness tracking app (React, Express, MongoDB, Firebase).",
+      text: "Mehedi has built both commercial products and full-stack side projects:\n\n• **AY Voice:** Cloud-based bulk SMS & voice calling communication platform (Next.js, Hono, PostgreSQL).\n• **XGari:** Automotive marketplace & vehicle inspection platform for buying and selling verified used cars (Next.js, TypeScript, Hono, PostgreSQL).\n• **Meghpeon:** Curated e-commerce gifting storefront with custom 'Build Your Gift' builder and nationwide tracking (Next.js, TypeScript, Node.js, MongoDB).\n• **NexVibe:** Modern software and AI agency platform (Next.js, TypeScript, Tailwind CSS).\n• **Kashly:** Smart money management side project with Clerk auth and real-time expense monitoring (Next.js, Express, MongoDB).\n• **Foodly:** Real-time food inventory and freshness tracking app (React, Express, MongoDB, Firebase).",
       actions: [
         { type: "link", label: "Visit AY Voice", url: "https://ayvoice.com" },
         { type: "link", label: "Visit XGari", url: "https://xgari.com" },

@@ -389,14 +389,14 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   if (retrieval.detectedIntents.includes("experience") || /\b(experience|history|companies)\b/i.test(q) || /(অভিজ্ঞতা|কর্মঅভিজ্ঞতা|কোথায় কাজ|ক্যারিয়ার)/.test(query)) {
     if (isBengali) {
       return {
-        text: "মেহেদীর পেশাগত অভিজ্ঞতা:\n\n১. **Full Stack Software Developer — নেক্সভাইব** (মে ২০২৬ – বর্তমান): ১০০k+ ব্যবহারকারীর SaaS প্ল্যাটফর্মে মাইক্রো-ফ্রন্টএন্ড আর্কিটেকচার বাস্তবায়ন ও পারফরম্যান্স ৪০% বৃদ্ধি।\n২. **Full Stack Developer Intern — অ্যাপেক্সিয়ামস টেকনোলজিস** (মার্চ ২০২৬ – এপ্রিল ২০২৬): React, Node.js, Express এবং PostgreSQL দিয়ে ক্লায়েন্ট প্রজেক্ট নির্মাণ।\n৩. **Volunteer — কোয়ান্টাম ফাউন্ডেশন** (জানুয়ারি ২০১৫ – বর্তমান): মোটিভেশনাল বক্তব্য, নেতৃত্ব ও সমাজসেবামূলক কার্যক্রমে অংশগ্রহণ।",
+        text: "মেহেদীর পেশাগত অভিজ্ঞতা:\n\n১. **Software Engineer - Level 1 — নেক্সভাইব** (জানুয়ারি ২০২৬ – অক্টোবর ২০২৬): AYVoice, Meghpeon এবং XGari-এর মতো প্রজেক্টে Astro, Hono, React, Next.js ও PostgreSQL দিয়ে এন্ড-টু-এন্ড ফিচার ও API ইন্টিগ্রেশন।\n২. **Full Stack Developer Intern — অ্যাপেক্সিয়ামস টেকনোলজিস** (অক্টোবর ২০২৫ – ডিসেম্বর ২০২৫): School Management SaaS ও ক্লায়েন্ট প্রজেক্টে React ও RESTful API দিয়ে লাইভ অ্যাপ্লিকেশন নির্মাণ।\n৩. **Volunteer — কোয়ান্টাম ফাউন্ডেশন** (জানুয়ারি ২০১৫ – বর্তমান): রক্তদান, শিক্ষার্থীদের মেন্টরিং, নেতৃত্ব ও সমাজসেবামূলক কার্যক্রম।",
         actions: localizeActions([
           { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
         ]),
       };
     }
     return {
-      text: "Mehedi's professional experience includes:\n\n1. **Full Stack Software Developer at NexVibe** (May 2026 – Present): Leading full-stack engineering for a SaaS platform serving 100k+ users, implemented micro-frontends, and boosted performance by 40%.\n2. **Full Stack Developer Intern at Apexiums Technologies** (March 2026 – April 2026): Built client applications using React, Node.js, Express, and PostgreSQL.\n3. **Volunteer at Quantum Foundation** (January 2015 – Present): Motivational speaking, leadership, and community outreach.",
+      text: "Mehedi's professional experience includes:\n\n1. **Software Engineer - Level 1 at NexVibe** (January 2026 – October 2026): Built end-to-end features, API integrations, and production deliveries across AYVoice, Meghpeon, and XGari using Astro, Hono, React, Next.js, TypeScript, and PostgreSQL.\n2. **Full Stack Developer Intern at Apexiums Technologies** (October 2025 – December 2025): Built live projects and worked on a School Management SaaS using React, RESTful APIs, Node.js, Express, and PostgreSQL.\n3. **Volunteer at Quantum Foundation** (January 2015 – Present): Blood donation drives, student mentoring, and community outreach.",
       actions: [
         { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
       ],
@@ -407,14 +407,14 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   if (retrieval.detectedIntents.includes("education") || /\b(education|degree|university|physics)\b/i.test(q) || /(পড়াশোনা|শিক্ষা|শিক্ষাগত|ডিগ্রি|বিশ্ববিদ্যালয়|পদার্থবিজ্ঞান)/.test(query)) {
     if (isBengali) {
       return {
-        text: "মেহেদী জাতীয় বিশ্ববিদ্যালয়, বাংলাদেশ থেকে পদার্থবিজ্ঞানে স্নাতক (বিএসসি) সম্পন্ন করেছেন। তাঁর প্রাতিষ্ঠানিক পাঠ্যক্রমে পদার্থবিজ্ঞান, উচ্চতর গণিত এবং ইলেকট্রনিক্স অন্তর্ভুক্ত ছিল, যা তাঁর সমস্যা সমাধানের বিশ্লেষণাত্মক ক্ষমতা ও কম্পিউটেশনাল চিন্তাভাবনাকে সমৃদ্ধ করেছে।",
+        text: "মেহেদী জাতীয় বিশ্ববিদ্যালয় (ঢাকা, বাংলাদেশ) থেকে পদার্থবিজ্ঞানে স্নাতক — বিএসসি (অনার্স) সম্পন্ন করেছেন। তাঁর পাঠ্যক্রমে Physics, Computer Application & Programming এবং Numerical Analysis অন্তর্ভুক্ত ছিল, যা তাঁর বিশ্লেষণাত্মক ও সমস্যা সমাধানের দক্ষতাকে সমৃদ্ধ করেছে।",
         actions: localizeActions([
           { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
         ]),
       };
     }
     return {
-      text: "Mehedi holds a Bachelor of Science (B.Sc.) in Physics from the National University, Bangladesh (2018 – 2026). His studies encompassed physics, mathematics, and electronics, establishing a strong foundation in computational thinking and analytical problem solving.",
+      text: "Mehedi holds a Bachelor of Science (B.Sc. Hons) in Physics from National University, Dhaka, Bangladesh. His coursework covered Physics, Computer Application & Programming, and Numerical Analysis, building a strong analytical foundation.",
       actions: [
         { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
       ],

@@ -1,12 +1,7 @@
 import type { APIRoute } from "astro";
-import { Redis } from "@upstash/redis";
+import { getClientIP, getRedisClient } from "@/lib/rateLimit";
 
 export const prerender = false;
-
-const redis = new Redis({
-  url: import.meta.env.UPSTASH_REDIS_REST_URL,
-  token: import.meta.env.UPSTASH_REDIS_REST_TOKEN,
-});
 
 const REDIS_KEY = "last_visitor";
 const COOKIE_NAME = "visitor_cooldown";
@@ -19,31 +14,29 @@ interface LastVisitor {
   visitedAt: string;
 }
 
-function getIP(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return request.headers.get("x-real-ip") || "127.0.0.1";
-}
-
 function hasCooldownCookie(request: Request): boolean {
   const cookieHeader = request.headers.get("cookie") || "";
   return cookieHeader.includes(`${COOKIE_NAME}=`);
 }
 
-function cooldownCookieHeader(): string {
-  return `${COOKIE_NAME}=1; Path=/; Max-Age=${COOLDOWN_SECONDS}; SameSite=Lax; Secure`;
+function cooldownCookieHeader(request: Request): string {
+  const isHttps = request.url.startsWith("https://") || request.headers.get("x-forwarded-proto") === "https";
+  return `${COOKIE_NAME}=1; Path=/; Max-Age=${COOLDOWN_SECONDS}; SameSite=Lax${isHttps ? "; Secure" : ""}`;
 }
 
 async function geolocate(
   ip: string,
 ): Promise<{ city: string; country: string; countryCode: string } | null> {
-  try {
-    const base =
-      import.meta.env.IP_GEOLOCATION_API_URL ||
-      "http://ip-api.com/json";
-    const apiKey = import.meta.env.IP_GEOLOCATION_API_KEY;
+  if (ip === "127.0.0.1" || ip === "::1" || ip.startsWith("192.168.") || ip.startsWith("10.")) {
+    return null;
+  }
 
-    const url = `${base}/${ip}?fields=city,country,countryCode`;
+  try {
+    const customBase = import.meta.env.IP_GEOLOCATION_API_URL;
+    const url = customBase
+      ? `${customBase.replace(/\/$/, "")}/${encodeURIComponent(ip)}?fields=city,country,countryCode`
+      : `https://ipwho.is/${encodeURIComponent(ip)}`;
+    const apiKey = import.meta.env.IP_GEOLOCATION_API_KEY;
     const headers: Record<string, string> = {};
     if (apiKey) headers["Authorization"] = `Bearer ${apiKey}`;
 
@@ -51,20 +44,25 @@ async function geolocate(
     if (!res.ok) return null;
 
     const data = await res.json();
-    if (data.status === "fail" || !data.city) return null;
+    if (data.status === "fail" || data.success === false || !data.city) return null;
 
-    return {
-      city: data.city || "Unknown",
-      country: data.country || "Unknown",
-      countryCode: (data.countryCode || "XX").toUpperCase(),
-    };
+    const city = String(data.city).trim().slice(0, 60);
+    const country = String(data.country || "Unknown").trim().slice(0, 60);
+    const rawCode = data.countryCode || data.country_code || "XX";
+    const countryCode = String(rawCode).trim().toUpperCase().slice(0, 4);
+
+    if (!city) return null;
+    return { city, country, countryCode };
   } catch {
     return null;
   }
 }
 
 async function recordVisitor(request: Request): Promise<LastVisitor | null> {
-  const ip = getIP(request);
+  const redis = getRedisClient();
+  if (!redis) return null;
+
+  const ip = getClientIP(request);
   const geo = await geolocate(ip);
   if (!geo) return null;
 
@@ -80,6 +78,8 @@ async function recordVisitor(request: Request): Promise<LastVisitor | null> {
 }
 
 async function getLastVisitor(): Promise<LastVisitor | null> {
+  const redis = getRedisClient();
+  if (!redis) return null;
   return redis.get<LastVisitor>(REDIS_KEY);
 }
 
@@ -102,7 +102,7 @@ export const GET: APIRoute = async ({ request }) => {
       const recorded = await recordVisitor(request);
       if (recorded) visitor = recorded;
       return jsonResponse({ visitor }, 200, {
-        "Set-Cookie": cooldownCookieHeader(),
+        "Set-Cookie": cooldownCookieHeader(request),
       });
     }
 
@@ -122,7 +122,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const visitor = await recordVisitor(request);
     return jsonResponse({ visitor }, 200, {
-      "Set-Cookie": cooldownCookieHeader(),
+      "Set-Cookie": cooldownCookieHeader(request),
     });
   } catch (err) {
     console.error("Visitor API error:", err);

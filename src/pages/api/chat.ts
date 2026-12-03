@@ -1,70 +1,11 @@
 import type { APIRoute } from "astro";
-import { Redis } from "@upstash/redis";
 import { retrievePortfolioKnowledge, generateLocalPortfolioResponse } from "@/lib/retrieval";
+import { getClientIP, isRateLimited } from "@/lib/rateLimit";
 
 export const prerender = false;
 
-// Initialize Redis if credentials are provided
-let redisClient: Redis | null = null;
-if (import.meta.env.UPSTASH_REDIS_REST_URL && import.meta.env.UPSTASH_REDIS_REST_TOKEN) {
-  try {
-    redisClient = new Redis({
-      url: import.meta.env.UPSTASH_REDIS_REST_URL,
-      token: import.meta.env.UPSTASH_REDIS_REST_TOKEN,
-    });
-  } catch {
-    redisClient = null;
-  }
-}
-
-// In-memory rate limiting fallback (IP -> timestamps[])
-const inMemoryRateLimits = new Map<string, number[]>();
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+const RATE_LIMIT_WINDOW_SECONDS = 60;
 const MAX_REQUESTS_PER_WINDOW = 15;
-
-function getClientIP(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return request.headers.get("x-real-ip") || "127.0.0.1";
-}
-
-async function isRateLimited(ip: string): Promise<boolean> {
-  const now = Date.now();
-
-  // Try Redis sliding window
-  if (redisClient) {
-    try {
-      const key = `ratelimit:chat:${ip}`;
-      const count = await redisClient.incr(key);
-      if (count === 1) {
-        await redisClient.expire(key, 60);
-      }
-      return count > MAX_REQUESTS_PER_WINDOW;
-    } catch {
-      // Fallback to in-memory if Redis temporarily fails
-    }
-  }
-
-  // In-memory sliding window
-  const timestamps = inMemoryRateLimits.get(ip) || [];
-  const validTimestamps = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
-  if (validTimestamps.length >= MAX_REQUESTS_PER_WINDOW) {
-    return true;
-  }
-  validTimestamps.push(now);
-  inMemoryRateLimits.set(ip, validTimestamps);
-
-  // Periodically clean up memory
-  if (inMemoryRateLimits.size > 1000) {
-    for (const [key, list] of inMemoryRateLimits.entries()) {
-      if (list.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) {
-        inMemoryRateLimits.delete(key);
-      }
-    }
-  }
-
-  return false;
-}
 
 export const GET: APIRoute = async () => {
   return new Response(
@@ -84,7 +25,7 @@ export const POST: APIRoute = async ({ request }) => {
   const ip = getClientIP(request);
 
   // Rate limit check
-  if (await isRateLimited(ip)) {
+  if (await isRateLimited("chat", ip, MAX_REQUESTS_PER_WINDOW, RATE_LIMIT_WINDOW_SECONDS)) {
     return new Response(
       JSON.stringify({
         error: "Rate limit reached. Please wait a moment before sending another message.",

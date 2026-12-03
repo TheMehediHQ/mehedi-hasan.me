@@ -81,29 +81,27 @@ Current Focus:
       "experience", "work", "career", "job", "history", "nexvibe", "apexiums", "quantum", "role", "company", "companies"
     ],
     content: `Professional work experience:
-1. NexVibe — Full Stack Developer
-   Period: May 2026 – Present
+1. NexVibe — Software Engineer - Level 1
+   Period: January 2026 – October 2026
    Website: https://www.nexvibe.tech
    Highlights:
-   - Leading full-stack development for a SaaS platform serving 100k+ active users.
-   - Designed and implemented micro-frontend architecture.
-   - Improved platform performance and load speeds by 40%.
+   - Worked with Astro, Hono, and full-stack tools on production projects including AYVoice (bulk call, SMS, and email management), Meghpeon, and XGari.
+   - Delivered end-to-end features, third-party API integrations, and full-stack production deployments.
    - Tech stack: React, Next.js, TypeScript, PostgreSQL, Node.js.
 
 2. Apexiums Technologies — Full Stack Developer Intern
-   Period: March 2026 – April 2026
+   Period: October 2025 – December 2025
    Website: https://www.apexiumstechnologies.com
    Highlights:
-   - Built and maintained multiple client projects from initial concept through production deployment.
-   - Specialized in modern React ecosystems and clean RESTful API design.
+   - Worked on a School Management SaaS and live client web applications.
+   - Built React frontends and RESTful APIs with Node.js, Express, and PostgreSQL.
    - Tech stack: React, Node.js, Express, PostgreSQL, AWS.
 
 3. Quantum Foundation — Volunteer
    Period: January 2015 – Present
    Website: https://quantummethod.org
    Highlights:
-   - Active volunteer contributing to motivational initiatives and community outreach programs to inspire and uplift people.
-   - Areas: Motivational Speaking, Community Outreach, Leadership, Public Speaking.`
+   - Active volunteer since January 2015 supporting blood donation drives, student mentoring, motivational speaking, and humanitarian community outreach.`
   },
   {
     id: "projects-professional",
@@ -174,11 +172,10 @@ Current Focus:
       "education", "degree", "university", "physics", "national university", "study", "academic", "bachelor", "college"
     ],
     content: `Academic Background:
-- Degree: Bachelor of Science (B.Sc.) in Physics
-- Institution: National University, Bangladesh
-- Period: 2018 – 2026
-- Core Subjects: Physics, Mathematics, Electronics
-- Details: Studied fundamental physical principles, scientific problem-solving, mathematical analysis, and electronics, which fostered deep analytical and computational thinking applied to software engineering.`
+- Degree: Bachelor of Science in Physics — B.Sc. (Hons)
+- Institution: National University, Dhaka, Bangladesh
+- Core Subjects: Physics, Computer Application & Programming, Numerical Analysis
+- Details: Studied core physical sciences, advanced mathematics, electronics, and analytical problem-solving methodologies.`
   },
   {
     id: "availability-hiring",

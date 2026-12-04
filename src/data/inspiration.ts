@@ -106,6 +106,17 @@ as a guide from beyond.`,
     sourceOrContext: "Ecce Homo (1888)",
     tags: ["Amor Fati", "Acceptance", "Greatness", "Philosophy"],
   },
+  {
+    id: "11",
+    type: "philosophy",
+    author: "Friedrich Nietzsche",
+    authorRole: "19th-Century German Philosopher",
+    authorImage: "/authors/friedrich-nietzsche.webp",
+    quote:
+      "To those human beings who are of any concern to me I wish suffering, desolation, sickness, ill-treatment, indignities—I wish that they should not remain unfamiliar with profound self-contempt, the torture of self-mistrust, the wretchedness of the vanquished: I have no pity for them, because I wish them the only thing that can prove today whether one is worth anything or not—that one endures.",
+    sourceOrContext: "The Will to Power, Section 910",
+    tags: ["Endurance", "Suffering", "Resilience", "Philosophy"],
+  },
 ];
 
 export const inspirationItemsBn: InspirationItem[] = [
@@ -213,5 +224,16 @@ export const inspirationItemsBn: InspirationItem[] = [
     quote: "মানুষের মহত্ত্বের জন্য আমার সূত্র হলো আমোর ফাতি (ভাগ্যকে ভালোবাসা): সামনে, পেছনে কিংবা অনন্তকালের জন্য কোনো কিছুই যেন ভিন্ন হোক—তা না চাওয়া।",
     sourceOrContext: "একে হোমো (১৮৮৮)",
     tags: ["আমোর ফাতি", "গ্রহণযোগ্যতা", "মহত্ত্ব", "দর্শন"],
+  },
+  {
+    id: "11",
+    type: "philosophy",
+    author: "ফ্রেডরিখ নিৎশে",
+    authorRole: "ঊনবিংশ শতাব্দীর জার্মান দার্শনিক",
+    authorImage: "/authors/friedrich-nietzsche.webp",
+    quote:
+      "আমার কাছে যারা সত্যিকার অর্থে গুরুত্ব রাখে, সেইসব মানুষের জন্য আমি কামনা করি কষ্ট, নিঃসঙ্গতা, অসুস্থতা, দুর্ব্যবহার ও অপমান—আমি চাই তারা গভীর আত্ম-ঘৃণা, আত্ম-সংশয়ের যন্ত্রণা এবং পরাজিতের অসহায়ত্বের সাথে অপরিচিত না থাকুক; তাদের প্রতি আমার কোনো করুণা নেই, কারণ আজকের দিনে কোনো মানুষের আসল মূল্য আছে কি না তা প্রমাণ করার একমাত্র যে জিনিসটি রয়েছে, আমি তাদের জন্য সেটিই কামনা করি—আর তা হলো, সে যেন সব সহ্য করে টিকে থাকে।",
+    sourceOrContext: "দ্য উইল টু পাওয়ার, সেকশন ৯১০",
+    tags: ["সহনশীলতা", "কষ্ট", "দৃঢ়তা", "দর্শন"],
   },
 ];

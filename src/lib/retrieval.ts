@@ -389,14 +389,14 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   if (retrieval.detectedIntents.includes("experience") || /\b(experience|history|companies)\b/i.test(q) || /(অভিজ্ঞতা|কর্মঅভিজ্ঞতা|কোথায় কাজ|ক্যারিয়ার)/.test(query)) {
     if (isBengali) {
       return {
-        text: "মেহেদীর পেশাগত অভিজ্ঞতা:\n\n১. **Software Engineer - Level 1 — নেক্সভাইব** (জানুয়ারি ২০২৬ – অক্টোবর ২০২৬): AYVoice, Meghpeon এবং XGari-এর মতো প্রজেক্টে Astro, Hono, React, Next.js ও PostgreSQL দিয়ে এন্ড-টু-এন্ড ফিচার ও API ইন্টিগ্রেশন।\n২. **Full Stack Developer Intern — অ্যাপেক্সিয়ামস টেকনোলজিস** (অক্টোবর ২০২৫ – ডিসেম্বর ২০২৫): School Management SaaS ও ক্লায়েন্ট প্রজেক্টে React ও RESTful API দিয়ে লাইভ অ্যাপ্লিকেশন নির্মাণ।\n৩. **Volunteer — কোয়ান্টাম ফাউন্ডেশন** (জানুয়ারি ২০১৫ – বর্তমান): রক্তদান, শিক্ষার্থীদের মেন্টরিং, নেতৃত্ব ও সমাজসেবামূলক কার্যক্রম।",
+        text: "মেহেদীর পেশাগত অভিজ্ঞতা:\n\n১. **Software Engineer - Level 1 — নেক্সভাইব** (জানুয়ারি – অক্টোবর ২০২৬): AYVoice, Meghpeon এবং XGari-এর মতো প্রজেক্টে Astro, Hono, React, Next.js ও PostgreSQL দিয়ে এন্ড-টু-এন্ড ফিচার ও API ইন্টিগ্রেশন।\n২. **Full Stack Developer Intern — অ্যাপেক্সিয়ামস টেকনোলজিস** (অক্টোবর – ডিসেম্বর ২০২৫): School Management SaaS ও ক্লায়েন্ট প্রজেক্টে React ও RESTful API দিয়ে লাইভ অ্যাপ্লিকেশন নির্মাণ।\n৩. **Volunteer — কোয়ান্টাম ফাউন্ডেশন** (জানুয়ারি ২০১৫ – বর্তমান): রক্তদান, শিক্ষার্থীদের মেন্টরিং, নেতৃত্ব ও সমাজসেবামূলক কার্যক্রম।",
         actions: localizeActions([
           { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
         ]),
       };
     }
     return {
-      text: "Mehedi's professional experience includes:\n\n1. **Software Engineer - Level 1 at NexVibe** (January 2026 – October 2026): Built end-to-end features, API integrations, and production deliveries across AYVoice, Meghpeon, and XGari using Astro, Hono, React, Next.js, TypeScript, and PostgreSQL.\n2. **Full Stack Developer Intern at Apexiums Technologies** (October 2025 – December 2025): Built live projects and worked on a School Management SaaS using React, RESTful APIs, Node.js, Express, and PostgreSQL.\n3. **Volunteer at Quantum Foundation** (January 2015 – Present): Blood donation drives, student mentoring, and community outreach.",
+      text: "Mehedi's professional experience includes:\n\n1. **Software Engineer - Level 1 at NexVibe** (January – October 2026): Built end-to-end features, API integrations, and production deliveries across AYVoice, Meghpeon, and XGari using Astro, Hono, React, Next.js, TypeScript, and PostgreSQL.\n2. **Full Stack Developer Intern at Apexiums Technologies** (October – December 2025): Built live projects and worked on a School Management SaaS using React, RESTful APIs, Node.js, Express, and PostgreSQL.\n3. **Volunteer at Quantum Foundation** (January 2015 – Present): Blood donation drives, student mentoring, and community outreach.",
       actions: [
         { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
       ],

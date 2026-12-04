@@ -82,7 +82,7 @@ Current Focus:
     ],
     content: `Professional work experience:
 1. NexVibe — Software Engineer - Level 1
-   Period: January 2026 – October 2026
+   Period: January – October 2026
    Website: https://www.nexvibe.tech
    Highlights:
    - Worked with Astro, Hono, and full-stack tools on production projects including AYVoice (bulk call, SMS, and email management), Meghpeon, and XGari.
@@ -90,7 +90,7 @@ Current Focus:
    - Tech stack: React, Next.js, TypeScript, PostgreSQL, Node.js.
 
 2. Apexiums Technologies — Full Stack Developer Intern
-   Period: October 2025 – December 2025
+   Period: October – December 2025
    Website: https://www.apexiumstechnologies.com
    Highlights:
    - Worked on a School Management SaaS and live client web applications.

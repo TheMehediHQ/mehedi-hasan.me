@@ -6,7 +6,7 @@ export const experiences: Experience[] = [
     role: "Software Engineer - Level 1",
     company: "NexVibe",
     companyUrl: "https://www.nexvibe.tech",
-    period: "January 2026 - October 2026",
+    period: "January - October 2026",
     description:
       "Full-stack software engineer building production SaaS, communication, and e-commerce platforms from architecture through deployment.",
     highlights: [
@@ -21,7 +21,7 @@ export const experiences: Experience[] = [
     role: "Full Stack Developer Intern",
     company: "Apexiums Technologies",
     companyUrl: "https://www.apexiumstechnologies.com",
-    period: "October 2025 - December 2025",
+    period: "October - December 2025",
     description:
       "Contributed to production client applications and the core School Management SaaS platform.",
     highlights: [
@@ -54,7 +54,7 @@ export const experiencesBn: Experience[] = [
     role: "সফটওয়্যার ইঞ্জিনিয়ার - লেভেল ১",
     company: "নেক্সভাইব",
     companyUrl: "https://www.nexvibe.tech",
-    period: "জানুয়ারি ২০২৬ - অক্টোবর ২০২৬",
+    period: "জানুয়ারি - অক্টোবর ২০২৬",
     description:
       "প্রোডাকশন SaaS, কমিউনিকেশন এবং ই-কমার্স প্ল্যাটফর্মের আর্কিটেকচার থেকে ডিপ্লয়মেন্ট পর্যন্ত ফুল-স্ট্যাক ইঞ্জিনিয়ারিংয়ের কাজ করেছি।",
     highlights: [
@@ -69,7 +69,7 @@ export const experiencesBn: Experience[] = [
     role: "ফুল স্ট্যাক ডেভেলপার ইন্টার্ন",
     company: "অ্যাপেক্সিয়ামস টেকনোলজিস",
     companyUrl: "https://www.apexiumstechnologies.com",
-    period: "অক্টোবর ২০২৫ - ডিসেম্বর ২০২৫",
+    period: "অক্টোবর - ডিসেম্বর ২০২৫",
     description:
       "মূল School Management SaaS প্ল্যাটফর্ম এবং প্রোডাকশন ক্লায়েন্ট অ্যাপ্লিকেশনে ফুল-স্ট্যাক ডেভেলপমেন্টের কাজ করেছি।",
     highlights: [

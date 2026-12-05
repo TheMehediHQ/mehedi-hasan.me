@@ -13,12 +13,12 @@ const t = useTranslations(currentLocale);
   <div class="flex flex-col items-start text-left w-full">
 
     <h3
-      class="text-[17px] font-semibold mb-1.5"
+      class="text-[20px] font-semibold mb-1.5"
       style="color: var(--color-primary-text);"
     >
       {t("newsletter.title")}
     </h3>
-    <p class="text-base leading-[1.7] mb-5" style="color: var(--color-secondary-text);">
+    <p class="text-[18px] leading-[1.72] mb-5" style="color: var(--color-secondary-text);">
       {t("newsletter.subtitle")}
     </p>
 
@@ -40,14 +40,14 @@ const t = useTranslations(currentLocale);
         type="email"
         placeholder={t("newsletter.placeholder")}
         required
-        class="w-full sm:flex-1 sm:min-w-0 h-11 rounded-xl border border-[var(--color-border)] bg-transparent px-3.5 text-base placeholder:text-[var(--color-muted-text)] focus:outline-none focus:border-[var(--color-accent)] disabled:opacity-50"
+        class="w-full sm:flex-1 sm:min-w-0 h-11 rounded-xl border border-[var(--color-border)] bg-transparent px-3.5 text-[17px] placeholder:text-[var(--color-muted-text)] focus:outline-none focus:border-[var(--color-accent)] disabled:opacity-50"
         style="color: var(--color-primary-text);"
       />
 
       <button
         id="newsletter-btn"
         type="submit"
-        class="group inline-flex items-center justify-center gap-2 h-11 w-full sm:w-auto px-5 rounded-xl text-sm font-medium bg-transparent text-[var(--color-button-secondary-text)] border border-[var(--secondary-border)] transition-all duration-200 hover:bg-[var(--color-hover)] hover:border-[var(--color-hover-border)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0"
+        class="group inline-flex items-center justify-center gap-2 h-11 w-full sm:w-auto px-5 rounded-xl text-[15px] font-medium bg-transparent text-[var(--color-button-secondary-text)] border border-[var(--secondary-border)] transition-all duration-200 hover:bg-[var(--color-hover)] hover:border-[var(--color-hover-border)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0"
       >
         <span id="newsletter-btn-text">{t("newsletter.btn")}</span>
         <Icon name="lucide:arrow-right" size={16} id="newsletter-btn-icon" class="transition-transform group-hover:translate-x-0.5" />

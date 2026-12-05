@@ -10,13 +10,13 @@ interface Props {
 const { education } = Astro.props;
 ---
 
-<div class="portfolio-card group relative grid pb-1 transition-colors sm:grid-cols-[170px_1fr] sm:gap-6">
+<div class="portfolio-card group relative grid pb-1 transition-colors sm:grid-cols-[185px_1fr] sm:gap-6">
   <div
     class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block"
   ></div>
 
   <header
-    class="z-10 mb-1.5 mt-0.5 text-xs font-medium leading-5 sm:mb-0"
+    class="z-10 mb-1.5 mt-0.5 text-[13.5px] font-medium leading-6 sm:mb-0"
     style="color: var(--color-muted-text);"
   >
     {education.period || education.location}
@@ -24,21 +24,21 @@ const { education } = Astro.props;
 
   <div class="z-10">
     <h3
-      class="text-[17px] font-semibold leading-snug"
+      class="text-[20px] font-semibold leading-snug"
       style="color: var(--color-primary-text);"
     >
       {education.degree}
     </h3>
 
     <p
-      class="mt-0.5 text-[13px] font-medium"
+      class="mt-0.5 text-[15px] font-medium"
       style="color: var(--color-secondary-text);"
     >
       {education.institution}{education.location ? ` · ${education.location}` : ""}
     </p>
 
     <p
-      class="mt-2 text-base leading-[1.7]"
+      class="mt-2 text-[18px] leading-[1.72]"
       style="color: var(--color-secondary-text);"
     >
       {education.description}

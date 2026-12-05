@@ -85,7 +85,7 @@ const suggestedPrompts = isBn
               autocomplete="off"
               autofocus
               placeholder={t("chatbot.placeholder")}
-              class="w-full min-w-0 bg-transparent text-base placeholder:text-[var(--color-muted-text)] focus:outline-none"
+              class="w-full min-w-0 bg-transparent text-[17px] placeholder:text-[var(--color-muted-text)] focus:outline-none"
               style="color: var(--color-primary-text);"
             />
             <button
@@ -99,7 +99,7 @@ const suggestedPrompts = isBn
               <Icon name="lucide:arrow-up" class="h-4 w-4" />
             </button>
           </div>
-          <p class="mt-2 text-xs" style="color: var(--color-muted-text);">
+          <p class="mt-2 text-[13.5px]" style="color: var(--color-muted-text);">
             {t("chatbot.groundedNote")}
           </p>
         </form>
@@ -112,7 +112,7 @@ const suggestedPrompts = isBn
                 <button
                   type="button"
                   data-ask-prompt={prompt}
-                  class="filter-pill rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-colors cursor-pointer"
+                  class="filter-pill rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-colors cursor-pointer"
                 >
                   {prompt}
                 </button>
@@ -201,8 +201,8 @@ const suggestedPrompts = isBn
       a.rel = "noopener noreferrer";
       a.className =
         act.type === "booking"
-          ? "inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--color-accent)] px-3 py-1 text-xs font-medium text-[var(--color-button-primary-text)] transition-colors hover:bg-[var(--color-accent-hover)]"
-          : "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-transparent px-3 py-1 text-xs font-medium text-[var(--color-primary-text)] transition-colors hover:bg-[var(--color-hover)] hover:border-[var(--color-accent)]";
+          ? "inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--color-accent)] px-3.5 py-1 text-[13.5px] font-medium text-[var(--color-button-primary-text)] transition-colors hover:bg-[var(--color-accent-hover)]"
+          : "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-transparent px-3.5 py-1 text-[13.5px] font-medium text-[var(--color-primary-text)] transition-colors hover:bg-[var(--color-hover)] hover:border-[var(--color-accent)]";
 
       a.textContent = act.label;
       container.appendChild(a);
@@ -235,12 +235,12 @@ const suggestedPrompts = isBn
       wrapper.style.borderColor = "var(--color-accent)";
 
       const label = document.createElement("p");
-      label.className = "text-xs font-semibold uppercase tracking-wider mb-0.5";
+      label.className = "text-[13.5px] font-semibold uppercase tracking-wider mb-0.5";
       label.style.color = "var(--color-muted-text)";
       label.textContent = isBn ? "আপনার প্রশ্ন" : "You";
 
       const text = document.createElement("p");
-      text.className = "text-base font-medium leading-[1.65]";
+      text.className = "text-[18px] font-medium leading-[1.68]";
       text.style.color = "var(--color-primary-text)";
       text.textContent = msg.content;
 
@@ -253,11 +253,11 @@ const suggestedPrompts = isBn
       header.className = "mb-2 flex items-center gap-2";
       header.innerHTML = `
         <img src="/profile/mh.webp" alt="Mehedi Hasan" width="20" height="20" class="h-5 w-5 rounded-full object-cover border border-[var(--color-border)]" />
-        <span class="text-xs font-semibold" style="color: var(--color-primary-text);">${isBn ? "মেহেদীর অ্যাসিস্ট্যান্ট" : "Mehedi's Assistant"}</span>
+        <span class="text-[13.5px] font-semibold" style="color: var(--color-primary-text);">${isBn ? "মেহেদীর অ্যাসিস্ট্যান্ট" : "Mehedi's Assistant"}</span>
       `;
 
       const body = document.createElement("div");
-      body.className = "text-base leading-[1.7]";
+      body.className = "text-[18px] leading-[1.72]";
       body.style.color = "var(--color-secondary-text)";
       body.innerHTML = formatMarkdown(msg.content);
 

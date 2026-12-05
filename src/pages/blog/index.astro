@@ -68,7 +68,7 @@ const categoryMapBn: Record<string, string> = {
             type="text"
             inputmode="search"
             placeholder={t('blog.searchPlaceholder')}
-            class="w-full min-w-0 bg-transparent text-base placeholder:text-[var(--color-muted-text)] focus:outline-none"
+            class="w-full min-w-0 bg-transparent text-[17px] placeholder:text-[var(--color-muted-text)] focus:outline-none"
             style="color: var(--color-primary-text);"
           />
         </div>
@@ -79,7 +79,7 @@ const categoryMapBn: Record<string, string> = {
             <button
               data-category="all"
               data-active="true"
-              class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
+              class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer"
             >
               {t('blog.all')}
             </button>
@@ -87,7 +87,7 @@ const categoryMapBn: Record<string, string> = {
               <button
                 data-category={cat}
                 data-active="false"
-                class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
+                class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer"
               >
                 {currentLocale === 'bn' ? (categoryMapBn[cat] || cat) : cat}
               </button>
@@ -98,7 +98,7 @@ const categoryMapBn: Record<string, string> = {
         <!-- Post Count -->
         <p
           id="blog-post-count"
-          class="text-xs"
+          class="text-[13.5px]"
           style="color: var(--color-muted-text);"
           data-locale={currentLocale}
         >
@@ -140,11 +140,11 @@ const categoryMapBn: Record<string, string> = {
 
               <div class:list={["z-10 flex flex-col justify-center", post.data.heroImage ? "" : "sm:col-span-2"]}>
                 <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span class="text-xs font-semibold uppercase tracking-wide" style="color: var(--color-muted-text);">
+                  <span class="text-[13.5px] font-semibold uppercase tracking-wide" style="color: var(--color-muted-text);">
                     <FormattedDate date={post.data.pubDate} />
                   </span>
                   <span
-                    class="rounded-full px-2.5 py-0.5 text-xs font-medium border border-[var(--color-border)]"
+                    class="rounded-full px-2.5 py-0.5 text-[13.5px] font-medium border border-[var(--color-border)]"
                     style="background-color: var(--color-surface); color: var(--color-secondary-text);"
                   >
                     {currentLocale === 'bn' ? (categoryMapBn[post.data.category] || post.data.category) : post.data.category}
@@ -152,7 +152,7 @@ const categoryMapBn: Record<string, string> = {
                 </div>
 
                 <h2
-                  class="text-[17px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
+                  class="text-[20px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
                 >
                   {post.data.title}
                   <Icon
@@ -162,7 +162,7 @@ const categoryMapBn: Record<string, string> = {
                 </h2>
 
                 {post.data.description && (
-                  <p class="mt-1.5 text-base leading-[1.7] line-clamp-2" style="color: var(--color-secondary-text);">
+                  <p class="mt-1.5 text-[18px] leading-[1.72] line-clamp-2" style="color: var(--color-secondary-text);">
                     {post.data.description}
                   </p>
                 )}

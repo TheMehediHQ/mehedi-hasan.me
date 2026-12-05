@@ -34,12 +34,12 @@ const { certificate, index = 0 } = Astro.props;
 
         <div>
           <h3
-            class="text-[17px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
+            class="text-[20px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
           >
             {certificate.name}
           </h3>
           <p
-            class="text-[13px] mt-0.5"
+            class="text-[15px] mt-0.5"
             style="color: var(--color-accent);"
           >
             {certificate.issuer}
@@ -48,10 +48,10 @@ const { certificate, index = 0 } = Astro.props;
       </div>
 
       <div
-        class="flex items-center gap-1.5 text-xs shrink-0"
+        class="flex items-center gap-1.5 text-[13.5px] shrink-0"
         style="color: var(--color-muted-text);"
       >
-        <Icon name="lucide:calendar" size={12} />
+        <Icon name="lucide:calendar" size={14} />
         {certificate.date}
       </div>
     </div>
@@ -64,7 +64,7 @@ const { certificate, index = 0 } = Astro.props;
       </div>
 
       <span
-        class="flex items-center gap-1 text-xs font-medium shrink-0"
+        class="flex items-center gap-1 text-[13.5px] font-medium shrink-0"
         style="color: var(--color-accent);"
       >
         {Astro.currentLocale === 'bn' ? 'সনদপত্র দেখুন' : 'View Credential'}

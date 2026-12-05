@@ -14,7 +14,7 @@ const t = useTranslations(currentLocale);
   <SectionTitle title={t("section.about")} />
 
   <!-- Professional Introduction -->
-  <div class="space-y-4 text-base leading-[1.7]" style="color: var(--color-secondary-text);">
+  <div class="space-y-4 text-[18px] leading-[1.72]" style="color: var(--color-secondary-text);">
     <p>
       {
         isBn
@@ -33,7 +33,7 @@ const t = useTranslations(currentLocale);
   </div>
 
   <!-- Focused Actions Row: Copy Email, Resume, Ask Me -->
-  <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] font-medium">
+  <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[15px] font-medium">
     <button
       id="hero-copy-email-btn"
       type="button"
@@ -76,7 +76,7 @@ const t = useTranslations(currentLocale);
 
     <a
       href={isBn ? "/bn/ask" : "/ask"}
-      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-primary-text)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-hover)]"
+      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3.5 py-1 text-[13.5px] font-medium text-[var(--color-primary-text)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-hover)]"
     >
       <Icon name="lucide:sparkles" class="h-3 w-3" style="color: var(--color-accent);" />
       <span>{t("chatbot.askMe")}</span>

@@ -53,7 +53,7 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
               data-filter={cat.key}
               data-active={idx === 0 ? "true" : "false"}
               class:list={[
-                "inspiration-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer",
+                "inspiration-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer",
                 idx === 0 ? "active" : ""
               ]}
             >
@@ -67,7 +67,7 @@ const items = isBn ? inspirationItemsBn : inspirationItems;
       <p
         id="inspiration-count"
         data-suffix={isBn ? "টি উক্তি ও চিন্তাবিদ" : "quotes & thinkers"}
-        class="text-xs"
+        class="text-[13.5px]"
         style="color: var(--color-muted-text);"
       >
         {items.length} {isBn ? "টি উক্তি ও চিন্তাবিদ" : "quotes & thinkers"}

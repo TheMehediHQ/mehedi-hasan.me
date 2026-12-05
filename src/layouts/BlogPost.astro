@@ -31,7 +31,7 @@ const currentLocale = Astro.currentLocale ?? 'en';
         <!-- Back Link -->
         <a
           href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
-          class="group inline-flex items-center gap-1.5 text-sm font-semibold mb-6 text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)]"
+          class="group inline-flex items-center gap-1.5 text-[15px] font-semibold mb-6 text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)]"
         >
           <Icon name="lucide:arrow-left" size={14} class="transition-transform group-hover:-translate-x-1" />
           {currentLocale === 'bn' ? 'ব্লগে ফিরে যান' : 'Back to Blog'}
@@ -56,25 +56,25 @@ const currentLocale = Astro.currentLocale ?? 'en';
         <header class="mb-8">
           <div class="flex items-center gap-3 mb-3">
             <Icon name="lucide:calendar" size={14} style="color: var(--color-muted-text);" />
-            <span class="text-xs font-semibold uppercase tracking-wide" style="color: var(--color-muted-text);">
+            <span class="text-[13.5px] font-semibold uppercase tracking-wide" style="color: var(--color-muted-text);">
               <FormattedDate date={pubDate} />
             </span>
             {updatedDate && (
-              <span class="text-xs italic" style="color: var(--color-muted-text);">
+              <span class="text-[13.5px] italic" style="color: var(--color-muted-text);">
                 · {currentLocale === 'bn' ? 'পরিমার্জিত ' : 'Updated '} <FormattedDate date={updatedDate} />
               </span>
             )}
           </div>
 
           <h1
-            class="text-2xl sm:text-[28px] font-semibold leading-tight tracking-tight"
+            class="text-[26px] sm:text-[32px] font-semibold leading-tight tracking-tight"
             style="color: var(--color-primary-text);"
           >
             {title}
           </h1>
 
           {description && (
-            <p class="mt-3 text-base leading-[1.7]" style="color: var(--color-secondary-text);">
+            <p class="mt-3 text-[18px] leading-[1.72]" style="color: var(--color-secondary-text);">
               {description}
             </p>
           )}
@@ -123,7 +123,7 @@ const currentLocale = Astro.currentLocale ?? 'en';
   .blog-prose {
     color: var(--color-secondary-text);
     font-family: inherit;
-    font-size: 1rem;
+    font-size: 1.125rem;
     line-height: 1.75;
     letter-spacing: 0;
     min-width: 0;

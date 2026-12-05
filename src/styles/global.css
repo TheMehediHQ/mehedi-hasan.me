@@ -24,8 +24,8 @@
   --color-border: rgba(0, 0, 0, 0.12);
 
   --color-primary-text: #171717;
-  --color-secondary-text: #4A4A4A;
-  --color-muted-text: #6B6B6B;
+  --color-secondary-text: #3A3A36;
+  --color-muted-text: #595954;
 
   --color-accent: #3B82F6;
   --color-accent-hover: #2563EB;
@@ -63,8 +63,8 @@
   --color-border: #2D2D28;
 
   --color-primary-text: #F2F1EA;
-  --color-secondary-text: #A8A79D;
-  --color-muted-text: #8A897F;
+  --color-secondary-text: #C4C2B8;
+  --color-muted-text: #9C9B91;
 
   --color-accent: #3B82F6;
   --color-accent-hover: #60A5FA;
@@ -104,8 +104,8 @@ body {
   color: var(--color-primary-text);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.72;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

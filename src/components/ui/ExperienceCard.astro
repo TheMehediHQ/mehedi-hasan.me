@@ -11,13 +11,13 @@ interface Props {
 const { experience } = Astro.props;
 ---
 
-<div class="portfolio-card group relative grid pb-1 transition-colors sm:grid-cols-[170px_1fr] sm:gap-6">
+<div class="portfolio-card group relative grid pb-1 transition-colors sm:grid-cols-[185px_1fr] sm:gap-6">
   <div
     class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block"
   ></div>
 
   <header
-    class="z-10 mb-1.5 mt-0.5 text-xs font-medium leading-5 tabular-nums sm:mb-0"
+    class="z-10 mb-1.5 mt-0.5 text-[13.5px] font-medium leading-6 tabular-nums sm:mb-0"
     style="color: var(--color-muted-text);"
     aria-label={experience.period}
   >
@@ -25,7 +25,7 @@ const { experience } = Astro.props;
   </header>
 
   <div class="z-10">
-    <h3 class="text-[17px] font-semibold leading-snug" style="color: var(--color-primary-text);">
+    <h3 class="text-[20px] font-semibold leading-snug" style="color: var(--color-primary-text);">
       {
         experience.companyUrl ? (
           <a
@@ -55,7 +55,7 @@ const { experience } = Astro.props;
     </h3>
 
     <p
-      class="mt-2 text-base leading-[1.7]"
+      class="mt-2 text-[18px] leading-[1.72]"
       style="color: var(--color-secondary-text);"
     >
       {experience.description}
@@ -64,13 +64,13 @@ const { experience } = Astro.props;
     {
       experience.highlights && experience.highlights.length > 0 && (
         <ul
-          class="mt-2.5 space-y-1.5 text-[15px] leading-[1.65]"
+          class="mt-2.5 space-y-2 text-[17px] leading-[1.68]"
           style="color: var(--color-secondary-text);"
         >
           {experience.highlights.map((item) => (
-            <li class="flex items-start gap-2">
+            <li class="flex items-start gap-2.5">
               <span
-                class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)] opacity-75"
+                class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)] opacity-80"
                 aria-hidden="true"
               />
               <span>{item}</span>

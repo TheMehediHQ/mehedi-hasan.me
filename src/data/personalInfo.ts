@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Mehedi Hasan",
 
-  title: "Software Engineer",
+  title: "Forward Deployed Engineer",
 
   avatar: "/profile/mh.webp",
   signature: "/profile/sign.webp",

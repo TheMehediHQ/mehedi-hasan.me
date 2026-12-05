@@ -78,10 +78,10 @@ Current Focus:
     category: "experience",
     title: "Work Experience & History",
     keywords: [
-      "experience", "work", "career", "job", "history", "nexvibe", "apexiums", "quantum", "role", "company", "companies"
+      "experience", "work", "career", "job", "history", "nexvibe", "apexiums", "quantum", "role", "company", "companies", "forward deployed", "fde"
     ],
     content: `Professional work experience:
-1. NexVibe — Software Engineer - Level 1
+1. NexVibe — Forward Deployed Engineer
    Period: January – October 2026
    Website: https://www.nexvibe.tech
    Highlights:

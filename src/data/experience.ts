@@ -3,7 +3,7 @@ import type { Experience } from "@/types";
 export const experiences: Experience[] = [
   {
     id: "1",
-    role: "Software Engineer - Level 1",
+    role: "Forward Deployed Engineer",
     company: "NexVibe",
     companyUrl: "https://www.nexvibe.tech",
     period: "January - October 2026",
@@ -51,7 +51,7 @@ export const experiences: Experience[] = [
 export const experiencesBn: Experience[] = [
   {
     id: "1",
-    role: "সফটওয়্যার ইঞ্জিনিয়ার - লেভেল ১",
+    role: "ফরোয়ার্ড ডিপ্লয়েড ইঞ্জিনিয়ার",
     company: "নেক্সভাইব",
     companyUrl: "https://www.nexvibe.tech",
     period: "জানুয়ারি - অক্টোবর ২০২৬",

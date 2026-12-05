@@ -54,7 +54,7 @@ const bnPath = pathname.startsWith("/bn")
     data-lang-menu
     role="menu"
     aria-label="Language options"
-    class="hidden absolute right-0 top-full mt-1.5 lg:right-auto lg:left-0 lg:top-auto lg:bottom-full lg:mt-0 lg:mb-1.5 z-[90] w-[88px] overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] shadow-xl"
+    class="hidden absolute right-0 top-full mt-1.5 lg:right-auto lg:left-0 lg:top-auto lg:bottom-full lg:mt-0 lg:mb-1.5 z-[90] w-[104px] space-y-0.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-input)] p-1 shadow-xl"
   >
     <a
       href={enPath}
@@ -63,22 +63,25 @@ const bnPath = pathname.startsWith("/bn")
       lang="en"
       hreflang="en"
       class:list={[
-        "flex items-center gap-2.5 px-3 py-2 text-xs font-semibold uppercase tracking-wide transition-colors",
+        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs uppercase tracking-wide transition-colors",
         !isBn
-          ? "bg-[var(--color-accent)] text-[var(--color-button-primary-text)]"
-          : "text-[var(--color-primary-text)] hover:bg-[var(--color-hover)]"
+          ? "bg-[var(--nav-active-bg)] font-semibold text-[var(--color-primary-text)]"
+          : "font-medium text-[var(--color-secondary-text)] hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)]"
       ]}
     >
-      <span class="relative h-[12px] w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
-        <svg viewBox="0 0 60 40" class="block h-full w-full">
-          <rect width="60" height="40" fill="#012169" />
-          <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
-          <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4.5" />
-          <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12" />
-          <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" />
-        </svg>
+      <span class="flex items-center gap-2">
+        <span class="relative h-[12px] w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
+          <svg viewBox="0 0 60 40" class="block h-full w-full">
+            <rect width="60" height="40" fill="#012169" />
+            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
+            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4.5" />
+            <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12" />
+            <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" />
+          </svg>
+        </span>
+        <span>EN</span>
       </span>
-      <span>EN</span>
+      {!isBn && <Icon name="lucide:check" class="h-3 w-3 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />}
     </a>
 
     <a
@@ -88,19 +91,22 @@ const bnPath = pathname.startsWith("/bn")
       lang="bn"
       hreflang="bn"
       class:list={[
-        "flex items-center gap-2.5 px-3 py-2 text-xs font-semibold uppercase tracking-wide transition-colors",
+        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs uppercase tracking-wide transition-colors",
         isBn
-          ? "bg-[var(--color-accent)] text-[var(--color-button-primary-text)]"
-          : "text-[var(--color-primary-text)] hover:bg-[var(--color-hover)]"
+          ? "bg-[var(--nav-active-bg)] font-semibold text-[var(--color-primary-text)]"
+          : "font-medium text-[var(--color-secondary-text)] hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)]"
       ]}
     >
-      <span class="relative h-[12px] w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
-        <svg viewBox="0 0 60 40" class="block h-full w-full">
-          <rect width="60" height="40" fill="#006A4E" />
-          <circle cx="27" cy="20" r="11" fill="#F42A41" />
-        </svg>
+      <span class="flex items-center gap-2">
+        <span class="relative h-[12px] w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
+          <svg viewBox="0 0 60 40" class="block h-full w-full">
+            <rect width="60" height="40" fill="#006A4E" />
+            <circle cx="27" cy="20" r="11" fill="#F42A41" />
+          </svg>
+        </span>
+        <span>BN</span>
       </span>
-      <span>BN</span>
+      {isBn && <Icon name="lucide:check" class="h-3 w-3 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />}
     </a>
   </div>
 </div>

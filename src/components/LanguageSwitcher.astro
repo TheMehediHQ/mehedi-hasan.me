@@ -1,5 +1,8 @@
 ---
+import { Icon } from "astro-icon/components";
+
 const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
 const pathname = Astro.url.pathname;
 
 // Calculate URLs for EN and BN
@@ -7,42 +10,193 @@ const enPath = pathname.replace(/^\/bn(\/|$)/, "$1") || "/";
 const bnPath = pathname.startsWith("/bn")
   ? pathname
   : (pathname === "/" ? "/bn" : `/bn${pathname}`);
+
+const currentLabel = isBn ? "বাংলা" : "English";
 ---
 
-<div
-  class="language-switcher inline-flex items-center rounded-lg p-0.5"
-  style="border: 1px solid var(--color-border); background-color: var(--color-hover);"
-  role="group"
-  aria-label="Language selection"
->
-  <a
-    href={enPath}
-    class:list={[
-      "px-2.5 py-1.5 lg:px-2 lg:py-0.5 text-xs font-medium rounded-md transition-all duration-150",
-      currentLocale === "en"
-        ? "bg-[var(--color-background)] font-semibold shadow-xs"
-        : "opacity-60 hover:opacity-100"
-    ]}
-    style={currentLocale === "en" ? "color: var(--color-primary-text);" : "color: var(--color-secondary-text);"}
-    aria-current={currentLocale === "en" ? "page" : undefined}
-    lang="en"
-    title="Switch to English"
+<div class="language-switcher relative inline-block" data-lang-switcher>
+  <button
+    type="button"
+    data-lang-trigger
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-label={isBn ? "ভাষা পরিবর্তন করুন" : "Change language"}
+    class="group inline-flex h-10 lg:h-8 items-center gap-2 rounded-lg bg-transparent px-2 text-xs font-medium leading-none text-[var(--color-primary-text)] transition-colors duration-150 hover:bg-[var(--nav-active-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
   >
-    EN
-  </a>
-  <a
-    href={bnPath}
-    class:list={[
-      "px-2.5 py-1.5 lg:px-2 lg:py-0.5 text-xs font-medium rounded-md transition-all duration-150",
-      currentLocale === "bn"
-        ? "bg-[var(--color-background)] font-semibold shadow-xs"
-        : "opacity-60 hover:opacity-100"
-    ]}
-    style={currentLocale === "bn" ? "color: var(--color-primary-text);" : "color: var(--color-secondary-text);"}
-    aria-current={currentLocale === "bn" ? "page" : undefined}
-    lang="bn"
-    title="বাংলায় পরিবর্তন করুন"
+    {isBn ? (
+      <span class="relative h-[18px] w-[18px] shrink-0 overflow-hidden rounded-full ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
+        <svg viewBox="0 0 60 60" class="h-full w-full block">
+          <rect width="60" height="60" fill="#006A4E" />
+          <circle cx="27" cy="30" r="13" fill="#F42A41" />
+        </svg>
+      </span>
+    ) : (
+      <span class="relative h-[18px] w-[18px] shrink-0 overflow-hidden rounded-full ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
+        <svg viewBox="0 0 60 60" class="h-full w-full block">
+          <rect width="60" height="60" fill="#012169" />
+          <path d="M0,0 L60,60 M60,0 L0,60" stroke="#FFFFFF" stroke-width="11" />
+          <path d="M0,0 L60,60 M60,0 L0,60" stroke="#C8102E" stroke-width="6" />
+          <path d="M30,0 V60 M0,30 H60" stroke="#FFFFFF" stroke-width="16" />
+          <path d="M30,0 V60 M0,30 H60" stroke="#C8102E" stroke-width="9" />
+        </svg>
+      </span>
+    )}
+    <span>{currentLabel}</span>
+    <Icon
+      name="lucide:chevron-down"
+      data-lang-chevron
+      class="h-3.5 w-3.5 shrink-0 text-[var(--color-muted-text)] transition-transform duration-150 group-hover:text-[var(--color-primary-text)]"
+      aria-hidden="true"
+    />
+  </button>
+
+  <!-- Dropdown Popover (opens down-right on mobile topbar; up-left on desktop bottom sidebar) -->
+  <div
+    data-lang-menu
+    role="menu"
+    aria-label="Language options"
+    class="hidden absolute right-0 top-full mt-2 lg:right-auto lg:left-0 lg:top-auto lg:bottom-full lg:mt-0 lg:mb-2.5 z-[90] w-44 rounded-xl border border-[var(--color-hover-border)] bg-[var(--color-input)] shadow-xl overflow-visible"
   >
-    বাং
-  </a>
+    <!-- Mobile Top Caret -->
+    <span
+      class="lg:hidden pointer-events-none absolute -top-1.5 right-4 h-3 w-3 rotate-45 border-l border-t border-[var(--color-hover-border)] bg-[var(--color-input)]"
+      aria-hidden="true"
+    ></span>
+    <!-- Desktop Bottom Caret -->
+    <span
+      class="hidden lg:block pointer-events-none absolute -bottom-1.5 left-5 h-3 w-3 rotate-45 border-r border-b border-[var(--color-hover-border)] bg-[var(--color-input)]"
+      aria-hidden="true"
+    ></span>
+
+    <div class="relative z-10 divide-y divide-[var(--color-border)] overflow-hidden rounded-xl">
+      <a
+        href={enPath}
+        role="menuitemradio"
+        aria-checked={!isBn ? "true" : "false"}
+        lang="en"
+        hreflang="en"
+        class:list={[
+          "flex items-center justify-between gap-2.5 px-3.5 py-2.5 text-[13px] transition-colors hover:bg-[var(--color-hover)]",
+          !isBn ? "font-semibold text-[var(--color-primary-text)]" : "font-medium text-[var(--color-secondary-text)]"
+        ]}
+      >
+        <span class="flex items-center gap-2.5">
+          <span class="relative h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
+            <svg viewBox="0 0 60 60" class="h-full w-full block">
+              <rect width="60" height="60" fill="#012169" />
+              <path d="M0,0 L60,60 M60,0 L0,60" stroke="#FFFFFF" stroke-width="11" />
+              <path d="M0,0 L60,60 M60,0 L0,60" stroke="#C8102E" stroke-width="6" />
+              <path d="M30,0 V60 M0,30 H60" stroke="#FFFFFF" stroke-width="16" />
+              <path d="M30,0 V60 M0,30 H60" stroke="#C8102E" stroke-width="9" />
+            </svg>
+          </span>
+          <span>English</span>
+        </span>
+        {!isBn && <Icon name="lucide:check" class="h-3.5 w-3.5 text-[var(--color-accent)] shrink-0" aria-hidden="true" />}
+      </a>
+
+      <a
+        href={bnPath}
+        role="menuitemradio"
+        aria-checked={isBn ? "true" : "false"}
+        lang="bn"
+        hreflang="bn"
+        class:list={[
+          "flex items-center justify-between gap-2.5 px-3.5 py-2.5 text-[13px] transition-colors hover:bg-[var(--color-hover)]",
+          isBn ? "font-semibold text-[var(--color-primary-text)]" : "font-medium text-[var(--color-secondary-text)]"
+        ]}
+      >
+        <span class="flex items-center gap-2.5">
+          <span class="relative h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
+            <svg viewBox="0 0 60 60" class="h-full w-full block">
+              <rect width="60" height="60" fill="#006A4E" />
+              <circle cx="27" cy="30" r="13" fill="#F42A41" />
+            </svg>
+          </span>
+          <span>বাংলা</span>
+        </span>
+        {isBn && <Icon name="lucide:check" class="h-3.5 w-3.5 text-[var(--color-accent)] shrink-0" aria-hidden="true" />}
+      </a>
+    </div>
+  </div>
 </div>
+
+<script>
+  declare global {
+    interface Window {
+      __langSwitcherAbort?: AbortController;
+    }
+  }
+
+  function setupLanguageSwitchers() {
+    window.__langSwitcherAbort?.abort();
+    const controller = new AbortController();
+    window.__langSwitcherAbort = controller;
+    const { signal } = controller;
+
+    const switchers = Array.from(document.querySelectorAll<HTMLElement>("[data-lang-switcher]"));
+    if (!switchers.length) return;
+
+    const closeAll = () => {
+      switchers.forEach((sw) => {
+        const trigger = sw.querySelector<HTMLButtonElement>("[data-lang-trigger]");
+        const menu = sw.querySelector<HTMLElement>("[data-lang-menu]");
+        const chevron = sw.querySelector<HTMLElement>("[data-lang-chevron]");
+        menu?.classList.add("hidden");
+        trigger?.setAttribute("aria-expanded", "false");
+        chevron?.classList.remove("rotate-180");
+      });
+    };
+
+    switchers.forEach((sw) => {
+      const trigger = sw.querySelector<HTMLButtonElement>("[data-lang-trigger]");
+      const menu = sw.querySelector<HTMLElement>("[data-lang-menu]");
+      const chevron = sw.querySelector<HTMLElement>("[data-lang-chevron]");
+      if (!trigger || !menu) return;
+
+      trigger.addEventListener(
+        "click",
+        (e) => {
+          e.stopPropagation();
+          const isOpen = !menu.classList.contains("hidden");
+          closeAll();
+          if (!isOpen) {
+            menu.classList.remove("hidden");
+            trigger.setAttribute("aria-expanded", "true");
+            chevron?.classList.add("rotate-180");
+          }
+        },
+        { signal }
+      );
+    });
+
+    document.addEventListener(
+      "click",
+      (e) => {
+        const target = e.target as Node | null;
+        const inside = switchers.some((sw) => target && sw.contains(target));
+        if (!inside) closeAll();
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key !== "Escape") return;
+        const openSwitcher = switchers.find((sw) => {
+          const menu = sw.querySelector<HTMLElement>("[data-lang-menu]");
+          return menu && !menu.classList.contains("hidden");
+        });
+        if (openSwitcher) {
+          closeAll();
+          openSwitcher.querySelector<HTMLButtonElement>("[data-lang-trigger]")?.focus();
+        }
+      },
+      { signal }
+    );
+  }
+
+  setupLanguageSwitchers();
+  document.addEventListener("astro:page-load", setupLanguageSwitchers);
+</script>

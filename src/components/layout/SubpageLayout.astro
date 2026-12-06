@@ -22,7 +22,13 @@ const { hideFooter = false } = Astro.props;
       <Sidebar />
 
       <!-- Right Content Column (~680px) -->
-      <main id="content" class="min-w-0 pt-4 lg:flex lg:min-h-screen lg:w-full lg:max-w-[680px] lg:flex-col lg:py-10 xl:py-14">
+      <main
+        id="content"
+        class:list={[
+          "min-w-0 pt-4 lg:flex lg:min-h-screen lg:w-full lg:max-w-[680px] lg:flex-col lg:py-10 xl:py-14",
+          hideFooter && "pb-2 lg:pb-2 xl:pb-4",
+        ]}
+      >
         <div class:list={["flex-1", hideFooter && "flex flex-col"]}>
           <slot />
         </div>

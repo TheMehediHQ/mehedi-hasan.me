@@ -44,10 +44,10 @@ const starterCards = [
     <SubpageLayout hideFooter>
       <div
         id="ask-page"
-        class="flex flex-1 flex-col min-h-[calc(100dvh-7rem)] lg:h-[calc(100dvh-6.5rem)] lg:max-h-[820px]"
+        class="flex flex-1 flex-col min-h-[calc(100dvh-7rem)]"
       >
-        <!-- Minimal Editorial AI Top Bar -->
-        <header class="relative z-20 flex items-center justify-between gap-3 pb-2">
+        <!-- Minimal Editorial AI Sticky Top Bar with Progressive Blur Fade -->
+        <header id="ask-header" class="ask-sticky-top sticky top-0 z-20 -mx-2 flex items-center justify-between gap-3 px-2 pt-2 pb-6">
           <div class="inline-flex items-center gap-2">
             <img
               src={personalInfo.avatar}
@@ -76,32 +76,27 @@ const starterCards = [
           </button>
         </header>
 
-        <!-- Scrollable Active Conversation Wrapper with Progressive Blur + Opacity Fade -->
-        <div id="ask-messages-wrap" class="hidden relative flex-1 min-h-0 overflow-hidden">
-          <div class="ask-fade-top pointer-events-none absolute inset-x-0 top-0 z-10 h-12 opacity-0 transition-opacity duration-200" aria-hidden="true"></div>
-          <div class="ask-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10" aria-hidden="true"></div>
+        <!-- Active Conversation Thread (scrolls naturally with the full page) -->
+        <div
+          id="ask-messages-area"
+          class="hidden flex-1 pt-2 pb-6 space-y-6"
+        >
+          <div id="ask-thread" class="space-y-6" aria-live="polite"></div>
 
+          <!-- Typing Indicator -->
           <div
-            id="ask-messages-area"
-            class="h-full overflow-y-auto scrollbar-none pt-5 pb-8 space-y-6"
+            id="ask-typing"
+            class="hidden flex items-center gap-2.5 text-xs"
+            style="color: var(--color-muted-text);"
           >
-            <div id="ask-thread" class="space-y-6" aria-live="polite"></div>
-
-            <!-- Typing Indicator -->
-            <div
-              id="ask-typing"
-              class="hidden flex items-center gap-2.5 text-xs"
-              style="color: var(--color-muted-text);"
-            >
-              <div class="h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]">
-                <img src={personalInfo.avatar} alt={personalInfo.name} width="24" height="24" class="h-full w-full object-cover" />
-              </div>
-              <div class="flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
-                <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:150ms]"></span>
-                <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:300ms]"></span>
-                <span class="ml-1 font-medium">{t("chatbot.thinking")}</span>
-              </div>
+            <div class="h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]">
+              <img src={personalInfo.avatar} alt={personalInfo.name} width="24" height="24" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:150ms]"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:300ms]"></span>
+              <span class="ml-1 font-medium">{t("chatbot.thinking")}</span>
             </div>
           </div>
         </div>
@@ -196,35 +191,47 @@ const starterCards = [
 </html>
 
 <style>
-  /* Progressive blur + transparent gradient scrims (zero visible box/border seam) */
-  .ask-fade-top {
+  /* Progressive blur + transparent scrim behind sticky top bar and bottom composer */
+  .ask-sticky-top::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background: linear-gradient(
       to bottom,
-      var(--color-background) 0%,
-      color-mix(in srgb, var(--color-background) 75%, transparent) 45%,
+      var(--color-background) 42%,
+      color-mix(in srgb, var(--color-background) 78%, transparent) 72%,
       transparent 100%
     );
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
   }
 
-  #ask-messages-wrap[data-scrolled="true"] .ask-fade-top {
+  .ask-sticky-top[data-scrolled="true"]::before {
     opacity: 1;
   }
 
-  .ask-fade-bottom {
+  .ask-sticky-bottom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background: linear-gradient(
       to top,
-      var(--color-background) 0%,
-      color-mix(in srgb, var(--color-background) 75%, transparent) 45%,
+      var(--color-background) 68%,
+      color-mix(in srgb, var(--color-background) 85%, transparent) 85%,
       transparent 100%
     );
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%);
-    mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(to top, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 72%, transparent 100%);
   }
 </style>
 
@@ -247,7 +254,7 @@ const starterCards = [
   const input = document.getElementById("ask-input") as HTMLTextAreaElement | null;
   const sendBtn = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
   const clearBtn = document.getElementById("ask-clear-btn") as HTMLButtonElement | null;
-  const messagesWrap = document.getElementById("ask-messages-wrap");
+  const askHeader = document.getElementById("ask-header");
   const messagesArea = document.getElementById("ask-messages-area");
   const composer = document.getElementById("ask-composer");
   const welcome = document.getElementById("ask-welcome");
@@ -266,13 +273,12 @@ const starterCards = [
   }
 
   function updateScrollFade() {
-    if (!messagesWrap || !messagesArea) return;
-    messagesWrap.setAttribute("data-scrolled", String(messagesArea.scrollTop > 4));
+    if (!askHeader) return;
+    askHeader.setAttribute("data-scrolled", String(window.scrollY > 8));
   }
 
   function scrollThreadToBottom() {
-    if (!messagesArea) return;
-    messagesArea.scrollTop = messagesArea.scrollHeight;
+    window.scrollTo({ top: document.documentElement.scrollHeight });
     updateScrollFade();
   }
 
@@ -320,8 +326,8 @@ const starterCards = [
   function updateEmptyUi() {
     const hasMessages = conversationHistory.length > 0;
 
-    if (messagesWrap) {
-      messagesWrap.classList.toggle("hidden", !hasMessages);
+    if (messagesArea) {
+      messagesArea.classList.toggle("hidden", !hasMessages);
     }
     if (welcome) {
       welcome.classList.toggle("hidden", hasMessages);
@@ -334,7 +340,7 @@ const starterCards = [
     }
     if (composer) {
       composer.className = hasMessages
-        ? "mt-auto pt-3 w-full flex flex-col items-center"
+        ? "ask-sticky-bottom sticky bottom-0 z-20 mt-auto -mx-2 px-2 pt-8 pb-4 w-[calc(100%+1rem)] flex flex-col items-center"
         : "my-auto flex w-full flex-col items-center py-4";
     }
     if (input) {
@@ -621,7 +627,7 @@ const starterCards = [
     input?.focus();
   });
 
-  messagesArea?.addEventListener("scroll", updateScrollFade, { passive: true });
+  window.addEventListener("scroll", updateScrollFade, { passive: true });
 
   loadHistory();
 </script>

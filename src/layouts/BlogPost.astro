@@ -34,7 +34,7 @@ const currentLocale = Astro.currentLocale ?? 'en';
           class="group inline-flex items-center gap-1.5 text-[15px] font-semibold mb-6 text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)]"
         >
           <Icon name="lucide:arrow-left" size={14} class="transition-transform group-hover:-translate-x-1" />
-          {currentLocale === 'bn' ? 'ব্লগে ফিরে যান' : 'Back to Blog'}
+          Back to Blog
         </a>
 
         <!-- Hero Image -->
@@ -100,7 +100,7 @@ const currentLocale = Astro.currentLocale ?? 'en';
             class="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)]"
           >
             <Icon name="lucide:arrow-left" size={14} class="transition-transform group-hover:-translate-x-0.5" />
-            {currentLocale === 'bn' ? 'সব লেখা' : 'All Posts'}
+            All Posts
           </a>
 
           <button
@@ -109,7 +109,7 @@ const currentLocale = Astro.currentLocale ?? 'en';
             class="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)] cursor-pointer"
             aria-label="Back to top"
           >
-            {currentLocale === 'bn' ? 'উপরে যান' : 'Back to Top'}
+            Back to Top
             <Icon name="lucide:arrow-up" size={14} class="transition-transform group-hover:-translate-y-0.5" />
           </button>
         </div>

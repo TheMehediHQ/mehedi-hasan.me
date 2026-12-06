@@ -233,34 +233,22 @@ export function retrievePortfolioKnowledge(query: string, maxSections = 4): Retr
     }
   }
 
-  const hasBengali = /[\u0980-\u09FF]/.test(query);
-  const isBnQuery = hasBengali || isBanglaQuery(query);
-
   if (detectedIntents.includes("booking") || detectedIntents.includes("hiring")) {
     actionsMap.set("https://cal.com/TheMehediHQ/15min", {
       type: "booking",
-      label: isBnQuery ? "১৫ মিনিটের কল বুক করুন" : "Schedule a 15-min Call",
+      label: "Schedule a 15-min Call",
       url: "https://cal.com/TheMehediHQ/15min",
     });
   }
   if (detectedIntents.includes("resume")) {
     actionsMap.set(personalInfo.resume, {
       type: "resume",
-      label: isBnQuery ? "Resume দেখুন (PDF)" : "View Resume (PDF)",
+      label: "View Resume (PDF)",
       url: personalInfo.resume,
     });
   }
 
-  let suggestedActions = Array.from(actionsMap.values()).slice(0, 3);
-  if (isBnQuery) {
-    suggestedActions = suggestedActions.map((act) => {
-      if (act.type === "booking") return { ...act, label: "১৫ মিনিটের কল বুক করুন" };
-      if (act.type === "resume") return { ...act, label: "Resume দেখুন (PDF)" };
-      if (act.type === "email") return { ...act, label: "ইমেইল পাঠান" };
-      if (act.type === "whatsapp") return { ...act, label: "হোয়াটসঅ্যাপ চ্যাট" };
-      return act;
-    });
-  }
+  const suggestedActions = Array.from(actionsMap.values()).slice(0, 3);
 
   const contextText = selected
     .map((s) => `### ${s.title}\n${s.content}`)
@@ -288,16 +276,7 @@ export function generateLocalPortfolioResponse(
 
   const localizeActions = (
     acts: RetrievalResult["suggestedActions"]
-  ): RetrievalResult["suggestedActions"] => {
-    if (!isBengali) return acts;
-    return acts.map((act) => {
-      if (act.type === "booking") return { ...act, label: "১৫ মিনিটের কল বুক করুন" };
-      if (act.type === "resume") return { ...act, label: "Resume দেখুন (PDF)" };
-      if (act.type === "email") return { ...act, label: "ইমেইল পাঠান" };
-      if (act.type === "whatsapp") return { ...act, label: "হোয়াটসঅ্যাপ চ্যাট" };
-      return act;
-    });
-  };
+  ): RetrievalResult["suggestedActions"] => acts;
 
   // 0. Recruiter Pitch & Job Description (JD) Role-Fit Analyzer
   const isJdPaste = query.length >= 140 || /\b(job description|jd|requirements|responsibilities|qualify)\b/i.test(q);
@@ -415,8 +394,8 @@ export function generateLocalPortfolioResponse(
   if (matchedProjects.length === 1 && !/\b(projects|all projects|walk me through)\b/i.test(q) && !/(প্রজেক্টগুলো|সব প্রজেক্ট|বিস্তারিত বলো)/.test(query)) {
     const p = matchedProjects[0];
     const actions: RetrievalResult["suggestedActions"] = [];
-    if (p.liveDemo) actions.push({ type: "link", label: isBengali ? `${p.title} দেখুন` : `Visit ${p.title}`, url: p.liveDemo });
-    if (p.github) actions.push({ type: "link", label: isBengali ? `${p.title} কেস স্টাডি / কোড` : `${p.title} Repo / Case Study`, url: p.github });
+    if (p.liveDemo) actions.push({ type: "link", label: `Visit ${p.title}`, url: p.liveDemo });
+    if (p.github) actions.push({ type: "link", label: `${p.title} Repo / Case Study`, url: p.github });
 
     return {
       text: isBengali
@@ -436,7 +415,7 @@ export function generateLocalPortfolioResponse(
       text: isBengali
         ? `মেহেদীর অর্জিত সার্টিফিকেশনসমূহ:\n\n${certList}`
         : `Mehedi's certifications & credentials:\n\n${certList}`,
-      actions: [{ type: "link", label: isBengali ? "সার্টিফিকেট দেখুন" : "View Certificates", url: isBengali ? "/bn/certificates" : "/certificates" }],
+      actions: [{ type: "link", label: "View Certificates", url: isBengali ? "/bn/certificates" : "/certificates" }],
     };
   }
 
@@ -450,7 +429,7 @@ export function generateLocalPortfolioResponse(
       text: isBengali
         ? `ইভেন্ট ও কমিউনিটি গ্যালারি (/bn/media):\n\n${eventList}`
         : `Featured events & community milestones on /media:\n\n${eventList}`,
-      actions: [{ type: "link", label: isBengali ? "মিডিয়া গ্যালারি দেখুন" : "View Media Gallery", url: isBengali ? "/bn/media" : "/media" }],
+      actions: [{ type: "link", label: "View Media Gallery", url: isBengali ? "/bn/media" : "/media" }],
     };
   }
 
@@ -461,7 +440,7 @@ export function generateLocalPortfolioResponse(
       text: isBengali
         ? `/bn/quotes পাতায় মেহেদীর প্রিয় ${inspirationItems.length}টি উক্তি ও চিন্তাভাবনা সংরক্ষিত আছে (${authors})।`
         : `Mehedi curates ${inspirationItems.length} quotes on /quotes across Books, Philosophy, Science, and Software Craft—featuring ${authors}.`,
-      actions: [{ type: "link", label: isBengali ? "উক্তি ও দর্শন দেখুন" : "Open /quotes", url: isBengali ? "/bn/quotes" : "/quotes" }],
+      actions: [{ type: "link", label: "Open /quotes", url: isBengali ? "/bn/quotes" : "/quotes" }],
     };
   }
 
@@ -579,7 +558,7 @@ export function generateLocalPortfolioResponse(
         ? `মেহেদী তাঁর পোর্টফোলিও ব্লগে (/bn/blog ও /blog) বাংলা ও ইংরেজি দুই ভাষাতেই ES6 ইন্টারভিউ গাইড, নোসিবো এফেক্ট, বই ও ব্যক্তিগত উন্নয়ন নিয়ে নিয়মিত লেখেন—পাশাপাশি RSS (/rss.xml) ও ইমেইল নিউজলেটার সাবস্ক্রিপশনও রয়েছে।`
         : `Mehedi writes bilingual EN/BN MDX articles on /blog covering ES6 interview guides, psychology (Nocebo Effect), books, and personal growth—complete with RSS (/rss.xml) and newsletter subscriptions.`,
       actions: [
-        { type: "link", label: isBengali ? "ব্লগ পড়ুন" : "Visit Blog", url: isBengali ? "/bn/blog" : "/blog" },
+        { type: "link", label: "Visit Blog", url: isBengali ? "/bn/blog" : "/blog" },
         { type: "link", label: "RSS Feed", url: "/rss.xml" },
       ],
     };

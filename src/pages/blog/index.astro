@@ -16,13 +16,6 @@ const t = useTranslations(currentLocale);
 const posts = await getLocalizedBlogPosts(currentLocale);
 
 const categories = [...new Set(posts.map((p) => p.data.category))];
-
-const categoryMapBn: Record<string, string> = {
-  "Personal Growth": "ব্যক্তিগত উন্নয়ন",
-  "Psychology": "মনোবিজ্ঞান",
-  "Reading": "বই ও পাঠাভ্যাস",
-  "Tech": "প্রযুক্তি",
-};
 ---
 
 <!doctype html>
@@ -77,7 +70,7 @@ const categoryMapBn: Record<string, string> = {
                 data-active="false"
                 class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer"
               >
-                {currentLocale === 'bn' ? (categoryMapBn[cat] || cat) : cat}
+                {cat}
               </button>
             ))}
           </div>
@@ -135,7 +128,7 @@ const categoryMapBn: Record<string, string> = {
                     class="rounded-full px-2.5 py-0.5 text-[13.5px] font-medium border border-[var(--color-border)]"
                     style="background-color: var(--color-surface); color: var(--color-secondary-text);"
                   >
-                    {currentLocale === 'bn' ? (categoryMapBn[post.data.category] || post.data.category) : post.data.category}
+                    {post.data.category}
                   </span>
                 </div>
 

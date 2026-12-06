@@ -114,22 +114,22 @@ export const ui = {
     "project.github": "GitHub",
   },
   bn: {
-    // Navigation
-    "nav.home": "হোম",
-    "nav.about": "পরিচিতি",
-    "nav.experience": "অভিজ্ঞতা",
-    "nav.projects": "প্রজেক্ট",
-    "nav.skills": "দক্ষতা",
-    "nav.education": "শিক্ষা",
-    "nav.contact": "যোগাযোগ",
-    "nav.blog": "ব্লগ",
-    "nav.certificates": "সার্টিফিকেট",
-    "nav.quotes": "উক্তি",
-    "nav.media": "মিডিয়া",
-    "nav.ask": "আমার এআই ভার্সন",
-    "nav.more": "আরও",
-    "nav.menu": "মেনু",
-    "nav.close": "বন্ধ",
+    // Navigation & UI Buttons (uniform English across site)
+    "nav.home": "Home",
+    "nav.about": "About",
+    "nav.experience": "Experience",
+    "nav.projects": "Projects",
+    "nav.skills": "Skills",
+    "nav.education": "Education",
+    "nav.contact": "Contact",
+    "nav.blog": "Blog",
+    "nav.certificates": "Certificates",
+    "nav.quotes": "Quotes",
+    "nav.media": "Media",
+    "nav.ask": "AI version of me",
+    "nav.more": "More",
+    "nav.menu": "Menu",
+    "nav.close": "Close",
 
     // Section Titles
     "section.about": "পরিচিতি",
@@ -155,8 +155,8 @@ export const ui = {
     "contact.emailPlaceholder": "আপনার ইমেইল ঠিকানা",
     "contact.message": "বার্তা",
     "contact.messagePlaceholder": "কাজের সুযোগ বা প্রজেক্ট সম্পর্কে লিখুন...",
-    "contact.send": "বার্তা পাঠান",
-    "contact.sending": "পাঠানো হচ্ছে...",
+    "contact.send": "Send Message",
+    "contact.sending": "Sending...",
     "contact.success": "বার্তা সফলভাবে পাঠানো হয়েছে! আগামী ২৪–৪৮ ঘণ্টার মধ্যে উত্তর দেওয়া হবে।",
     "contact.errorRequired": "সবগুলো ঘর পূরণ করা আবশ্যক",
     "contact.errorEmail": "দয়া করে সঠিক ইমেইল ঠিকানা দিন",
@@ -167,11 +167,11 @@ export const ui = {
     "blog.title": "ব্লগ",
     "blog.subtitle": "প্রযুক্তি, কোডিং এবং জীবনের নানা অভিজ্ঞতা।",
     "blog.searchPlaceholder": "লেখা খুঁজুন...",
-    "blog.all": "সব",
+    "blog.all": "All",
     "blog.readTime": "মিনিট পাঠ",
     "blog.noArticles": "কোনো লেখা পাওয়া যায়নি।",
-    "blog.readArticle": "পড়ুন",
-    "blog.readMore": "পড়ুন",
+    "blog.readArticle": "Read article",
+    "blog.readMore": "Read more",
     "blog.emptyTitle": "কোনো লেখা পাওয়া যায়নি",
     "blog.emptySubtitle": "অন্য কোনো শব্দ বা ক্যাটাগরি দিয়ে আবার চেষ্টা করুন।",
 
@@ -179,8 +179,8 @@ export const ui = {
     "newsletter.title": "নিউজ লেটারে যুক্ত থাকুন",
     "newsletter.subtitle": "নতুন কোনো লেখা প্রকাশিত হলে সাথে সাথে ইমেইলে পেয়ে যাবেন। কোনো স্প্যাম নেই।",
     "newsletter.placeholder": "আপনার ইমেইল ঠিকানা দিন",
-    "newsletter.btn": "সাবস্ক্রাইব করুন",
-    "newsletter.sending": "যুক্ত করা হচ্ছে...",
+    "newsletter.btn": "Subscribe",
+    "newsletter.sending": "Subscribing...",
     "newsletter.success": "সাবস্ক্রাইব করার জন্য ধন্যবাদ! অনুগ্রহ করে ইনবক্স চেক করুন।",
 
     // Footer & Misc
@@ -196,11 +196,11 @@ export const ui = {
     "404.description": "আপনি যে পাতাটি খুঁজছেন তা বিদ্যমান নেই।",
     "404.notFound": "পাওয়া যায়নি",
     "404.message": "আপনি যে পাতাটি খুঁজছেন তা আর পাওয়া যাচ্ছে না।",
-    "404.contactMe": "যোগাযোগ করুন",
-    "404.index": "হোমে ফিরে যান",
+    "404.contactMe": "Contact me",
+    "404.index": "Index",
 
     // Chatbot
-    "chatbot.askMe": "আমার এআই ভার্সন",
+    "chatbot.askMe": "AI version of me",
     "chatbot.title": "এআই পোর্টফোলিও অ্যাসিস্ট্যান্ট",
     "chatbot.grounded": "মেহেদীর পোর্টফোলিওর তথ্যের ওপর ভিত্তি করে",
     "chatbot.welcome": "হ্যালো! 👋 আমি মেহেদীর এআই অ্যাসিস্ট্যান্ট। তাঁর কাজ, দক্ষতা, প্রজেক্ট বা যোগাযোগ সংক্রান্ত যেকোনো বিষয়ে আমাকে প্রশ্ন করতে পারেন!",
@@ -215,8 +215,8 @@ export const ui = {
     "chatbot.prompt6": "কীভাবে তাঁর সাথে কল বুক করব?",
 
     // Projects UI
-    "project.liveDemo": "লাইভ ডেমো",
-    "project.github": "গিটহাব",
+    "project.liveDemo": "Live Demo",
+    "project.github": "GitHub",
   },
 } as const;
 

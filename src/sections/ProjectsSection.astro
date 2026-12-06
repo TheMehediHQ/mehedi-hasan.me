@@ -27,7 +27,7 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
       aria-pressed="true"
       class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3.5 py-1 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer"
     >
-      {isBn ? `সব (${currentProjects.length})` : `All (${currentProjects.length})`}
+      All ({currentProjects.length})
     </button>
     <button
       type="button"
@@ -35,7 +35,7 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
       aria-pressed="false"
       class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3.5 py-1 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer"
     >
-      {isBn ? `কমার্শিয়াল (${professionalCount})` : `Commercial (${professionalCount})`}
+      Commercial ({professionalCount})
     </button>
     <button
       type="button"
@@ -43,7 +43,7 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
       aria-pressed="false"
       class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3.5 py-1 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer"
     >
-      {isBn ? `সাইড প্রজেক্ট (${openSourceCount})` : `Side Projects (${openSourceCount})`}
+      Side Projects ({openSourceCount})
     </button>
   </div>
 

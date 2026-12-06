@@ -3,7 +3,9 @@ import { Icon } from "astro-icon/components";
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import { useTranslations } from "@/i18n/ui";
 
-const t = useTranslations();
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
 ---
 
 <div>
@@ -24,7 +26,9 @@ const t = useTranslations();
       class="hidden rounded-md border border-dashed border-[var(--color-border)] px-3 py-4 text-center text-sm text-[var(--color-muted-text)]"
     >
       <p>
-        GitHub contribution chart is temporarily unavailable.
+        {isBn
+          ? "GitHub অ্যাক্টিভিটি চার্ট এই মুহূর্তে লোড করা যাচ্ছে না।"
+          : "GitHub contribution chart is temporarily unavailable."}
       </p>
       <a
         href="https://github.com/themehedihq"
@@ -32,7 +36,7 @@ const t = useTranslations();
         rel="noopener noreferrer"
         class="mt-1 inline-flex items-center gap-1 font-medium text-[var(--color-accent)] hover:underline"
       >
-        <span>View activity on GitHub</span>
+        <span>{isBn ? "GitHub প্রোফাইলে দেখুন" : "View activity on GitHub"}</span>
         <Icon name="lucide:arrow-up-right" class="h-3 w-3" />
       </a>
     </div>

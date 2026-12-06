@@ -7,7 +7,6 @@ import { personalInfo } from "./personalInfo";
 import { projects } from "./projects";
 import { skills } from "./skills";
 import { socials } from "./socials";
-import { DEVTO_PROFILE_URL } from "@/lib/devto";
 
 /**
  * Structured Portfolio Knowledge Base
@@ -301,7 +300,7 @@ ${certificatesBlock}`,
   {
     id: "blog-articles",
     category: "blogs",
-    title: "Technical Writing & DEV.to Articles",
+    title: "Blog Posts & Technical Writing",
     keywords: [
       "blog",
       "blogs",
@@ -310,16 +309,25 @@ ${certificatesBlock}`,
       "post",
       "posts",
       "writing",
-      "dev.to",
-      "devto",
+      "es6",
+      "interview",
+      "reading",
+      "books",
+      "meditation",
+      "nocebo",
+      "newsletter",
+      "subscribe",
       "rss",
-      "read",
     ],
-    content: `Mehedi publishes technical articles and career notes on DEV.to (${DEVTO_PROFILE_URL}), synced live on the portfolio's /blog page (latest 3 also featured under Writing on the home page):
-- Topics include React Hook patterns, React vs Next.js, Node.js core concepts, TypeScript core concepts, Git commit structure, and resume/cover-letter engineering guides.`,
+    content: `Bilingual EN/BN MDX blog posts hosted on Mehedi's portfolio (/blog and /bn/blog, with RSS at /rss.xml and Buttondown email newsletter subscriptions):
+1. "ES6 Interview Questions & Answers — Complete Guide" (JavaScript / Tech)
+2. "Nocebo Effect" (Psychology)
+3. "My Journey Through Failure and Meditation" (Personal Growth)
+4. "Books That Shaped My Reading Journey" (Reading)
+5. "My 2026 Reading List" (Reading)`,
     actions: [
-      { type: "link", label: "Open /blog", url: "/blog" },
-      { type: "link", label: "DEV.to Profile", url: DEVTO_PROFILE_URL },
+      { type: "link", label: "Visit Blog", url: "/blog" },
+      { type: "link", label: "RSS Feed", url: "/rss.xml" },
     ],
   },
   {
@@ -437,7 +445,7 @@ ${mediaBlock}`,
 - WhatsApp: +880 1747 874 773 (https://wa.me/8801747874773)
 - Cal.com (15-min call): https://cal.com/TheMehediHQ/15min
 ${socialLines}
-- DEV.to: ${DEVTO_PROFILE_URL}
+- DEV.to: https://dev.to/themehedihq
 - HackerRank: https://www.hackerrank.com/profile/TheMehediHQ
 - Resume PDF: ${personalInfo.resume}
 - Location: Dhaka, Bangladesh (GMT+6)`,

@@ -18,6 +18,12 @@ interface Props {
 const siteOrigin = Astro.site ?? new URL('https://mehedi-hasan.me');
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
 
+const rawPath = Astro.url.pathname;
+const enPath = rawPath.replace(/^\/bn(\/|$)/, '$1') || '/';
+const bnPath = rawPath.startsWith('/bn') ? rawPath : (rawPath === '/' ? '/bn' : `/bn${rawPath}`);
+const enUrl = new URL(enPath, siteOrigin);
+const bnUrl = new URL(bnPath, siteOrigin);
+
 const {
 	title,
 	description,
@@ -27,6 +33,7 @@ const {
 	modifiedTime,
 } = Astro.props;
 
+const currentLocale = Astro.currentLocale ?? 'en';
 const ogImageUrl = new URL(image.src, siteOrigin).toString();
 const profileImageUrl = new URL(personalInfo.profile, siteOrigin).toString();
 const personId = `${siteOrigin.origin}/#person`;
@@ -35,7 +42,6 @@ const sameAs = Array.from(
 	new Set([
 		...socials.map((s) => s.href),
 		'https://www.hackerrank.com/profile/TheMehediHQ',
-		'https://dev.to/themehedihq',
 	])
 );
 
@@ -68,7 +74,7 @@ if (ogType === 'article') {
 			'@type': 'WebPage',
 			'@id': canonicalURL.toString(),
 		},
-		inLanguage: 'en',
+		inLanguage: currentLocale,
 		...(publishedTime ? { datePublished: publishedTime.toISOString() } : {}),
 		...(modifiedTime || publishedTime
 			? { dateModified: (modifiedTime ?? publishedTime)!.toISOString() }
@@ -83,7 +89,7 @@ if (ogType === 'article') {
 		url: canonicalURL.toString(),
 		name: title,
 		description,
-		inLanguage: 'en',
+		inLanguage: currentLocale,
 		about: { '@id': personId },
 	});
 }
@@ -108,8 +114,11 @@ const structuredDataJson = JSON.stringify({
 />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Canonical -->
+<!-- Canonical and Hreflang -->
 <link rel="canonical" href={canonicalURL} />
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="bn" href={bnUrl} />
+<link rel="alternate" hreflang="x-default" href={enUrl} />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>

@@ -3,33 +3,37 @@ import BaseHead from "../components/BaseHead.astro";
 import SubpageLayout from "../components/layout/SubpageLayout.astro";
 import PageHeader from "../components/ui/PageHeader.astro";
 import CertificateCard from "../components/ui/CertificateCard.astro";
-import { certificates } from "../data/certificates";
+import { certificates, certificatesBn } from "../data/certificates";
+
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const currentCertificates = isBn ? certificatesBn : certificates;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={currentLocale}>
 <head>
   <BaseHead
-    title="Certificates — Mehedi Hasan"
-    description="Professional certifications and courses completed by Mehedi Hasan — Cloud, AI/ML, Web Development and more."
+    title={isBn ? "সার্টিফিকেট ও সনদ — Mehedi Hasan" : "Certificates — Mehedi Hasan"}
+    description={isBn ? "মেহেদী হাসানের অর্জিত পেশাগত সার্টিফিকেশন ও কোর্সের তালিকা — ক্লাউড, এআই/এমএল, ওয়েব ডেভেলপমেন্ট ইত্যাদি।" : "Professional certifications and courses completed by Mehedi Hasan — Cloud, AI/ML, Web Development and more."}
   />
 </head>
 
 <body>
   <SubpageLayout>
     <PageHeader
-      title="Certificates"
-      subtitle="Professional certifications and courses I've completed."
+      title={isBn ? "সার্টিফিকেট ও সনদ" : "Certificates"}
+      subtitle={isBn ? "পেশাগত দক্ষতা বৃদ্ধির জন্য সম্পন্ন করা কোর্স ও সার্টিফিকেশনসমূহ।" : "Professional certifications and courses I've completed."}
     />
 
     <!-- Certificate Count -->
     <p class="mb-6 text-[13.5px]" style="color: var(--color-muted-text);">
-      {certificates.length} {certificates.length === 1 ? "certificate" : "certificates"}
+      {certificates.length} {isBn ? "টি সার্টিফিকেট" : (certificates.length === 1 ? "certificate" : "certificates")}
     </p>
 
     <!-- Certificates List -->
     <div class="space-y-8">
-      {certificates.map((cert, index) => (
+      {currentCertificates.map((cert, index) => (
         <CertificateCard certificate={cert} index={index} />
       ))}
     </div>
@@ -37,7 +41,7 @@ import { certificates } from "../data/certificates";
     <!-- CTA -->
     <div class="mt-12">
       <p class="text-[18px] leading-[1.72]" style="color: var(--color-muted-text);">
-        Continuously expanding my knowledge through certifications and hands-on learning.
+        {isBn ? "সার্টিফিকেশন ও ব্যবহারিক অনুশীলনের মাধ্যমে প্রতিনিয়ত নতুন প্রযুক্তি শিখছি।" : "Continuously expanding my knowledge through certifications and hands-on learning."}
       </p>
     </div>
   </SubpageLayout>

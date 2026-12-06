@@ -5,7 +5,9 @@ import { socials } from "../data/socials";
 import SectionTitle from "../components/ui/SectionTitle.astro";
 import { useTranslations } from "../i18n/ui";
 
-const t = useTranslations();
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
 ---
 
 <div data-home-section>
@@ -19,31 +21,39 @@ const t = useTranslations();
         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
         <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
       </span>
-      <span>Open to Remote · FDE Roles</span>
+      <span>{isBn ? "রিমোট · FDE রোলের জন্য উন্মুক্ত" : "Open to Remote · FDE Roles"}</span>
     </span>
   </SectionTitle>
 
   <!-- Professional Introduction -->
   <div class="space-y-3 text-[18px] leading-[1.72]" style="color: var(--color-secondary-text);">
     <p>
-      Software Engineer building full-stack SaaS apps, scalable backends, and production APIs with TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL.
+      {
+        isBn
+          ? "TypeScript, React, Next.js, Node.js, NestJS এবং PostgreSQL দিয়ে ফুল-স্ট্যাক SaaS অ্যাপ, স্কেলেবল ব্যাকএন্ড এবং প্রোডাকশন API তৈরি করছি।"
+          : "Software Engineer building full-stack SaaS apps, scalable backends, and production APIs with TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL."
+      }
     </p>
 
     <p>
-      Focused on Forward Deployed Engineering (FDE)—bridging customer requirements with clean architecture and reliable production execution.
+      {
+        isBn
+          ? "Forward Deployed Engineering (FDE)-এ বিশেষভাবে ফোকাসড — কাস্টমারের প্রয়োজনকে পরিচ্ছন্ন আর্কিটেকচার ও নির্ভরযোগ্য প্রোডাকশন এক্সিকিউশনে রূপান্তর করি।"
+          : "Focused on Forward Deployed Engineering (FDE)—bridging customer requirements with clean architecture and reliable production execution."
+      }
     </p>
   </div>
 
-  <!-- Focused Actions Row: Copy Email, Resume, Ask Me -->
+  <!-- Focused Actions Row: Copy Email, Book Call, Resume, AI Twin -->
   <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[15px] font-medium">
     <button
       id="hero-copy-email-btn"
       type="button"
       data-email="hello@mehedi-hasan.me"
-      data-copied-label="Copied!"
+      data-copied-label={isBn ? "কপি হয়েছে!" : "Copied!"}
       data-default-label="hello@mehedi-hasan.me"
-      title="Copy email address"
-      aria-label="Copy email address hello@mehedi-hasan.me"
+      title={isBn ? "ইমেইল কপি করুন" : "Copy email address"}
+      aria-label={isBn ? "ইমেইল hello@mehedi-hasan.me কপি করুন" : "Copy email address hello@mehedi-hasan.me"}
       class="group inline-flex items-center gap-1.5 text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)] cursor-pointer"
     >
       <Icon id="hero-email-mail-icon" name="lucide:mail" class="h-3.5 w-3.5 opacity-75 transition-opacity group-hover:opacity-100" />
@@ -87,10 +97,10 @@ const t = useTranslations();
     </a>
 
     <a
-      href="/ask"
+      href={isBn ? "/bn/ask" : "/ask"}
       class="group inline-flex items-center gap-1 font-semibold text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
     >
-      <span>{t("chatbot.askMe")}</span>
+      <span>AI version of me</span>
       <Icon name="lucide:arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
     </a>
   </div>

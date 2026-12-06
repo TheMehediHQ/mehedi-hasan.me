@@ -78,3 +78,82 @@ export const mediaEvents: MediaEvent[] = [
     ],
   },
 ];
+
+export const mediaEventsBn: MediaEvent[] = [
+  {
+    id: "google-devfest-2026",
+    title: "গুগল ডেভফেস্ট ২০২৬",
+    subtitle: "গুগল ডেভেলপার গ্রুপস ঢাকা",
+    location: "আইইউবি অডিটোরিয়াম, ঢাকা",
+    date: "২৮ নভেম্বর, ২০২৬",
+    images: [
+      {
+        src: "/media/GDGDhaka2026/GDGDhaka1.webp",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — আইইউবি অডিটোরিয়ামে জিডিজি ঢাকা ব্যানারের পাশে",
+        featured: true,
+      },
+      {
+        src: "/media/GDGDhaka2026/GDGDhaka2.webp",
+        alt: "গুগল ডেভফেস্ট ২০২৬ — জিডিজি ঢাকা গ্রুপ ফটো",
+      },
+    ],
+  },
+  {
+    id: "nexvibe-launch-party",
+    title: "নেক্সভাইব টিম পুনর্মিলনী ও মধ্যাহ্নভোজ",
+    subtitle: "দলের মিলনমেলা ও উদ্বোধন উদযাপন",
+    location: "ঢাকা, বাংলাদেশ",
+    date: "২০২৬",
+    images: [
+      {
+        src: "/media/NexVibe Launch Party/nexvibe1.webp",
+        alt: "নেক্সভাইব টিম গেট-টুগেদার — আনন্দঘন মুহূর্ত ও উদযাপন",
+        featured: true,
+      },
+      {
+        src: "/media/NexVibe Launch Party/nexvibe2.webp",
+        alt: "নেক্সভাইব টিম গেট-টুগেদার — একসঙ্গে কাটানো মুহূর্ত",
+      },
+      {
+        src: "/media/NexVibe Launch Party/nexvibe3.webp",
+        alt: "নেক্সভাইব টিম গেট-টুগেদার — স্মরণীয় কিছু মুহূর্ত",
+      },
+    ],
+  },
+  {
+    id: "quantum-volunteer-tour",
+    title: "কোয়ান্টাম ভলান্টিয়ার ট্যুর",
+    subtitle: "বার্ষিক স্বেচ্ছাসেবক ট্যুর ও মিলনমেলা",
+    location: "সুসং দুর্গাপুর, বাংলাদেশ",
+    date: "২০২৫",
+    images: [
+      {
+        src: "/media/Quantum Volunteer Tour/Quantum Volunteer Tour2.webp",
+        alt: "কোয়ান্টাম ভলান্টিয়ার ট্যুর — দলগত স্মৃতি ও আনন্দঘন মুহূর্ত",
+        featured: true,
+      },
+      {
+        src: "/media/Quantum Volunteer Tour/Quantum Volunteer Tour1.webp",
+        alt: "কোয়ান্টাম ভলান্টিয়ার ট্যুর — প্রাকৃতিক সৌন্দর্য ও ভ্রমণ স্মৃতি",
+      },
+      {
+        src: "/media/Quantum Volunteer Tour/Quantum Volunteer Tour3.webp",
+        alt: "কোয়ান্টাম ভলান্টিয়ার ট্যুর — আত্মিক মেলবন্ধন ও সেবা কার্যক্রম",
+      },
+    ],
+  },
+  {
+    id: "quantum-volunteer-awards-2020",
+    title: "কোয়ান্টাম ভলান্টিয়ার অ্যাওয়ার্ড ২০২০",
+    subtitle: "স্বেচ্ছাসেবী সম্মাননা ও স্বীকৃতি অনুষ্ঠান",
+    location: "নেত্রকোনা, বাংলাদেশ",
+    date: "২০২০",
+    images: [
+      {
+        src: "/media/Quantum Volunteer Awards 2020/Quantum Volunteer Awards 2020.webp",
+        alt: "কোয়ান্টাম ভলান্টিয়ার অ্যাওয়ার্ড ২০২০ — স্বেচ্ছাসেবী সম্মাননা ও স্মৃতি",
+        featured: true,
+      },
+    ],
+  },
+];

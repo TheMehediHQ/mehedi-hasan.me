@@ -5,38 +5,67 @@ import SubpageLayout from "../components/layout/SubpageLayout.astro";
 import { personalInfo } from "../data/personalInfo";
 import { useTranslations } from "../i18n/ui";
 
-const t = useTranslations();
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
 
-const starterCards = [
-  {
-    icon: "lucide:sparkles",
-    label: "Give me a 30-second pitch for an FDE or Full-Stack role",
-    prompt: "Give me a 30-second summary of why to hire Mehedi for an FDE or Full-Stack role.",
-  },
-  {
-    icon: "lucide:sparkles",
-    label: "Walk me through AYVoice (4 APIs), XGari (5 roles) & Meghpeon",
-    prompt: "Walk me through AYVoice (4 APIs), XGari (5 roles), and Meghpeon.",
-  },
-  {
-    icon: "lucide:sparkles",
-    label: "What is Mehedi’s core frontend, backend & database stack?",
-    prompt: "What's Mehedi's core frontend, backend, and database stack?",
-  },
-  {
-    icon: "lucide:sparkles",
-    label: "Is Mehedi open to remote roles & how do I book a call?",
-    prompt: "Is Mehedi open to roles right now and how can I book a call?",
-  },
-];
+const starterCards = isBn
+  ? [
+      {
+        icon: "lucide:sparkles",
+        label: "FDE বা Full-Stack রোলের জন্য ৩০ সেকেন্ডের সারাংশ দাও",
+        prompt: "FDE বা Full-Stack রোলের জন্য মেহেদীকে কেন হায়ার করা উচিত তার ৩০ সেকেন্ডের সারাংশ দাও।",
+      },
+      {
+        icon: "lucide:sparkles",
+        label: "AYVoice (৪টি API), XGari (৫ রোল) ও Meghpeon সম্পর্কে বলো",
+        prompt: "AYVoice (৪টি API), XGari (৫টি রোল) এবং Meghpeon প্রজেক্টগুলো বিস্তারিত বলো।",
+      },
+      {
+        icon: "lucide:sparkles",
+        label: "মেহেদীর মূল ফ্রন্টএন্ড, ব্যাকএন্ড ও ডেটাবেস স্ট্যাক কী?",
+        prompt: "মেহেদীর মূল ফ্রন্টএন্ড, ব্যাকএন্ড ও ডেটাবেস টেক স্ট্যাক কী কী?",
+      },
+      {
+        icon: "lucide:sparkles",
+        label: "তিনি কি রিমোট রোলের জন্য উন্মুক্ত? কীভাবে কল বুক করব?",
+        prompt: "মেহেদী কি এখন রিমোট কাজের জন্য উন্মুক্ত এবং কীভাবে কল বুক করা যাবে?",
+      },
+    ]
+  : [
+      {
+        icon: "lucide:sparkles",
+        label: "Give me a 30-second pitch for an FDE or Full-Stack role",
+        prompt: "Give me a 30-second summary of why to hire Mehedi for an FDE or Full-Stack role.",
+      },
+      {
+        icon: "lucide:sparkles",
+        label: "Walk me through AYVoice (4 APIs), XGari (5 roles) & Meghpeon",
+        prompt: "Walk me through AYVoice (4 APIs), XGari (5 roles), and Meghpeon.",
+      },
+      {
+        icon: "lucide:sparkles",
+        label: "What is Mehedi’s core frontend, backend & database stack?",
+        prompt: "What's Mehedi's core frontend, backend, and database stack?",
+      },
+      {
+        icon: "lucide:sparkles",
+        label: "Is Mehedi open to remote roles & how do I book a call?",
+        prompt: "Is Mehedi open to roles right now and how can I book a call?",
+      },
+    ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={currentLocale}>
   <head>
     <BaseHead
-      title="AI Version of Mehedi — Mehedi Hasan"
-      description="Talk to the AI version of Mehedi Hasan about engineering experience, projects, tech stack, and availability."
+      title={isBn ? "মেহেদীর এআই ভার্সন — Mehedi Hasan" : "AI Version of Mehedi — Mehedi Hasan"}
+      description={
+        isBn
+          ? "মেহেদী হাসানের এআই ভার্সনের সাথে কথা বলে তাঁর অভিজ্ঞতা, প্রজেক্ট, টেক স্ট্যাক ও কাজের সুযোগ সম্পর্কে জানুন।"
+          : "Talk to the AI version of Mehedi Hasan about engineering experience, projects, tech stack, and availability."
+      }
     />
   </head>
 
@@ -44,6 +73,7 @@ const starterCards = [
     <SubpageLayout hideFooter>
       <div
         id="ask-page"
+        data-locale={currentLocale}
         class="flex flex-1 flex-col min-w-0"
       >
         <!-- Active Conversation Thread (scrolls naturally with the full page) -->
@@ -90,12 +120,18 @@ const starterCards = [
               class="text-[28px] sm:text-[36px] font-semibold tracking-tight leading-[1.18]"
               style="color: var(--color-primary-text);"
             >
-              Hi there,<br />
-              what would you like to know?
+              {isBn ? (
+                <>হ্যালো,<br />কী জানতে চান?</>
+              ) : (
+                <>Hi there,<br />what would you like to know?</>
+              )}
             </h1>
             <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.6]" style="color: var(--color-muted-text);">
-              Ask about my FDE experience, stack, or job fit.<br class="hidden sm:inline" />
-              Connect with me directly.
+              {isBn ? (
+                <>আমার FDE অভিজ্ঞতা, স্ট্যাক বা জব-ফিট সম্পর্কে জিজ্ঞাসা করুন।<br class="hidden sm:inline" /> সরাসরিও যোগাযোগ করতে পারেন।</>
+              ) : (
+                <>Ask about my FDE experience, stack, or job fit.<br class="hidden sm:inline" /> Connect with me directly.</>
+              )}
             </p>
           </div>
 
@@ -111,7 +147,7 @@ const starterCards = [
                 maxlength="4000"
                 autocomplete="off"
                 autofocus
-                placeholder="Ask AI anything or paste a JD..."
+                placeholder={isBn ? "যেকোনো প্রশ্ন লিখুন বা Job Description পেস্ট করুন..." : "Ask AI anything or paste a JD..."}
                 class="w-full resize-none bg-transparent py-1.5 text-[16px] sm:text-[17px] leading-[1.55] placeholder:text-[var(--color-muted-text)] focus:outline-none max-h-40 overflow-y-auto scrollbar-none"
                 style="color: var(--color-primary-text);"
               ></textarea>
@@ -520,13 +556,16 @@ const starterCards = [
     let appended = false;
 
     try {
+      const askPage = document.getElementById("ask-page");
+      const currentLocale = askPage?.dataset.locale === "bn" ? "bn" : "en";
+
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: query,
           history: conversationHistory.slice(-4),
-          locale: "en",
+          locale: currentLocale,
         }),
       });
 

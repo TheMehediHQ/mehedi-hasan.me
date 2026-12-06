@@ -37,3 +37,41 @@ export const experiences: Experience[] = [
     type: "volunteer",
   }
 ];
+
+export const experiencesBn: Experience[] = [
+  {
+    id: "1",
+    role: "ফরোয়ার্ড ডিপ্লয়েড ইঞ্জিনিয়ার",
+    company: "নেক্সভাইব",
+    companyUrl: "https://www.nexvibe.tech",
+    period: "জানুয়ারি - অক্টোবর ২০২৬",
+    description:
+      "১০ মাসে ক্লায়েন্টদের সাথে সরাসরি কাজ করে ৩টি প্রোডাকশন SaaS, টেলিকম ও ই-কমার্স প্ল্যাটফর্ম ডেলিভার করেছি।",
+    highlights: [
+      "AYVoice বাল্ক ক্যাম্পেইনের জন্য ৪টি প্রোডাকশন API পাইপলাইন (কল, SMS, ইমেইল ও পেমেন্ট) তৈরি করেছি।",
+      "XGari-তে ৫-রোল ওয়ার্কফ্লো (Super Admin, Admin, Garage Mechanics, Employee, Client) এবং Meghpeon-এ ২ জেলার অর্ডার ট্র্যাকিং ডেলিভার করেছি।"
+    ],
+    technologies: ["Next.js", "TypeScript", "Hono", "Node.js", "PostgreSQL", "Astro"]
+  },
+  {
+    id: "2",
+    role: "ফুল স্ট্যাক ডেভেলপার ইন্টার্ন",
+    company: "অ্যাপেক্সিয়ামস টেকনোলজিস",
+    companyUrl: "https://www.apexiumstechnologies.com",
+    period: "অক্টোবর - ডিসেম্বর ২০২৫",
+    description:
+      "২টি প্রোডাকশন School Management SaaS ও ক্লায়েন্ট অ্যাপ্লিকেশনে React UI এবং Node.js/PostgreSQL API তৈরি করেছি।",
+    technologies: ["React", "Node.js", "Express", "PostgreSQL", "AWS"],
+  },
+  {
+    id: "3",
+    role: "স্বেচ্ছাসেবক",
+    company: "কোয়ান্টাম ফাউন্ডেশন",
+    companyUrl: "https://quantummethod.org",
+    period: "জানুয়ারি ২০১৫ - বর্তমান",
+    description:
+      "১১+ বছর ধরে কমিউনিটি আউটরিচ, শিক্ষার্থী মেন্টরিং এবং রক্তদান কর্মসূচিতে কাজ করছি (৭ বারের রক্তদাতা)।",
+    technologies: ["Leadership", "Mentoring", "Community Outreach"],
+    type: "volunteer",
+  }
+];

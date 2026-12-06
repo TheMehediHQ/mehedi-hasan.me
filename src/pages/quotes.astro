@@ -3,31 +3,44 @@ import BaseHead from "../components/BaseHead.astro";
 import SubpageLayout from "../components/layout/SubpageLayout.astro";
 import PageHeader from "../components/ui/PageHeader.astro";
 import InspirationCard from "../components/ui/InspirationCard.astro";
-import { inspirationItems } from "../data/inspiration";
+import { inspirationItems, inspirationItemsBn } from "../data/inspiration";
 
-const categories = [
-  { key: "all", label: "All" },
-  { key: "book", label: "Literature & Books" },
-  { key: "philosophy", label: "Philosophy & Mysticism" },
-  { key: "science", label: "Physics & Science" },
-  { key: "engineering", label: "Software Craft" },
-];
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+
+const categories = isBn
+  ? [
+      { key: "all", label: "সব" },
+      { key: "book", label: "সাহিত্য ও গ্রন্থ" },
+      { key: "philosophy", label: "দর্শন ও সুফিবাদ" },
+      { key: "science", label: "বিজ্ঞান" },
+      { key: "engineering", label: "সফটওয়্যার ক্রাফট" },
+    ]
+  : [
+      { key: "all", label: "All" },
+      { key: "book", label: "Literature & Books" },
+      { key: "philosophy", label: "Philosophy & Mysticism" },
+      { key: "science", label: "Physics & Science" },
+      { key: "engineering", label: "Software Craft" },
+    ];
+
+const items = isBn ? inspirationItemsBn : inspirationItems;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={currentLocale}>
 <head>
   <BaseHead
-    title="Quotes & Philosophy — Mehedi Hasan"
-    description="Guiding principles, influential thinkers, and quotes that inspire Mehedi Hasan's life and engineering craft."
+    title={isBn ? "উক্তি ও দর্শন — Mehedi Hasan" : "Quotes & Philosophy — Mehedi Hasan"}
+    description={isBn ? "জীবনদর্শন, প্রভাবশালী চিন্তাবিদ এবং যে উক্তিগুলো মেহেদী হাসানের জীবন ও কাজকে অনুপ্রাণিত করে।" : "Guiding principles, influential thinkers, and quotes that inspire Mehedi Hasan's life and engineering craft."}
   />
 </head>
 
 <body>
   <SubpageLayout>
     <PageHeader
-      title="Quotes"
-      subtitle="Guiding principles, influential thinkers, and quotes that shape my craft and worldview."
+      title={isBn ? "উক্তি ও দর্শন" : "Quotes"}
+      subtitle={isBn ? "জীবনদর্শন, প্রভাবশালী চিন্তাবিদ এবং যে উক্তিগুলো আমার কাজ ও চিন্তাধারাকে অনুপ্রাণিত করে।" : "Guiding principles, influential thinkers, and quotes that shape my craft and worldview."}
     />
 
     <!-- Category Filter Pills -->
@@ -53,17 +66,17 @@ const categories = [
       <!-- Item Count -->
       <p
         id="inspiration-count"
-        data-suffix="quotes & thinkers"
+        data-suffix={isBn ? "টি উক্তি ও চিন্তাবিদ" : "quotes & thinkers"}
         class="text-[13.5px]"
         style="color: var(--color-muted-text);"
       >
-        {inspirationItems.length} quotes & thinkers
+        {items.length} {isBn ? "টি উক্তি ও চিন্তাবিদ" : "quotes & thinkers"}
       </p>
     </div>
 
     <!-- Inspiration Cards List -->
     <div id="inspiration-list" class="space-y-8">
-      {inspirationItems.map((item, index) => (
+      {items.map((item, index) => (
         <div data-inspiration-item data-type={item.type}>
           <InspirationCard item={item} index={index} />
         </div>
@@ -73,7 +86,7 @@ const categories = [
     <!-- CTA / Footer note -->
     <div class="mt-12">
       <p class="text-[18px] leading-[1.72]" style="color: var(--color-muted-text);">
-        "Stay curious, embrace discipline, and build things that genuinely help people."
+        {isBn ? '"কৌতূহলী থাকুন, নিয়মানুবর্তিতা বজায় রাখুন এবং এমন কিছু তৈরি করুন যা মানুষের উপকারে আসে।"' : '"Stay curious, embrace discipline, and build things that genuinely help people."'}
       </p>
     </div>
   </SubpageLayout>

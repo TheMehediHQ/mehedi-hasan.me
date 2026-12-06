@@ -3,7 +3,8 @@ import SectionTitle from "@/components/ui/SectionTitle.astro";
 import { skills } from "@/data/skills";
 import { useTranslations } from "@/i18n/ui";
 
-const t = useTranslations();
+const currentLocale = Astro.currentLocale ?? "en";
+const t = useTranslations(currentLocale);
 ---
 
 <div>

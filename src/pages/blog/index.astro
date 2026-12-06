@@ -1,9 +1,284 @@
 ---
-export const prerender = false;
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import SubpageLayout from '../../components/layout/SubpageLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { Icon } from 'astro-icon/components';
+import Newsletter from '../../components/Newsletter.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { useTranslations } from '../../i18n/ui';
 
-import BlogListPage from "../../components/BlogListPage.astro";
+const currentLocale = Astro.currentLocale ?? 'en';
+const t = useTranslations(currentLocale);
 
-Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=300");
+const allPosts = await getCollection('blog');
+const bnPosts = allPosts.filter((p) => p.id.startsWith('bn/'));
+const enPosts = allPosts.filter((p) => !p.id.startsWith('bn/'));
+
+const posts = (currentLocale === 'bn'
+  ? Array.from(
+      new Set([...bnPosts.map((p) => p.id.replace(/^bn\//, '')), ...enPosts.map((p) => p.id)])
+    ).map((slug) => {
+      const bn = bnPosts.find((p) => p.id === `bn/${slug}`);
+      return bn || enPosts.find((p) => p.id === slug)!;
+    })
+  : enPosts
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const categories = [...new Set(posts.map((p) => p.data.category))];
+
+const categoryMapBn: Record<string, string> = {
+  "Personal Growth": "ব্যক্তিগত উন্নয়ন",
+  "Psychology": "মনোবিজ্ঞান",
+  "Reading": "বই ও পাঠাভ্যাস",
+  "Tech": "প্রযুক্তি",
+};
 ---
 
-<BlogListPage />
+<!doctype html>
+<html lang={currentLocale}>
+  <head>
+    <BaseHead
+      title={currentLocale === 'bn' ? 'ব্লগ — Mehedi Hasan' : SITE_TITLE}
+      description={currentLocale === 'bn' ? 'প্রযুক্তি, কোডিং এবং জীবনের নানা অভিজ্ঞতার সংকলন।' : SITE_DESCRIPTION}
+    />
+  </head>
+
+  <body>
+    <SubpageLayout>
+      <PageHeader title={t('blog.title')} subtitle={t('blog.subtitle')} />
+
+      <!-- Search & Filter -->
+      <div class="mb-8 flex flex-col gap-4">
+        <!-- Search Input -->
+        <div
+          class="flex items-center gap-2.5 h-11 rounded-xl border border-[var(--color-border)] px-3.5 transition-colors focus-within:border-[var(--color-primary-text)]"
+          style="background-color: transparent;"
+        >
+          <Icon
+            name="lucide:search"
+            size={16}
+            class="shrink-0 pointer-events-none"
+            style="color: var(--color-muted-text);"
+          />
+          <input
+            id="blog-search"
+            type="text"
+            inputmode="search"
+            placeholder={t('blog.searchPlaceholder')}
+            class="w-full min-w-0 bg-transparent text-[17px] placeholder:text-[var(--color-muted-text)] focus:outline-none"
+            style="color: var(--color-primary-text);"
+          />
+        </div>
+
+        <!-- Category Filters -->
+        <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto overflow-y-hidden scrollbar-none">
+          <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto">
+            <button
+              data-category="all"
+              data-active="true"
+              class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer"
+            >
+              {t('blog.all')}
+            </button>
+            {categories.map((cat) => (
+              <button
+                data-category={cat}
+                data-active="false"
+                class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer"
+              >
+                {currentLocale === 'bn' ? (categoryMapBn[cat] || cat) : cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Post Count -->
+        <p
+          id="blog-post-count"
+          class="text-[13.5px]"
+          style="color: var(--color-muted-text);"
+          data-locale={currentLocale}
+        >
+          {posts.length} {currentLocale === 'bn' ? 'টি লেখা পাওয়া গেছে' : (posts.length === 1 ? 'post' : 'posts') + ' found'}
+        </p>
+      </div>
+
+      <!-- Posts List -->
+      <div id="blog-posts-grid" class="flex flex-col gap-8">
+        {posts.map((post) => {
+          const slug = post.id.replace(/^bn\//, '');
+          const postHref = currentLocale === 'bn' ? `/bn/blog/${slug}/` : `/blog/${slug}/`;
+          return (
+            <a
+              href={postHref}
+              data-blog-post
+              data-category={post.data.category}
+              data-title={post.data.title.toLowerCase()}
+              data-description={(post.data.description || '').toLowerCase()}
+              data-tags={post.data.tags.join(',').toLowerCase()}
+              class="blog-post-card portfolio-card group relative grid gap-4 pb-1 transition-colors sm:grid-cols-[120px_1fr] sm:gap-6"
+            >
+              <div class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block" />
+
+              {post.data.heroImage && (
+                <div class="z-10 sm:mt-1">
+                  <div class="aspect-[16/10] w-[124px] sm:w-[120px] overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]">
+                    <Image
+                      src={post.data.heroImage}
+                      alt={post.data.title}
+                      width={400}
+                      height={250}
+                      loading="lazy"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div class:list={["z-10 flex flex-col justify-center", post.data.heroImage ? "" : "sm:col-span-2"]}>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="text-[13.5px] font-semibold uppercase tracking-wide" style="color: var(--color-muted-text);">
+                    <FormattedDate date={post.data.pubDate} />
+                  </span>
+                  <span
+                    class="rounded-full px-2.5 py-0.5 text-[13.5px] font-medium border border-[var(--color-border)]"
+                    style="background-color: var(--color-surface); color: var(--color-secondary-text);"
+                  >
+                    {currentLocale === 'bn' ? (categoryMapBn[post.data.category] || post.data.category) : post.data.category}
+                  </span>
+                </div>
+
+                <h2
+                  class="text-[20px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
+                >
+                  {post.data.title}
+                  <Icon
+                    name="lucide:arrow-up-right"
+                    class="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </h2>
+
+                {post.data.description && (
+                  <p class="mt-1.5 text-[18px] leading-[1.72] line-clamp-2" style="color: var(--color-secondary-text);">
+                    {post.data.description}
+                  </p>
+                )}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <!-- Empty State -->
+      <div
+        id="blog-empty-state"
+        class="hidden flex-col items-center justify-center py-16 text-center"
+      >
+        <Icon
+          name="lucide:search-x"
+          size={40}
+          style="color: var(--color-muted-text);"
+        />
+        <p
+          class="mt-4 text-base font-medium"
+          style="color: var(--color-secondary-text);"
+        >
+          {t('blog.emptyTitle')}
+        </p>
+        <p
+          class="mt-1 text-xs"
+          style="color: var(--color-muted-text);"
+        >
+          {t('blog.emptySubtitle')}
+        </p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="mt-14">
+        <Newsletter />
+      </div>
+    </SubpageLayout>
+  </body>
+</html>
+
+<style>
+  .blog-post-card[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById("blog-search") as HTMLInputElement;
+  const filterButtons = document.querySelectorAll(".blog-filter-btn");
+  const postCards = document.querySelectorAll("[data-blog-post]");
+  const postCount = document.getElementById("blog-post-count");
+  const emptyState = document.getElementById("blog-empty-state");
+  const postsGrid = document.getElementById("blog-posts-grid");
+
+  let activeCategory = "all";
+
+  function filterPosts() {
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    postCards.forEach((card) => {
+      const el = card as HTMLElement;
+      const category = el.dataset.category || "";
+      const title = el.dataset.title || "";
+      const description = el.dataset.description || "";
+      const tags = el.dataset.tags || "";
+
+      const matchesCategory =
+        activeCategory === "all" || category === activeCategory;
+      const matchesSearch =
+        !query ||
+        title.includes(query) ||
+        description.includes(query) ||
+        tags.includes(query);
+
+      if (matchesCategory && matchesSearch) {
+        el.removeAttribute("hidden");
+        visibleCount++;
+      } else {
+        el.setAttribute("hidden", "");
+      }
+    });
+
+    if (postCount) {
+      const isBn = postCount.dataset.locale === "bn";
+      const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      const formattedCount = isBn
+        ? String(visibleCount).replace(/[0-9]/g, (d) => bnDigits[Number(d)])
+        : visibleCount;
+      postCount.textContent = isBn
+        ? `${formattedCount} টি লেখা পাওয়া গেছে`
+        : `${visibleCount} ${visibleCount === 1 ? "post" : "posts"} found`;
+    }
+
+    if (postsGrid) {
+      postsGrid.classList.toggle("hidden", visibleCount === 0);
+    }
+    if (emptyState) {
+      emptyState.classList.toggle("hidden", visibleCount > 0);
+      emptyState.classList.toggle("flex", visibleCount === 0);
+    }
+  }
+
+  searchInput?.addEventListener("input", filterPosts);
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCategory = (btn as HTMLElement).dataset.category || "all";
+
+      filterButtons.forEach((b) => {
+        (b as HTMLElement).setAttribute("data-active", "false");
+      });
+      (btn as HTMLElement).setAttribute("data-active", "true");
+
+      filterPosts();
+    });
+  });
+</script>

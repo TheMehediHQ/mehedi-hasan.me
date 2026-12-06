@@ -10,9 +10,13 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const t = useTranslations();
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
 const primaryHref = project.liveDemo || project.github || "https://github.com/TheMehediHQ";
-const typeLabel = project.type === "professional" ? "Commercial" : "Side Project";
+const typeLabel = project.type === "professional"
+  ? (isBn ? "কমার্শিয়াল" : "Commercial")
+  : (isBn ? "সাইড প্রজেক্ট" : "Side Project");
 ---
 
 <div class="project-card-root portfolio-card group relative grid gap-4 pb-1 transition-colors sm:grid-cols-[132px_1fr] sm:gap-6">

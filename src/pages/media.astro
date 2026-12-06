@@ -2,8 +2,12 @@
 import BaseHead from "../components/BaseHead.astro";
 import SubpageLayout from "../components/layout/SubpageLayout.astro";
 import PageHeader from "../components/ui/PageHeader.astro";
-import { mediaEvents } from "../data/media";
+import { mediaEvents, mediaEventsBn } from "../data/media";
 import { Icon } from "astro-icon/components";
+
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const events = isBn ? mediaEventsBn : mediaEvents;
 
 function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
   if (total === 1) {
@@ -30,24 +34,24 @@ function getGridSpanClass(idx: number, total: number, isFeatured?: boolean) {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={currentLocale}>
 <head>
   <BaseHead
-    title="Media — Mehedi Hasan"
-    description="Events, offsites, and behind the scenes — Mehedi Hasan."
+    title={isBn ? "মিডিয়া — Mehedi Hasan" : "Media — Mehedi Hasan"}
+    description={isBn ? "ইভেন্ট, অনুষ্ঠান ও স্মৃতির মুহূর্ত — মেহেদী হাসান।" : "Events, offsites, and behind the scenes — Mehedi Hasan."}
   />
 </head>
 
 <body>
   <SubpageLayout>
     <PageHeader
-      title="Media"
-      subtitle="Events, offsites, and behind the scenes"
+      title={isBn ? "মিডিয়া" : "Media"}
+      subtitle={isBn ? "ইভেন্ট, অনুষ্ঠান ও পেছনের গল্প" : "Events, offsites, and behind the scenes"}
     />
 
     <!-- Events & Image Galleries -->
     <div class="space-y-12 sm:space-y-16">
-      {mediaEvents.map((event) => (
+      {events.map((event) => (
         <section class="media-event-block">
           <!-- Event Title & Subtitle / Location / Date -->
           <div class="mb-3 sm:mb-4">

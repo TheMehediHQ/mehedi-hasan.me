@@ -3,13 +3,17 @@ import { Icon } from "astro-icon/components";
 import { personalInfo } from "../../data/personalInfo";
 import { socials } from "../../data/socials";
 import ThemeToggle from "../ThemeToggle.astro";
+import LanguageSwitcher from "../LanguageSwitcher.astro";
 import { useTranslations } from "../../i18n/ui";
 
-const t = useTranslations();
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
 
 const pathname = Astro.url.pathname;
-const isHome = pathname === "/";
+const isHome = pathname === "/" || pathname === "/bn" || pathname === "/bn/";
 const BrandTag = isHome ? "h1" : "p";
+const homePrefix = isBn ? "/bn" : "";
 
 const sectionNavItems = [
   { id: "about", label: t("nav.about"), icon: "lucide:user" },
@@ -19,10 +23,11 @@ const sectionNavItems = [
 ];
 
 const routeLinks = [
-  { label: t("nav.ask"), path: "/ask", icon: "lucide:sparkles", isNew: true },
-  { label: t("nav.certificates"), path: "/certificates", icon: "lucide:award" },
-  { label: t("nav.quotes"), path: "/quotes", icon: "lucide:quote" },
-  { label: t("nav.media"), path: "/media", icon: "lucide:image" },
+  { label: t("nav.ask"), path: isBn ? "/bn/ask" : "/ask", icon: "lucide:sparkles", isNew: true },
+  { label: t("nav.blog"), path: isBn ? "/bn/blog" : "/blog", icon: "lucide:book-open" },
+  { label: t("nav.certificates"), path: isBn ? "/bn/certificates" : "/certificates", icon: "lucide:award" },
+  { label: t("nav.quotes"), path: isBn ? "/bn/quotes" : "/quotes", icon: "lucide:quote" },
+  { label: t("nav.media"), path: isBn ? "/bn/media" : "/media", icon: "lucide:image" },
 ];
 
 const isRouteActive = (path: string) =>
@@ -49,7 +54,7 @@ const isRouteActive = (path: string) =>
         </button>
 
         <a
-          href="/"
+          href={isBn ? "/bn" : "/"}
           class="text-base font-semibold tracking-tight transition-opacity hover:opacity-75"
           style="color: var(--color-primary-text);"
         >
@@ -58,6 +63,7 @@ const isRouteActive = (path: string) =>
       </div>
 
       <div class="flex items-center gap-2">
+        <LanguageSwitcher />
         <ThemeToggle />
       </div>
     </div>
@@ -80,7 +86,7 @@ const isRouteActive = (path: string) =>
       <!-- Drawer Header -->
       <div class="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-3.5">
         <a
-          href="/"
+          href={isBn ? "/bn" : "/"}
           data-mobile-nav-link
           class="flex items-center gap-2.5 min-w-0"
         >
@@ -93,7 +99,7 @@ const isRouteActive = (path: string) =>
           />
           <div class="min-w-0">
             <p class="truncate text-sm font-semibold leading-tight" style="color: var(--color-primary-text);">
-              {personalInfo.name}
+              {isBn ? "মেহেদী হাসান" : personalInfo.name}
             </p>
             <p class="truncate text-xs" style="color: var(--color-muted-text);">
               @themehedihq
@@ -119,7 +125,7 @@ const isRouteActive = (path: string) =>
             !isHome && (
               <li>
                 <a
-                  href="/"
+                  href={isBn ? "/bn" : "/"}
                   data-mobile-nav-link
                   class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-hover)]"
                   style="color: var(--color-primary-text);"
@@ -134,7 +140,7 @@ const isRouteActive = (path: string) =>
             sectionNavItems.map((item) => (
               <li>
                 <a
-                  href={isHome ? `#${item.id}` : `/#${item.id}`}
+                  href={isHome ? `#${item.id}` : `${homePrefix}/#${item.id}`}
                   data-mobile-nav-link
                   class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-hover)]"
                   style="color: var(--color-secondary-text);"
@@ -281,8 +287,8 @@ const isRouteActive = (path: string) =>
         class="text-[30px] sm:text-[34px] font-semibold tracking-tight leading-tight"
         style="color: var(--color-primary-text);"
       >
-        <a href="/">
-          {personalInfo.name}
+        <a href={isBn ? "/bn" : "/"}>
+          {isBn ? "মেহেদী হাসান" : personalInfo.name}
         </a>
       </BrandTag>
 
@@ -290,14 +296,18 @@ const isRouteActive = (path: string) =>
         class="mt-1.5 text-base font-medium"
         style="color: var(--color-primary-text);"
       >
-        {personalInfo.title}
+        {isBn ? "ফরোয়ার্ড ডিপ্লয়েড ইঞ্জিনিয়ার" : personalInfo.title}
       </h2>
 
       <p
         class="mt-2.5 text-[15px] leading-relaxed"
         style="color: var(--color-secondary-text);"
       >
-        Turning real-world business problems into shipped production systems.
+        {
+          isBn
+            ? "বাস্তব ব্যবসায়িক সমস্যাকে প্রোডাকশন-রেডি সফটওয়্যারে রূপান্তর করি।"
+            : "Turning real-world business problems into shipped production systems."
+        }
       </p>
     </div>
 
@@ -308,7 +318,7 @@ const isRouteActive = (path: string) =>
           sectionNavItems.map((item, idx) => (
             <li>
               <a
-                href={isHome ? `#${item.id}` : `/#${item.id}`}
+                href={isHome ? `#${item.id}` : `${homePrefix}/#${item.id}`}
                 data-nav-section={isHome ? item.id : undefined}
                 data-active={isHome && idx === 0 ? "true" : "false"}
                 class="sidebar-nav-link group flex items-center py-1"
@@ -425,15 +435,18 @@ const isRouteActive = (path: string) =>
     </div>
 
     <div class="hidden lg:flex items-center justify-between border-t border-[var(--color-border)] pt-3.5">
-      <a
-        href="/rss.xml"
-        class="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--nav-active-bg)] hover:text-[var(--color-primary-text)]"
-        aria-label="RSS feed"
-        title="RSS"
-      >
-        <Icon name="lucide:rss" class="h-3.5 w-3.5" />
-      </a>
-      <ThemeToggle />
+      <LanguageSwitcher />
+      <div class="flex items-center gap-1.5">
+        <a
+          href="/rss.xml"
+          class="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--nav-active-bg)] hover:text-[var(--color-primary-text)]"
+          aria-label="RSS feed"
+          title="RSS"
+        >
+          <Icon name="lucide:rss" class="h-3.5 w-3.5" />
+        </a>
+        <ThemeToggle />
+      </div>
     </div>
   </div>
 </header>

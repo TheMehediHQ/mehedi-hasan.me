@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { FULL_PORTFOLIO_CONTEXT } from "@/data/portfolioKnowledge";
-import { retrievePortfolioKnowledge, generateLocalPortfolioResponse } from "@/lib/retrieval";
+import { retrievePortfolioKnowledge, generateLocalPortfolioResponse, isBanglaQuery } from "@/lib/retrieval";
 import { getClientIP, isRateLimited } from "@/lib/rateLimit";
 
 export const prerender = false;
@@ -110,7 +110,7 @@ export const POST: APIRoute = async ({ request }) => {
   // Normalize baseUrl
   baseUrl = baseUrl.replace(/\/+$/, "");
 
-  const isBn = body.locale === "bn" || /[\u0980-\u09FF]/.test(rawMessage);
+  const isBn = body.locale === "bn" || isBanglaQuery(rawMessage);
 
   // If no API key is available, use high-quality deterministic response generator
   if (!apiKey) {
@@ -176,10 +176,10 @@ ${
   isBn
     ? `
 ## LANGUAGE REQUIREMENT (CRITICAL)
-- The user is conversing in Bengali (বাংলা). Reply in natural, fluent Bengali (বাংলা). Technical terms like React, Next.js, NestJS, TypeScript, Hono, PostgreSQL should stay in English.`
+- You MUST write your ENTIRE reply in natural, fluent Bengali (বাংলা), even though the reference context below is in English and even if the user asked in Banglish or English on the /bn route. Keep only technical tool/framework names like React, Next.js, NestJS, TypeScript, Hono, PostgreSQL, Docker in English.`
     : `
 ## LANGUAGE REQUIREMENT
-- Reply in natural English unless the visitor writes in Bengali.`
+- Reply in natural English unless the visitor writes in Bengali (বাংলা) or romanized Banglish — if they write in Bengali or Banglish, reply naturally in Bengali (বাংলা).`
 }
 
 ## FULL PORTFOLIO CONTEXT (SINGLE SOURCE OF TRUTH):

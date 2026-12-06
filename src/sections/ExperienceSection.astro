@@ -2,11 +2,14 @@
 import { Icon } from "astro-icon/components";
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import ExperienceCard from "@/components/ui/ExperienceCard.astro";
-import { experiences } from "@/data/experience";
+import { experiences, experiencesBn } from "@/data/experience";
 import { personalInfo } from "@/data/personalInfo";
 import { useTranslations } from "@/i18n/ui";
 
-const t = useTranslations();
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
+const currentExperiences = isBn ? experiencesBn : experiences;
 ---
 
 <div>
@@ -14,7 +17,7 @@ const t = useTranslations();
 
   <ol class="space-y-8">
     {
-      experiences.map((experience, index) => (
+      currentExperiences.map((experience, index) => (
         <li>
           <ExperienceCard experience={experience} index={index} />
         </li>

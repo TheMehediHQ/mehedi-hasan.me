@@ -1,0 +1,307 @@
+---
+import BaseHead from "./BaseHead.astro";
+import SubpageLayout from "./layout/SubpageLayout.astro";
+import PageHeader from "./ui/PageHeader.astro";
+import FormattedDate from "./FormattedDate.astro";
+import { Icon } from "astro-icon/components";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { useTranslations } from "../i18n/ui";
+import { DEVTO_PROFILE_URL, fetchDevToArticles } from "../lib/devto";
+
+const t = useTranslations();
+
+const { articles, error } = await fetchDevToArticles();
+const categories = [...new Set(articles.map((a) => a.category))];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={SITE_TITLE}
+      description={`${SITE_DESCRIPTION} Technical articles published on DEV.to.`}
+    />
+  </head>
+
+  <body>
+    <SubpageLayout>
+      <PageHeader
+        title={t("blog.title")}
+        subtitle="Technical articles and engineering notes synced from DEV.to."
+      >
+        <a
+          slot="actions"
+          href={DEVTO_PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)]"
+        >
+          <span>DEV.to Profile</span>
+          <Icon
+            name="lucide:arrow-up-right"
+            class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </a>
+      </PageHeader>
+
+      {error && articles.length === 0 ? (
+        <div class="rounded-xl border border-dashed border-[var(--color-border)] px-6 py-10 text-center">
+          <p class="text-[18px] font-medium" style="color: var(--color-primary-text);">
+            DEV.to articles are temporarily unavailable.
+          </p>
+          <p class="mt-2 text-[15px]" style="color: var(--color-secondary-text);">
+            You can read all published posts directly on DEV.to.
+          </p>
+          <a
+            href={DEVTO_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
+          >
+            <span>Read all articles on DEV.to</span>
+            <Icon
+              name="lucide:arrow-up-right"
+              class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
+      ) : (
+        <>
+          <!-- Search & Filter -->
+          <div class="mb-8 flex flex-col gap-4">
+            <!-- Search Input -->
+            <div
+              class="flex items-center gap-2.5 h-11 rounded-xl border border-[var(--color-border)] px-3.5 transition-colors focus-within:border-[var(--color-primary-text)]"
+              style="background-color: transparent;"
+            >
+              <Icon
+                name="lucide:search"
+                size={16}
+                class="shrink-0 pointer-events-none"
+                style="color: var(--color-muted-text);"
+              />
+              <input
+                id="blog-search"
+                type="text"
+                inputmode="search"
+                placeholder={t("blog.searchPlaceholder")}
+                class="w-full min-w-0 bg-transparent text-[17px] placeholder:text-[var(--color-muted-text)] focus:outline-none"
+                style="color: var(--color-primary-text);"
+              />
+            </div>
+
+            <!-- Category Filters -->
+            <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto overflow-y-hidden scrollbar-none">
+              <div class="flex gap-2 w-max sm:flex-wrap sm:w-auto">
+                <button
+                  type="button"
+                  data-category="all"
+                  data-active="true"
+                  class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer"
+                >
+                  {t("blog.all")}
+                </button>
+                {categories.map((cat) => (
+                  <button
+                    type="button"
+                    data-category={cat}
+                    data-active="false"
+                    class="blog-filter-btn filter-pill shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer"
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Post Count -->
+            <p
+              id="blog-post-count"
+              class="text-[13.5px]"
+              style="color: var(--color-muted-text);"
+            >
+              {articles.length}{" "}
+              {(articles.length === 1 ? "article" : "articles") + " found"}
+            </p>
+          </div>
+
+          <!-- Posts List -->
+          <div id="blog-posts-grid" class="flex flex-col gap-8">
+            {articles.map((article) => (
+              <a
+                href={article.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-blog-post
+                data-category={article.category}
+                data-title={article.title.toLowerCase()}
+                data-description={article.description.toLowerCase()}
+                data-tags={article.tags.join(",").toLowerCase()}
+                class="blog-post-card portfolio-card group relative grid gap-4 pb-1 transition-colors sm:grid-cols-[132px_1fr] sm:gap-6"
+              >
+                <div class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block" />
+
+                {article.coverImage && (
+                  <div class="z-10 sm:mt-1">
+                    <div class="aspect-[16/10] w-[132px] overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]">
+                      <img
+                        src={article.coverImage}
+                        alt={article.title}
+                        width={400}
+                        height={250}
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div class:list={["z-10 flex flex-col justify-center", article.coverImage ? "" : "sm:col-span-2"]}>
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="text-[13.5px] font-semibold uppercase tracking-wide" style="color: var(--color-muted-text);">
+                      <FormattedDate date={article.publishedAt} />
+                    </span>
+                    <span class="text-[13.5px]" style="color: var(--color-muted-text);">
+                      · {article.readingTimeMinutes} {t("blog.readTime")}
+                    </span>
+                    <span
+                      class="rounded-full px-2.5 py-0.5 text-[12.5px] font-medium border border-[var(--color-border)]"
+                      style="background-color: var(--color-surface); color: var(--color-secondary-text);"
+                    >
+                      {article.category}
+                    </span>
+                  </div>
+
+                  <h2
+                    class="text-[20px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
+                  >
+                    {article.title}
+                    <Icon
+                      name="lucide:arrow-up-right"
+                      class="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </h2>
+
+                  {article.description && (
+                    <p class="mt-1.5 text-[18px] leading-[1.72] line-clamp-2" style="color: var(--color-secondary-text);">
+                      {article.description}
+                    </p>
+                  )}
+
+                  {article.tags.length > 0 && (
+                    <div class="mt-2.5 flex flex-wrap gap-1.5">
+                      {article.tags.slice(0, 4).map((tag) => (
+                        <span
+                          class="text-[12.5px] font-medium"
+                          style="color: var(--color-muted-text);"
+                        >
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <!-- Empty State -->
+          <div
+            id="blog-empty-state"
+            class="hidden flex-col items-center justify-center py-16 text-center"
+          >
+            <Icon
+              name="lucide:search-x"
+              size={40}
+              style="color: var(--color-muted-text);"
+            />
+            <p
+              class="mt-4 text-[18px] font-medium"
+              style="color: var(--color-secondary-text);"
+            >
+              {t("blog.emptyTitle")}
+            </p>
+            <p
+              class="mt-1 text-[13.5px]"
+              style="color: var(--color-muted-text);"
+            >
+              {t("blog.emptySubtitle")}
+            </p>
+          </div>
+        </>
+      )}
+    </SubpageLayout>
+  </body>
+</html>
+
+<style>
+  .blog-post-card[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById("blog-search") as HTMLInputElement | null;
+  const filterButtons = document.querySelectorAll(".blog-filter-btn");
+  const postCards = document.querySelectorAll("[data-blog-post]");
+  const postCount = document.getElementById("blog-post-count");
+  const emptyState = document.getElementById("blog-empty-state");
+  const postsGrid = document.getElementById("blog-posts-grid");
+
+  let activeCategory = "all";
+
+  function filterPosts() {
+    const query = (searchInput?.value || "").toLowerCase().trim();
+    let visibleCount = 0;
+
+    postCards.forEach((card) => {
+      const el = card as HTMLElement;
+      const category = el.dataset.category || "";
+      const title = el.dataset.title || "";
+      const description = el.dataset.description || "";
+      const tags = el.dataset.tags || "";
+
+      const matchesCategory =
+        activeCategory === "all" || category === activeCategory;
+      const matchesSearch =
+        !query ||
+        title.includes(query) ||
+        description.includes(query) ||
+        tags.includes(query);
+
+      if (matchesCategory && matchesSearch) {
+        el.removeAttribute("hidden");
+        visibleCount++;
+      } else {
+        el.setAttribute("hidden", "");
+      }
+    });
+
+    if (postCount) {
+      postCount.textContent = `${visibleCount} ${visibleCount === 1 ? "article" : "articles"} found`;
+    }
+
+    if (postsGrid) {
+      postsGrid.classList.toggle("hidden", visibleCount === 0);
+    }
+    if (emptyState) {
+      emptyState.classList.toggle("hidden", visibleCount > 0);
+      emptyState.classList.toggle("flex", visibleCount === 0);
+    }
+  }
+
+  searchInput?.addEventListener("input", filterPosts);
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCategory = (btn as HTMLElement).dataset.category || "all";
+
+      filterButtons.forEach((b) => {
+        (b as HTMLElement).setAttribute("data-active", "false");
+      });
+      (btn as HTMLElement).setAttribute("data-active", "true");
+
+      filterPosts();
+    });
+  });
+</script>

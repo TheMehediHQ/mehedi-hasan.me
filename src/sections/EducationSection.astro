@@ -1,12 +1,10 @@
 ---
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import EducationCard from "@/components/ui/EducationCard.astro";
-import { educations, educationsBn } from "@/data/education";
+import { educations } from "@/data/education";
 import { useTranslations } from "@/i18n/ui";
 
-const currentLocale = Astro.currentLocale ?? "en";
-const t = useTranslations(currentLocale);
-const currentEducations = currentLocale === "bn" ? educationsBn : educations;
+const t = useTranslations();
 ---
 
 <div>
@@ -14,7 +12,7 @@ const currentEducations = currentLocale === "bn" ? educationsBn : educations;
 
   <ol class="space-y-8">
     {
-      currentEducations.map((education, index) => (
+      educations.map((education, index) => (
         <li>
           <EducationCard education={education} index={index} />
         </li>

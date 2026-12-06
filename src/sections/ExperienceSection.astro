@@ -2,14 +2,11 @@
 import { Icon } from "astro-icon/components";
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import ExperienceCard from "@/components/ui/ExperienceCard.astro";
-import { experiences, experiencesBn } from "@/data/experience";
+import { experiences } from "@/data/experience";
 import { personalInfo } from "@/data/personalInfo";
 import { useTranslations } from "@/i18n/ui";
 
-const currentLocale = Astro.currentLocale ?? "en";
-const isBn = currentLocale === "bn";
-const t = useTranslations(currentLocale);
-const currentExperiences = isBn ? experiencesBn : experiences;
+const t = useTranslations();
 ---
 
 <div>
@@ -17,7 +14,7 @@ const currentExperiences = isBn ? experiencesBn : experiences;
 
   <ol class="space-y-8">
     {
-      currentExperiences.map((experience, index) => (
+      experiences.map((experience, index) => (
         <li>
           <ExperienceCard experience={experience} index={index} />
         </li>
@@ -32,7 +29,7 @@ const currentExperiences = isBn ? experiencesBn : experiences;
       rel="noopener noreferrer"
       class="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
     >
-      <span>{isBn ? "সম্পূর্ণ জীবনবৃত্তান্ত দেখুন" : "View Full Resume"}</span>
+      <span>View Full Resume</span>
       <Icon
         name="lucide:arrow-up-right"
         class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

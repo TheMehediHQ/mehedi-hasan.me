@@ -81,7 +81,8 @@ export function retrievePortfolioKnowledge(query: string, maxSections = 3): Retr
     detectedIntents.push("contact");
   }
   if (
-    /\b(blog|blogs|article|articles|post|posts|writing|read|reading)\b/i.test(normalizedQuery) ||
+    /\b(blog|blogs|article|articles|post|posts|writing|read|reading|devto)\b/i.test(normalizedQuery) ||
+    /dev\.to/i.test(normalizedQuery) ||
     /(ব্লগ|লেখা|আর্টিকেল|পড়া)/.test(query)
   ) {
     detectedIntents.push("blogs");
@@ -389,14 +390,14 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   if (retrieval.detectedIntents.includes("experience") || /\b(experience|history|companies)\b/i.test(q) || /(অভিজ্ঞতা|কর্মঅভিজ্ঞতা|কোথায় কাজ|ক্যারিয়ার)/.test(query)) {
     if (isBengali) {
       return {
-        text: "মেহেদীর পেশাগত অভিজ্ঞতা:\n\n১. **Forward Deployed Engineer — নেক্সভাইব** (জানুয়ারি – অক্টোবর ২০২৬): AYVoice, Meghpeon এবং XGari-এর মতো প্রজেক্টে Astro, Hono, React, Next.js ও PostgreSQL দিয়ে এন্ড-টু-এন্ড ফিচার ও API ইন্টিগ্রেশন।\n২. **Full Stack Developer Intern — অ্যাপেক্সিয়ামস টেকনোলজিস** (অক্টোবর – ডিসেম্বর ২০২৫): School Management SaaS ও ক্লায়েন্ট প্রজেক্টে React ও RESTful API দিয়ে লাইভ অ্যাপ্লিকেশন নির্মাণ।\n৩. **Volunteer — কোয়ান্টাম ফাউন্ডেশন** (জানুয়ারি ২০১৫ – বর্তমান): রক্তদান, শিক্ষার্থীদের মেন্টরিং, নেতৃত্ব ও সমাজসেবামূলক কার্যক্রম।",
+        text: "মেহেদীর পেশাগত অভিজ্ঞতা:\n\n১. **Forward Deployed Engineer — নেক্সভাইব** (জানুয়ারি – অক্টোবর ২০২৬): সরাসরি ক্লায়েন্ট ও স্টেকহোল্ডারদের সাথে কাজ করে AYVoice, XGari এবং Meghpeon-এ কাস্টম থার্ড-পার্টি API ইন্টিগ্রেশন, ব্যাকএন্ড সার্ভিস ও এন্ড-টু-এন্ড প্রোডাকশন ডেলিভারি (Astro, Hono, Next.js, TypeScript, PostgreSQL)।\n২. **Full Stack Developer Intern — অ্যাপেক্সিয়ামস টেকনোলজিস** (অক্টোবর – ডিসেম্বর ২০২৫): School Management SaaS ও ক্লায়েন্ট প্রজেক্টে React ও RESTful API দিয়ে লাইভ অ্যাপ্লিকেশন নির্মাণ।\n৩. **Volunteer — কোয়ান্টাম ফাউন্ডেশন** (জানুয়ারি ২০১৫ – বর্তমান): রক্তদান, শিক্ষার্থীদের মেন্টরিং, নেতৃত্ব ও সমাজসেবামূলক কার্যক্রম।",
         actions: localizeActions([
           { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
         ]),
       };
     }
     return {
-      text: "Mehedi's professional experience includes:\n\n1. **Forward Deployed Engineer at NexVibe** (January – October 2026): Built end-to-end features, API integrations, and production deliveries across AYVoice, Meghpeon, and XGari using Astro, Hono, React, Next.js, TypeScript, and PostgreSQL.\n2. **Full Stack Developer Intern at Apexiums Technologies** (October – December 2025): Built live projects and worked on a School Management SaaS using React, RESTful APIs, Node.js, Express, and PostgreSQL.\n3. **Volunteer at Quantum Foundation** (January 2015 – Present): Blood donation drives, student mentoring, and community outreach.",
+      text: "Mehedi's professional experience includes:\n\n1. **Forward Deployed Engineer at NexVibe** (January – October 2026): Partnered directly with clients and product stakeholders to translate business workflows into live production systems across AYVoice, XGari, and Meghpeon—delivering custom API integrations, backend pipelines, and rapid iteration using Astro, Hono, Next.js, TypeScript, Node.js, and PostgreSQL.\n2. **Full Stack Developer Intern at Apexiums Technologies** (October – December 2025): Built live projects and worked on a School Management SaaS using React, RESTful APIs, Node.js, Express, and PostgreSQL.\n3. **Volunteer at Quantum Foundation** (January 2015 – Present): Blood donation drives, student mentoring, and community outreach.",
       actions: [
         { type: "resume", label: "View Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
       ],
@@ -439,6 +440,26 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
         { type: "booking", label: "Schedule Call", url: "https://cal.com/TheMehediHQ/15min" },
         { type: "email", label: "Send Email", url: "mailto:hello@mehedi-hasan.me" },
         { type: "whatsapp", label: "WhatsApp Chat", url: "https://wa.me/8801747874773" },
+      ],
+    };
+  }
+
+  // 10b. Blog / DEV.to writing
+  if (retrieval.detectedIntents.includes("blogs") || /\b(blog|blogs|article|articles|devto)\b/i.test(q) || /dev\.to/i.test(q) || /(ব্লগ|আর্টিকেল)/.test(query)) {
+    if (isBengali) {
+      return {
+        text: "মেহেদী DEV.to-তে (https://dev.to/themehedihq) React, Next.js, TypeScript, Node.js, Git ও টেক ক্যারিয়ার নিয়ে নিয়মিত আর্টিকেল লেখেন—যা পোর্টফোলিওর `/blog` পাতাতেও লাইভ দেখানো হয়।",
+        actions: localizeActions([
+          { type: "link", label: "DEV.to প্রোফাইল", url: "https://dev.to/themehedihq" },
+          { type: "link", label: "ব্লগ পাতা দেখুন", url: "/blog" },
+        ]),
+      };
+    }
+    return {
+      text: "Mehedi publishes technical articles on DEV.to (https://dev.to/themehedihq) covering React Hook patterns, React vs Next.js, Node.js, TypeScript, Git commits, and engineering career guides—all synced live on the `/blog` page.",
+      actions: [
+        { type: "link", label: "Read on DEV.to", url: "https://dev.to/themehedihq" },
+        { type: "link", label: "Open /blog", url: "/blog" },
       ],
     };
   }

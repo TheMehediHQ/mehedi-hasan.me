@@ -84,9 +84,9 @@ Current Focus:
    Period: January – October 2026
    Website: https://www.nexvibe.tech
    Highlights:
-   - Worked with Astro, Hono, and full-stack tools on production projects including AYVoice (bulk call, SMS, and email management), Meghpeon, and XGari.
-   - Delivered end-to-end features, third-party API integrations, and full-stack production deployments.
-   - Tech stack: React, Next.js, TypeScript, PostgreSQL, Node.js.
+   - Partnered directly with clients and product stakeholders to architect, integrate, and deploy production SaaS, communication, and e-commerce platforms including AYVoice (bulk call, SMS & email), XGari, and Meghpeon.
+   - Designed custom third-party API integrations, telecom/campaign pipelines, and backend services using Hono, Node.js, and PostgreSQL.
+   - Owned rapid iteration, customer troubleshooting, data modeling, and end-to-end delivery with Next.js, Astro, and TypeScript.
 
 2. Apexiums Technologies — Full Stack Developer Intern
    Period: October – December 2025
@@ -220,25 +220,20 @@ Current Focus:
   {
     id: "blog-articles",
     category: "blogs",
-    title: "Blog Posts & Technical Writing",
+    title: "Technical Writing & DEV.to Articles",
     keywords: [
-      "blog", "article", "posts", "writing", "es6", "interview", "reading", "books", "meditation"
+      "blog", "article", "articles", "posts", "writing", "dev.to", "devto", "react", "nextjs", "nodejs", "typescript", "git"
     ],
-    content: `Published articles on Mehedi's portfolio blog (/blog):
-1. "ES6 Interview Questions & Answers — Complete Guide"
-   Category: JavaScript / Interview Prep
-   A comprehensive guide covering modern ECMAScript features, arrow functions, promises, async/await, closures, and destructuring.
-2. "My Journey Through Failure and Meditation"
-   Category: Personal Development / Reflections
-   Personal reflections on overcoming setbacks, building resilience, and mindfulness through meditation.
-3. "Books That Shaped My Reading Journey"
-   Category: Reading / Books
-   Discussion of influential books on mindset, philosophy, and personal growth.
-4. "My 2026 Reading List"
-   Category: Reading
-   Curated book selections and reading goals for personal and technical growth.`,
+    content: `Mehedi publishes technical and developer-career articles on DEV.to (https://dev.to/themehedihq), which are also automatically synced on /blog:
+- 5 React Hook Patterns Every Developer Should Know
+- React vs Next.js — Which one should you start with?
+- Node.js Core Concepts — Understand Easily
+- TypeScript Core Concepts Every Developer Should Know
+- Structure of a Good Git Commit
+- Career guides on writing effective cover letters and sending resumes cleanly.`,
     actions: [
-      { type: "link", label: "Visit Blog", url: "/blog" }
+      { type: "link", label: "Visit Blog (/blog)", url: "/blog" },
+      { type: "link", label: "Read on DEV.to", url: "https://dev.to/themehedihq" }
     ]
   }
 ];

@@ -6,62 +6,43 @@ import PageHeader from "../components/ui/PageHeader.astro";
 import { personalInfo } from "../data/personalInfo";
 import { useTranslations } from "../i18n/ui";
 
-const currentLocale = Astro.currentLocale ?? "en";
-const isBn = currentLocale === "bn";
-const t = useTranslations(currentLocale);
+const t = useTranslations();
 
-const suggestedPrompts = isBn
-  ? [
-      t("chatbot.prompt1"),
-      t("chatbot.prompt2"),
-      t("chatbot.prompt3"),
-      t("chatbot.prompt4"),
-      t("chatbot.prompt5"),
-      t("chatbot.prompt6"),
-    ]
-  : [
-      "What does Mehedi do?",
-      "What's his tech stack?",
-      "Show me his projects",
-      "Where has he worked?",
-      "Is he available for hire?",
-      "Can I book a call?",
-    ];
+const suggestedPrompts = [
+  "What does Mehedi do?",
+  "What's his tech stack?",
+  "Show me his projects",
+  "Where has he worked?",
+  "Is he available for hire?",
+  "Can I book a call?",
+];
 ---
 
 <!doctype html>
-<html lang={currentLocale}>
+<html lang="en">
   <head>
     <BaseHead
-      title={isBn ? "জিজ্ঞাসা করুন — Mehedi Hasan" : "Ask Me — Mehedi Hasan"}
-      description={
-        isBn
-          ? "মেহেদী হাসানের কাজ, দক্ষতা, প্রজেক্ট বা অভিজ্ঞতা সম্পর্কে সরাসরি জিজ্ঞাসা করুন।"
-          : "Ask anything about Mehedi Hasan's engineering experience, projects, tech stack, or availability."
-      }
+      title="Ask Me — Mehedi Hasan"
+      description="Ask anything about Mehedi Hasan's engineering experience, projects, tech stack, or availability."
     />
   </head>
 
   <body>
     <SubpageLayout>
-      <div id="ask-page" data-locale={currentLocale} class="flex flex-col">
+      <div id="ask-page" class="flex flex-col">
         <PageHeader
-          title={isBn ? "আমাকে জিজ্ঞাসা করুন" : "Ask Me"}
-          subtitle={
-            isBn
-              ? "আমার কাজ, টেক স্ট্যাক, প্রজেক্ট অথবা কাজের সুযোগ সম্পর্কে যেকোনো প্রশ্ন করুন।"
-              : "Ask anything about my engineering experience, tech stack, projects, or availability."
-          }
+          title="Ask Me"
+          subtitle="Ask anything about my engineering experience, tech stack, projects, or availability."
         >
           <button
             slot="actions"
             id="ask-clear-btn"
             type="button"
             class="hidden shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)] hover:border-[var(--color-hover-border)] cursor-pointer"
-            aria-label={isBn ? "নতুন কথোপকথন শুরু করুন" : "Reset conversation"}
+            aria-label="Reset conversation"
           >
             <Icon name="lucide:rotate-ccw" class="h-3.5 w-3.5" />
-            <span>{isBn ? "রিসেট" : "Reset"}</span>
+            <span>Reset</span>
           </button>
         </PageHeader>
 
@@ -92,7 +73,7 @@ const suggestedPrompts = isBn
               id="ask-send-btn"
               type="submit"
               disabled
-              aria-label={isBn ? "প্রশ্ন পাঠান" : "Send question"}
+              aria-label="Send question"
               class="flex h-9 w-9 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer hover:bg-[var(--color-hover)]"
               style="color: var(--color-accent);"
             >
@@ -160,17 +141,9 @@ const suggestedPrompts = isBn
 
   const STORAGE_KEY = "portfolio_chat_session_v1";
 
-  const askPage = document.getElementById("ask-page");
-  const form = document.getElementById("ask-form") as HTMLFormElement | null;
-  const input = document.getElementById("ask-input") as HTMLInputElement | null;
-  const sendBtn = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
-  const clearBtn = document.getElementById("ask-clear-btn") as HTMLButtonElement | null;
   const suggestions = document.getElementById("ask-suggestions");
   const thread = document.getElementById("ask-thread");
   const typingIndicator = document.getElementById("ask-typing");
-
-  const isBn =
-    askPage?.dataset.locale === "bn" || window.location.pathname.startsWith("/bn");
 
   let isGenerating = false;
   let conversationHistory: ChatMessage[] = [];
@@ -237,7 +210,7 @@ const suggestedPrompts = isBn
       const label = document.createElement("p");
       label.className = "text-[13.5px] font-semibold uppercase tracking-wider mb-0.5";
       label.style.color = "var(--color-muted-text)";
-      label.textContent = isBn ? "আপনার প্রশ্ন" : "You";
+      label.textContent = "You";
 
       const text = document.createElement("p");
       text.className = "text-[18px] font-medium leading-[1.68]";
@@ -253,7 +226,7 @@ const suggestedPrompts = isBn
       header.className = "mb-2 flex items-center gap-2";
       header.innerHTML = `
         <img src="/profile/mh.webp" alt="Mehedi Hasan" width="20" height="20" class="h-5 w-5 rounded-full object-cover border border-[var(--color-border)]" />
-        <span class="text-[13.5px] font-semibold" style="color: var(--color-primary-text);">${isBn ? "মেহেদীর অ্যাসিস্ট্যান্ট" : "Mehedi's Assistant"}</span>
+        <span class="text-[13.5px] font-semibold" style="color: var(--color-primary-text);">Mehedi's Assistant</span>
       `;
 
       const body = document.createElement("div");
@@ -330,7 +303,7 @@ const suggestedPrompts = isBn
     header.className = "mb-2 flex items-center gap-2";
     header.innerHTML = `
       <img src="/profile/mh.webp" alt="Mehedi Hasan" width="20" height="20" class="h-5 w-5 rounded-full object-cover border border-[var(--color-border)]" />
-      <span class="text-xs font-semibold" style="color: var(--color-primary-text);">${isBn ? "মেহেদীর অ্যাসিস্ট্যান্ট" : "Mehedi's Assistant"}</span>
+      <span class="text-xs font-semibold" style="color: var(--color-primary-text);">Mehedi's Assistant</span>
     `;
 
     const body = document.createElement("div");
@@ -349,16 +322,14 @@ const suggestedPrompts = isBn
         body: JSON.stringify({
           message: query,
           history: conversationHistory.slice(-4),
-          locale: isBn ? "bn" : "en",
+          locale: "en",
         }),
       });
 
       if (typingIndicator) typingIndicator.classList.add("hidden");
 
       if (!response.ok) {
-        let errMessage = isBn
-          ? "দুঃখিত, সংযোগে একটি সমস্যা হয়েছে। দয়া করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা সরাসরি hello@mehedi-hasan.me ঠিকানায় যোগাযোগ করুন।"
-          : "Sorry, I ran into an error connecting to the service. Please try again shortly or contact Mehedi directly at hello@mehedi-hasan.me.";
+        let errMessage = "Sorry, I ran into an error connecting to the service. Please try again shortly or contact Mehedi directly at hello@mehedi-hasan.me.";
         try {
           const errData = await response.json();
           if (errData.error) errMessage = errData.error;
@@ -437,16 +408,14 @@ const suggestedPrompts = isBn
     } catch (err) {
       console.error("Ask request failed:", err);
       if (typingIndicator) typingIndicator.classList.add("hidden");
-      const fallbackText = isBn
-        ? "সংযোগ স্থাপন করতে সমস্যা হচ্ছে। আপনি সরাসরি hello@mehedi-hasan.me ঠিকানায় ইমেইল করতে পারেন অথবা একটি কল বুক করতে পারেন।"
-        : "I had trouble connecting. You can email Mehedi directly at hello@mehedi-hasan.me or schedule a call.";
+      const fallbackText = "I had trouble connecting. You can email Mehedi directly at hello@mehedi-hasan.me or schedule a call.";
       body.textContent = fallbackText;
       if (!appended && thread) {
         thread.appendChild(wrapper);
       }
       const bookingAction = createActionButtons([
-        { type: "booking", label: isBn ? "কল শিডিউল করুন" : "Schedule a Call", url: "https://cal.com/TheMehediHQ/15min" },
-        { type: "email", label: isBn ? "ইমেইল পাঠান" : "Email Directly", url: "mailto:hello@mehedi-hasan.me" },
+        { type: "booking", label: "Schedule a Call", url: "https://cal.com/TheMehediHQ/15min" },
+        { type: "email", label: "Email Directly", url: "mailto:hello@mehedi-hasan.me" },
       ]);
       if (bookingAction) wrapper.appendChild(bookingAction);
 

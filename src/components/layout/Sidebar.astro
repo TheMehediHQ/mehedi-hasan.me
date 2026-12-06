@@ -3,33 +3,26 @@ import { Icon } from "astro-icon/components";
 import { personalInfo } from "../../data/personalInfo";
 import { socials } from "../../data/socials";
 import ThemeToggle from "../ThemeToggle.astro";
-import LanguageSwitcher from "../LanguageSwitcher.astro";
 import { useTranslations } from "../../i18n/ui";
 
-const currentLocale = Astro.currentLocale ?? "en";
-const isBn = currentLocale === "bn";
-const t = useTranslations(currentLocale);
+const t = useTranslations();
 
 const pathname = Astro.url.pathname;
-const isHome = pathname === "/" || pathname === "/bn" || pathname === "/bn/";
+const isHome = pathname === "/";
 const BrandTag = isHome ? "h1" : "p";
-const homePrefix = isBn ? "/bn" : "";
 
 const sectionNavItems = [
   { id: "about", label: t("nav.about"), icon: "lucide:user" },
   { id: "experience", label: t("nav.experience"), icon: "lucide:briefcase" },
   { id: "projects", label: t("nav.projects"), icon: "lucide:folder-git-2" },
-  { id: "skills", label: t("nav.skills"), icon: "lucide:cpu" },
-  { id: "education", label: t("nav.education"), icon: "lucide:graduation-cap" },
   { id: "contact", label: t("nav.contact"), icon: "lucide:mail" },
 ];
 
 const routeLinks = [
-  { label: t("nav.ask"), path: isBn ? "/bn/ask" : "/ask", icon: "lucide:sparkles" },
-  { label: t("nav.blog"), path: isBn ? "/bn/blog" : "/blog", icon: "lucide:book-open" },
-  { label: t("nav.certificates"), path: isBn ? "/bn/certificates" : "/certificates", icon: "lucide:award" },
-  { label: t("nav.quotes"), path: isBn ? "/bn/quotes" : "/quotes", icon: "lucide:quote" },
-  { label: t("nav.media"), path: isBn ? "/bn/media" : "/media", icon: "lucide:image" },
+  { label: t("nav.ask"), path: "/ask", icon: "lucide:sparkles", isNew: true },
+  { label: t("nav.certificates"), path: "/certificates", icon: "lucide:award" },
+  { label: t("nav.quotes"), path: "/quotes", icon: "lucide:quote" },
+  { label: t("nav.media"), path: "/media", icon: "lucide:image" },
 ];
 
 const isRouteActive = (path: string) =>
@@ -56,7 +49,7 @@ const isRouteActive = (path: string) =>
         </button>
 
         <a
-          href={isBn ? "/bn" : "/"}
+          href="/"
           class="text-base font-semibold tracking-tight transition-opacity hover:opacity-75"
           style="color: var(--color-primary-text);"
         >
@@ -65,7 +58,6 @@ const isRouteActive = (path: string) =>
       </div>
 
       <div class="flex items-center gap-2">
-        <LanguageSwitcher />
         <ThemeToggle />
       </div>
     </div>
@@ -88,7 +80,7 @@ const isRouteActive = (path: string) =>
       <!-- Drawer Header -->
       <div class="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-3.5">
         <a
-          href={isBn ? "/bn" : "/"}
+          href="/"
           data-mobile-nav-link
           class="flex items-center gap-2.5 min-w-0"
         >
@@ -101,7 +93,7 @@ const isRouteActive = (path: string) =>
           />
           <div class="min-w-0">
             <p class="truncate text-sm font-semibold leading-tight" style="color: var(--color-primary-text);">
-              {isBn ? "মেহেদী হাসান" : personalInfo.name}
+              {personalInfo.name}
             </p>
             <p class="truncate text-xs" style="color: var(--color-muted-text);">
               @themehedihq
@@ -127,7 +119,7 @@ const isRouteActive = (path: string) =>
             !isHome && (
               <li>
                 <a
-                  href={isBn ? "/bn" : "/"}
+                  href="/"
                   data-mobile-nav-link
                   class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-hover)]"
                   style="color: var(--color-primary-text);"
@@ -142,7 +134,7 @@ const isRouteActive = (path: string) =>
             sectionNavItems.map((item) => (
               <li>
                 <a
-                  href={isHome ? `#${item.id}` : `${homePrefix}/#${item.id}`}
+                  href={isHome ? `#${item.id}` : `/#${item.id}`}
                   data-mobile-nav-link
                   class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-hover)]"
                   style="color: var(--color-secondary-text);"
@@ -161,7 +153,7 @@ const isRouteActive = (path: string) =>
           class="px-3 pb-1.5 text-xs font-semibold uppercase tracking-wider"
           style="color: var(--color-muted-text);"
         >
-          {isBn ? "পাতা" : "Pages"}
+          Pages
         </p>
 
         <ul class="space-y-0.5">
@@ -192,6 +184,31 @@ const isRouteActive = (path: string) =>
                       style={active ? "color: var(--color-accent);" : "color: var(--color-muted-text);"}
                     />
                     <span>{route.label}</span>
+                    {route.isNew && (
+                      <span
+                        aria-hidden="true"
+                        class="ml-1.5 inline-flex items-center gap-1 text-[var(--color-muted-text)]"
+                      >
+                        <svg viewBox="0 0 34 16" fill="none" class="h-3.5 w-7 -translate-y-0.5">
+                          <path
+                            d="M 31 9.5 C 23 2.5, 12 2.5, 4 8.5"
+                            stroke="currentColor"
+                            stroke-width="1.35"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            d="M 5 4.2 L 3.5 9 L 8.5 8.8"
+                            stroke="currentColor"
+                            stroke-width="1.35"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="-translate-y-0.5 -rotate-6 text-[11.5px] font-medium tracking-wide">
+                          New
+                        </span>
+                      </span>
+                    )}
                   </a>
                 </li>
               );
@@ -208,7 +225,7 @@ const isRouteActive = (path: string) =>
             >
               <span class="flex items-center gap-3">
                 <Icon name="lucide:file-text" class="h-4 w-4 shrink-0" />
-                <span>{isBn ? "জীবনবৃত্তান্ত" : "Resume"}</span>
+                <span>Resume</span>
               </span>
               <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" />
             </a>
@@ -264,8 +281,8 @@ const isRouteActive = (path: string) =>
         class="text-[30px] sm:text-[34px] font-semibold tracking-tight leading-tight"
         style="color: var(--color-primary-text);"
       >
-        <a href={isBn ? "/bn" : "/"}>
-          {isBn ? "মেহেদী হাসান" : personalInfo.name}
+        <a href="/">
+          {personalInfo.name}
         </a>
       </BrandTag>
 
@@ -273,18 +290,14 @@ const isRouteActive = (path: string) =>
         class="mt-1.5 text-base font-medium"
         style="color: var(--color-primary-text);"
       >
-        {isBn ? "ফরোয়ার্ড ডিপ্লয়েড ইঞ্জিনিয়ার" : personalInfo.title}
+        {personalInfo.title}
       </h2>
 
       <p
         class="mt-2.5 text-[15px] leading-relaxed"
         style="color: var(--color-secondary-text);"
       >
-        {
-          isBn
-            ? "বাস্তব ব্যবসায়িক সমস্যাকে প্রোডাকশন-রেডি সফটওয়্যারে রূপান্তর করি।"
-            : "Turning real-world business problems into shipped production systems."
-        }
+        Turning real-world business problems into shipped production systems.
       </p>
     </div>
 
@@ -295,7 +308,7 @@ const isRouteActive = (path: string) =>
           sectionNavItems.map((item, idx) => (
             <li>
               <a
-                href={isHome ? `#${item.id}` : `${homePrefix}/#${item.id}`}
+                href={isHome ? `#${item.id}` : `/#${item.id}`}
                 data-nav-section={isHome ? item.id : undefined}
                 data-active={isHome && idx === 0 ? "true" : "false"}
                 class="sidebar-nav-link group flex items-center py-1"
@@ -328,6 +341,35 @@ const isRouteActive = (path: string) =>
                   <span class="nav-text text-[14.5px] font-medium tracking-wide">
                     {route.label}
                   </span>
+                  {route.isNew && (
+                    <span
+                      aria-hidden="true"
+                      class="ml-2 inline-flex items-center gap-1 text-[var(--color-muted-text)] transition-colors group-hover:text-[var(--color-accent)]"
+                    >
+                      <svg
+                        viewBox="0 0 34 16"
+                        fill="none"
+                        class="h-3.5 w-7 -translate-y-0.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                      >
+                        <path
+                          d="M 31 9.5 C 23 2.5, 12 2.5, 4 8.5"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M 5 4.2 L 3.5 9 L 8.5 8.8"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span class="-translate-y-0.5 -rotate-6 text-[11.5px] font-medium tracking-wide">
+                        New
+                      </span>
+                    </span>
+                  )}
                 </a>
               </li>
             );
@@ -377,24 +419,21 @@ const isRouteActive = (path: string) =>
         rel="noopener noreferrer"
         class="group inline-flex items-center gap-1 text-[14.5px] font-medium text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)]"
       >
-        <span>{isBn ? "জীবনবৃত্তান্ত" : "Resume"}</span>
+        <span>Resume</span>
         <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
     </div>
 
     <div class="hidden lg:flex items-center justify-between border-t border-[var(--color-border)] pt-3.5">
-      <LanguageSwitcher />
-      <div class="flex items-center gap-1.5">
-        <a
-          href="/rss.xml"
-          class="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--nav-active-bg)] hover:text-[var(--color-primary-text)]"
-          aria-label="RSS feed"
-          title="RSS"
-        >
-          <Icon name="lucide:rss" class="h-3.5 w-3.5" />
-        </a>
-        <ThemeToggle />
-      </div>
+      <a
+        href="/rss.xml"
+        class="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--nav-active-bg)] hover:text-[var(--color-primary-text)]"
+        aria-label="RSS feed"
+        title="RSS"
+      >
+        <Icon name="lucide:rss" class="h-3.5 w-3.5" />
+      </a>
+      <ThemeToggle />
     </div>
   </div>
 </header>

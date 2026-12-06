@@ -5,8 +5,7 @@ import Button from "@/components/ui/Button.astro";
 import { socials } from "@/data/socials";
 import { useTranslations } from "@/i18n/ui";
 
-const currentLocale = Astro.currentLocale ?? "en";
-const t = useTranslations(currentLocale);
+const t = useTranslations();
 ---
 
 <div style="background-color: var(--color-background);">

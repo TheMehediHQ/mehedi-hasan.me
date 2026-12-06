@@ -1,21 +1,9 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import ScrollLayout from "../components/layout/ScrollLayout.astro";
+export const prerender = false;
 
-const currentLocale = Astro.currentLocale ?? "en";
-const isBn = currentLocale === "bn";
+import HomePage from "../components/HomePage.astro";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
 ---
 
-<!doctype html>
-<html lang={currentLocale}>
-<head>
-  <BaseHead
-    title={isBn ? "মেহেদী হাসান — সফটওয়্যার ইঞ্জিনিয়ার" : "Mehedi Hasan — Software Engineer"}
-    description={isBn ? "মেহেদী হাসান — বাংলাদেশ ভিত্তিক একজন ফুল-স্ট্যাক সফটওয়্যার ইঞ্জিনিয়ার। স্কেলেবল SaaS প্ল্যাটফর্ম, ব্যাকএন্ড আর্কিটেকচার এবং আধুনিক ওয়েব প্রযুক্তিতে দক্ষ।" : "Mehedi Hasan is a Full-Stack Software Engineer from Bangladesh specializing in scalable SaaS platforms, event-driven backends, and modern web development with Next.js, TypeScript, Node.js, and Golang."}
-  />
-</head>
-
-  <body>
-    <ScrollLayout />
-  </body>
-</html>
+<HomePage />

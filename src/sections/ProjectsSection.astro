@@ -1,15 +1,12 @@
 ---
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import ProjectCard from "@/components/ui/ProjectCard.astro";
-import { projects, projectsBn } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { useTranslations } from "@/i18n/ui";
 
-const currentLocale = Astro.currentLocale ?? "en";
-const isBn = currentLocale === "bn";
-const t = useTranslations(currentLocale);
-const currentProjects = isBn ? projectsBn : projects;
-const professionalCount = currentProjects.filter((p) => p.type === "professional").length;
-const openSourceCount = currentProjects.filter((p) => p.type === "personal").length;
+const t = useTranslations();
+const professionalCount = projects.filter((p) => p.type === "professional").length;
+const openSourceCount = projects.filter((p) => p.type === "personal").length;
 ---
 
 <div>
@@ -19,7 +16,7 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
     id="projects-filter-group"
     class="mb-6 flex flex-wrap items-center gap-2"
     role="group"
-    aria-label={isBn ? "প্রজেক্ট ক্যাটাগরি ফিল্টার" : "Filter projects by category"}
+    aria-label="Filter projects by category"
   >
     <button
       type="button"
@@ -27,7 +24,7 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
       aria-pressed="true"
       class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3.5 py-1 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer"
     >
-      {isBn ? `সব (${currentProjects.length})` : `All (${currentProjects.length})`}
+      All ({projects.length})
     </button>
     <button
       type="button"
@@ -35,7 +32,7 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
       aria-pressed="false"
       class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3.5 py-1 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer"
     >
-      {isBn ? `কমার্শিয়াল (${professionalCount})` : `Commercial (${professionalCount})`}
+      Commercial ({professionalCount})
     </button>
     <button
       type="button"
@@ -43,13 +40,13 @@ const openSourceCount = currentProjects.filter((p) => p.type === "personal").len
       aria-pressed="false"
       class="projects-filter-btn rounded-full border border-[var(--color-border)] px-3.5 py-1 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer"
     >
-      {isBn ? `সাইড প্রজেক্ট (${openSourceCount})` : `Side Projects (${openSourceCount})`}
+      Side Projects ({openSourceCount})
     </button>
   </div>
 
   <ul id="projects-list" class="flex flex-col gap-8">
     {
-      currentProjects.map((project, index) => (
+      projects.map((project, index) => (
         <li data-project-type={project.type}>
           <ProjectCard project={project} index={index} />
         </li>

@@ -7,8 +7,6 @@ interface Props {
 }
 
 const { compact = false } = Astro.props;
-const currentLocale = Astro.currentLocale ?? "en";
-const isBn = currentLocale === "bn";
 ---
 
 <footer
@@ -29,11 +27,10 @@ const isBn = currentLocale === "bn";
   <!-- Last Visitor -->
   <div
     id="last-visitor"
-    data-locale={currentLocale}
     class="hidden text-[13.5px] truncate items-center gap-1"
     style="color: var(--color-muted-text);"
   >
-    <span>{isBn ? "সর্বশেষ ভিজিটর" : "Last visitor"}</span>
+    <span>Last visitor</span>
     <span class="inline-flex items-center gap-1">
       <Icon name="lucide:map-pin" class="h-3 w-3 shrink-0" aria-hidden="true" />
       <span id="last-visitor-text"></span>
@@ -51,21 +48,21 @@ const isBn = currentLocale === "bn";
 
   let intervalId: ReturnType<typeof setInterval> | null = null;
 
-  function relativeTime(iso: string, isBn: boolean) {
+  function relativeTime(iso: string) {
     const diff = Math.floor(
       (Date.now() - new Date(iso).getTime()) / 1000,
     );
 
-    if (diff < 60) return isBn ? "এইমাত্র" : "just now";
+    if (diff < 60) return "just now";
 
     const minutes = Math.floor(diff / 60);
-    if (minutes < 60) return isBn ? `${minutes} মি. আগে` : `${minutes} min ago`;
+    if (minutes < 60) return `${minutes} min ago`;
 
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) return isBn ? `${hours} ঘ. আগে` : `${hours}h ago`;
+    if (hours < 24) return `${hours}h ago`;
 
     const days = Math.floor(hours / 24);
-    return isBn ? `${days} দিন আগে` : `${days}d ago`;
+    return `${days}d ago`;
   }
 
   async function loadVisitor() {
@@ -73,8 +70,6 @@ const isBn = currentLocale === "bn";
     const textEl = document.getElementById("last-visitor-text");
 
     if (!containerEl || !textEl) return;
-
-    const isBn = containerEl.dataset.locale === "bn";
 
     try {
       const response = await fetch("/api/visitor", {
@@ -91,7 +86,7 @@ const isBn = currentLocale === "bn";
       const visitor = data.visitor;
 
       const render = () => {
-        textEl.textContent = `${visitor.city}, ${visitor.country} · ${relativeTime(visitor.visitedAt, isBn)}`;
+        textEl.textContent = `${visitor.city}, ${visitor.country} · ${relativeTime(visitor.visitedAt)}`;
       };
 
       render();

@@ -4,13 +4,11 @@ import BaseHead from "../components/BaseHead.astro";
 import { Icon } from "astro-icon/components";
 import { useTranslations } from "@/i18n/ui";
 
-const currentLocale = Astro.currentLocale ?? "en";
-const t = useTranslations(currentLocale);
-const isBn = currentLocale === "bn";
+const t = useTranslations();
 ---
 
 <!doctype html>
-<html lang={currentLocale}>
+<html lang="en">
   <head>
     <BaseHead
       title={t("404.title")}
@@ -26,7 +24,7 @@ const isBn = currentLocale === "bn";
     <!-- Index -->
     <div>
       <a
-        href={isBn ? "/bn" : "/"}
+        href="/"
         class="group inline-flex items-center gap-1.5 text-[15px] font-medium transition-opacity hover:opacity-75"
         style="color: var(--color-accent);"
       >
@@ -44,7 +42,7 @@ const isBn = currentLocale === "bn";
         class="text-[20px] font-semibold tracking-tight mb-6"
         style="color: var(--color-primary-text);"
       >
-        {isBn ? "৪০৪ — " : "404 — "}{t("404.notFound")}
+        404 — {t("404.notFound")}
       </h1>
 
       <p
@@ -53,7 +51,7 @@ const isBn = currentLocale === "bn";
       >
         {t("404.message")}
         <a
-          href={isBn ? "/bn#contact" : "/#contact"}
+          href="/#contact"
           class="group inline-flex items-center gap-1 mx-1 font-medium transition-opacity duration-200 hover:opacity-70"
           style="color: var(--color-primary-text);"
         >
@@ -63,7 +61,7 @@ const isBn = currentLocale === "bn";
             class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
         </a>
-        {isBn ? "করতে পারেন।" : "if you need help finding something."}
+        if you need help finding something.
       </p>
     </div>
   </div>

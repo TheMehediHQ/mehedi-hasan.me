@@ -10,21 +10,15 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://mehedi-hasan.me",
 
-  i18n: {
-    defaultLocale: "en",
-    locales: ["en", "bn"],
-    routing: {
-      prefixDefaultLocale: false,
-      fallbackType: "rewrite",
-    },
-    fallback: {
-      bn: "en",
-    },
-  },
-
   redirects: {
     "/inspiration": "/quotes",
-    "/bn/inspiration": "/bn/quotes",
+    "/bn": "/",
+    "/bn/ask": "/ask",
+    "/bn/blog": "/blog",
+    "/bn/certificates": "/certificates",
+    "/bn/quotes": "/quotes",
+    "/bn/media": "/media",
+    "/bn/inspiration": "/quotes",
   },
 
   alias: {

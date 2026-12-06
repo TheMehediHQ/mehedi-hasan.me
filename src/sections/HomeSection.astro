@@ -5,9 +5,7 @@ import { socials } from "../data/socials";
 import SectionTitle from "../components/ui/SectionTitle.astro";
 import { useTranslations } from "../i18n/ui";
 
-const currentLocale = Astro.currentLocale ?? "en";
-const isBn = currentLocale === "bn";
-const t = useTranslations(currentLocale);
+const t = useTranslations();
 ---
 
 <div data-home-section>
@@ -16,19 +14,11 @@ const t = useTranslations(currentLocale);
   <!-- Professional Introduction -->
   <div class="space-y-4 text-[18px] leading-[1.72]" style="color: var(--color-secondary-text);">
     <p>
-      {
-        isBn
-          ? "আমি একজন সফটওয়্যার ইঞ্জিনিয়ার; TypeScript, React, Next.js, Node.js, NestJS এবং PostgreSQL দিয়ে ফুল-স্ট্যাক অ্যাপ্লিকেশন, স্কেলেবল ব্যাকএন্ড এবং প্রোডাকশন-রেডি এপিআই ইন্টিগ্রেশন তৈরি করি।"
-          : "I’m a Software Engineer building full-stack applications, scalable backends, and production-ready API integrations with TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL."
-      }
+      I’m a Software Engineer building full-stack applications, scalable backends, and production-ready API integrations with TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL.
     </p>
 
     <p>
-      {
-        isBn
-          ? "Forward Deployed Engineering (FDE) ও SaaS প্রোডাক্টে মনোযোগ রেখে আমি ব্যবসায়িক চাহিদা ও প্রযুক্তিগত বাস্তবায়নের মাঝে সেতুবন্ধন তৈরি করি—কাস্টমারের সাথে সরাসরি সমন্বয়ের মাধ্যমে ক্লিন আর্কিটেকচার, কাস্টম ইন্টিগ্রেশন এবং রিলায়েবল প্রোডাকশন সিস্টেম ডেলিভারি দেই।"
-          : "Focused on Forward Deployed Engineering (FDE) and SaaS products, I bridge business requirements and technical execution—delivering clean architecture, custom integrations, and reliable production systems through close customer collaboration."
-      }
+      Focused on Forward Deployed Engineering (FDE) and SaaS products, I bridge business requirements and technical execution—delivering clean architecture, custom integrations, and reliable production systems through close customer collaboration.
     </p>
   </div>
 
@@ -38,10 +28,10 @@ const t = useTranslations(currentLocale);
       id="hero-copy-email-btn"
       type="button"
       data-email="hello@mehedi-hasan.me"
-      data-copied-label={isBn ? "কপি হয়েছে!" : "Copied!"}
+      data-copied-label="Copied!"
       data-default-label="hello@mehedi-hasan.me"
-      title={isBn ? "ইমেইল কপি করুন" : "Copy email address"}
-      aria-label={isBn ? "ইমেইল hello@mehedi-hasan.me কপি করুন" : "Copy email address hello@mehedi-hasan.me"}
+      title="Copy email address"
+      aria-label="Copy email address hello@mehedi-hasan.me"
       class="group inline-flex items-center gap-1.5 text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)] cursor-pointer"
     >
       <Icon id="hero-email-mail-icon" name="lucide:mail" class="h-3.5 w-3.5 opacity-75 transition-opacity group-hover:opacity-100" />
@@ -70,12 +60,12 @@ const t = useTranslations(currentLocale);
       rel="noopener noreferrer"
       class="group hidden lg:inline-flex items-center gap-1 font-semibold text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)]"
     >
-      <span>{isBn ? "জীবনবৃত্তান্ত" : "Resume"}</span>
+      <span>Resume</span>
       <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
 
     <a
-      href={isBn ? "/bn/ask" : "/ask"}
+      href="/ask"
       class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3.5 py-1 text-[13.5px] font-medium text-[var(--color-primary-text)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-hover)]"
     >
       <Icon name="lucide:sparkles" class="h-3 w-3" style="color: var(--color-accent);" />

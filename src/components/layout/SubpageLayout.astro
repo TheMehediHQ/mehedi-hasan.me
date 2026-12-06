@@ -2,6 +2,11 @@
 import Sidebar from "./Sidebar.astro";
 import MobileFooter from "./MobileFooter.astro";
 import ScrollProgress from "../ui/ScrollProgress.astro";
+interface Props {
+  hideFooter?: boolean;
+}
+
+const { hideFooter = false } = Astro.props;
 ---
 
 <ScrollProgress />
@@ -18,13 +23,15 @@ import ScrollProgress from "../ui/ScrollProgress.astro";
 
       <!-- Right Content Column (~680px) -->
       <main id="content" class="min-w-0 pt-4 lg:flex lg:min-h-screen lg:w-full lg:max-w-[680px] lg:flex-col lg:py-10 xl:py-14">
-        <div class="flex-1">
+        <div class:list={["flex-1", hideFooter && "flex flex-col"]}>
           <slot />
         </div>
 
-        <div class="mt-16 pt-3.5 border-t border-[var(--color-border)]">
-          <MobileFooter compact />
-        </div>
+        {!hideFooter && (
+          <div class="mt-16 pt-3.5 border-t border-[var(--color-border)]">
+            <MobileFooter compact />
+          </div>
+        )}
       </main>
     </div>
   </div>

@@ -2,19 +2,32 @@
 import { Icon } from "astro-icon/components";
 import BaseHead from "../components/BaseHead.astro";
 import SubpageLayout from "../components/layout/SubpageLayout.astro";
-import PageHeader from "../components/ui/PageHeader.astro";
 import { personalInfo } from "../data/personalInfo";
 import { useTranslations } from "../i18n/ui";
 
 const t = useTranslations();
 
-const suggestedPrompts = [
-  "What does Mehedi do?",
-  "What's his tech stack?",
-  "Show me his projects",
-  "Where has he worked?",
-  "Is he available for hire?",
-  "Can I book a call?",
+const starterCards = [
+  {
+    icon: "lucide:briefcase",
+    title: "FDE Experience",
+    prompt: "What did Mehedi build as a Forward Deployed Engineer at NexVibe?",
+  },
+  {
+    icon: "lucide:layers",
+    title: "Core Tech Stack",
+    prompt: "What's Mehedi's core frontend, backend, and database stack?",
+  },
+  {
+    icon: "lucide:folder-git-2",
+    title: "Production Projects",
+    prompt: "Walk me through AYVoice, XGari, Meghpeon, and Kashly.",
+  },
+  {
+    icon: "lucide:calendar",
+    title: "Availability & Contact",
+    prompt: "Is Mehedi open to roles right now and how can I book a call?",
+  },
 ];
 ---
 
@@ -22,104 +35,152 @@ const suggestedPrompts = [
 <html lang="en">
   <head>
     <BaseHead
-      title="Ask Me — Mehedi Hasan"
-      description="Ask anything about Mehedi Hasan's engineering experience, projects, tech stack, or availability."
+      title="AI Version of Mehedi — Mehedi Hasan"
+      description="Talk to the AI version of Mehedi Hasan about engineering experience, projects, tech stack, and availability."
     />
   </head>
 
   <body>
-    <SubpageLayout>
-      <div id="ask-page" class="flex flex-col">
-        <PageHeader
-          title="Ask Me"
-          subtitle="Ask anything about my engineering experience, tech stack, projects, or availability."
-        >
+    <SubpageLayout hideFooter>
+      <div
+        id="ask-page"
+        class="flex flex-1 flex-col min-h-[calc(100dvh-7rem)] lg:h-[calc(100dvh-6.5rem)] lg:max-h-[820px]"
+      >
+        <!-- Minimal AI Top Bar (Model Pill + New Chat) -->
+        <header class="flex items-center justify-between gap-3 pb-3">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5">
+            <img
+              src={personalInfo.avatar}
+              alt={personalInfo.name}
+              width="18"
+              height="18"
+              class="h-[18px] w-[18px] rounded-full object-cover"
+            />
+            <span class="text-[13.5px] font-semibold" style="color: var(--color-primary-text);">
+              AI version of Mehedi
+            </span>
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          </div>
+
           <button
-            slot="actions"
             id="ask-clear-btn"
             type="button"
-            class="hidden shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)] hover:border-[var(--color-hover-border)] cursor-pointer"
-            aria-label="Reset conversation"
+            class="hidden shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--color-secondary-text)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-primary-text)] cursor-pointer"
+            aria-label="New chat"
           >
-            <Icon name="lucide:rotate-ccw" class="h-3.5 w-3.5" />
-            <span>Reset</span>
+            <Icon name="lucide:square-pen" class="h-3.5 w-3.5" />
+            <span>New chat</span>
           </button>
-        </PageHeader>
+        </header>
 
-        <!-- Transparent Minimal Input (matches blog search & contact inputs) -->
-        <form id="ask-form" class="mb-6">
+        <!-- Scrollable Active Conversation Thread -->
+        <div
+          id="ask-messages-area"
+          class="hidden flex-1 overflow-y-auto py-4 pr-1 space-y-6"
+        >
+          <div id="ask-thread" class="space-y-6" aria-live="polite"></div>
+
+          <!-- Typing Indicator -->
           <div
-            class="flex items-center gap-2.5 h-11 rounded-xl border border-[var(--color-border)] px-3.5 transition-colors focus-within:border-[var(--color-primary-text)]"
-            style="background-color: transparent;"
+            id="ask-typing"
+            class="hidden flex items-center gap-2.5 text-xs"
+            style="color: var(--color-muted-text);"
           >
-            <Icon
-              name="lucide:sparkles"
-              size={15}
-              class="shrink-0 pointer-events-none"
-              style="color: var(--color-muted-text);"
-            />
-            <input
-              id="ask-input"
-              type="text"
-              name="query"
-              maxlength="500"
-              autocomplete="off"
-              autofocus
-              placeholder={t("chatbot.placeholder")}
-              class="w-full min-w-0 bg-transparent text-[17px] placeholder:text-[var(--color-muted-text)] focus:outline-none"
-              style="color: var(--color-primary-text);"
-            />
-            <button
-              id="ask-send-btn"
-              type="submit"
-              disabled
-              aria-label="Send question"
-              class="flex h-9 w-9 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer hover:bg-[var(--color-hover)]"
-              style="color: var(--color-accent);"
-            >
-              <Icon name="lucide:arrow-up" class="h-4 w-4" />
-            </button>
+            <div class="h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]">
+              <img src={personalInfo.avatar} alt={personalInfo.name} width="24" height="24" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:150ms]"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:300ms]"></span>
+              <span class="ml-1 font-medium">{t("chatbot.thinking")}</span>
+            </div>
           </div>
-          <p class="mt-2 text-[13.5px]" style="color: var(--color-muted-text);">
-            {t("chatbot.groundedNote")}
-          </p>
-        </form>
+        </div>
 
-        <!-- Suggested Prompts (matches blog/quotes pill style) -->
-        <div id="ask-suggestions">
-          <div class="flex flex-wrap gap-2">
+        <!-- Composer Wrapper: centered like Gemini/ChatGPT on load, docked to bottom when chatting -->
+        <div
+          id="ask-composer"
+          class="my-auto flex w-full flex-col items-center py-4"
+        >
+          <!-- Welcome Greeting (hidden once first message is sent) -->
+          <div id="ask-welcome" class="mb-6 w-full text-center">
+            <h1
+              class="text-[26px] sm:text-[32px] font-semibold tracking-tight leading-tight"
+              style="color: var(--color-primary-text);"
+            >
+              What would you like to know?
+            </h1>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--color-muted-text);">
+              Ask about Mehedi’s FDE work, production systems, tech stack, or hiring availability.
+            </p>
+          </div>
+
+          <!-- Rounded AI Prompt Box (Gemini / ChatGPT style) -->
+          <form id="ask-form" class="w-full">
+            <div
+              class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 pt-3.5 pb-3 shadow-sm transition-colors focus-within:border-[var(--color-accent)]"
+            >
+              <textarea
+                id="ask-input"
+                name="query"
+                rows="2"
+                maxlength="500"
+                autocomplete="off"
+                autofocus
+                placeholder="Ask the AI version of Mehedi anything..."
+                class="w-full resize-none bg-transparent text-[16px] leading-relaxed placeholder:text-[var(--color-muted-text)] focus:outline-none max-h-40 overflow-y-auto"
+                style="color: var(--color-primary-text);"
+              ></textarea>
+
+              <div class="mt-2 flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 text-[12px]" style="color: var(--color-muted-text);">
+                  <Icon name="lucide:sparkles" class="h-3 w-3 shrink-0" style="color: var(--color-accent);" />
+                  <span>Grounded in Mehedi’s portfolio</span>
+                </span>
+
+                <button
+                  id="ask-send-btn"
+                  type="submit"
+                  disabled
+                  aria-label="Send message"
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-white transition-all hover:bg-[var(--color-accent-hover)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  <Icon name="lucide:arrow-up" class="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Starter Prompt Cards (2x2 Gemini/ChatGPT Grid) -->
+          <div id="ask-suggestions" class="mt-4 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {
-              suggestedPrompts.map((prompt) => (
+              starterCards.map((card) => (
                 <button
                   type="button"
-                  data-ask-prompt={prompt}
-                  class="filter-pill rounded-full px-3.5 py-2 sm:py-1.5 text-[13.5px] font-medium transition-colors cursor-pointer"
+                  data-ask-prompt={card.prompt}
+                  class="group flex items-start gap-3 rounded-xl border border-[var(--color-border)] bg-transparent p-3 text-left transition-all hover:border-[var(--color-hover-border)] hover:bg-[var(--color-surface)] cursor-pointer"
                 >
-                  {prompt}
+                  <Icon
+                    name={card.icon}
+                    class="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-muted-text)] transition-colors group-hover:text-[var(--color-accent)]"
+                  />
+                  <div class="min-w-0">
+                    <p class="text-[13.5px] font-semibold" style="color: var(--color-primary-text);">
+                      {card.title}
+                    </p>
+                    <p class="mt-0.5 text-[13px] leading-snug line-clamp-2" style="color: var(--color-muted-text);">
+                      {card.prompt}
+                    </p>
+                  </div>
                 </button>
               ))
             }
           </div>
-        </div>
 
-        <!-- Flat Editorial Conversation Thread -->
-        <div id="ask-thread" class="hidden mt-2 space-y-6" aria-live="polite"></div>
-
-        <!-- Typing Indicator -->
-        <div
-          id="ask-typing"
-          class="hidden mt-6 flex items-center gap-2.5 text-xs"
-          style="color: var(--color-muted-text);"
-        >
-          <div class="h-5 w-5 shrink-0 overflow-hidden rounded-full border border-[var(--color-border)]">
-            <img src={personalInfo.avatar} alt={personalInfo.name} width="20" height="20" class="h-full w-full object-cover" />
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:150ms]"></span>
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:300ms]"></span>
-            <span class="ml-1 font-medium">{t("chatbot.thinking")}</span>
-          </div>
+          <p id="ask-disclaimer" class="hidden mt-2 text-center text-[12px]" style="color: var(--color-muted-text);">
+            Grounded in Mehedi’s portfolio · Press Enter to send
+          </p>
         </div>
       </div>
     </SubpageLayout>
@@ -141,12 +202,31 @@ const suggestedPrompts = [
 
   const STORAGE_KEY = "portfolio_chat_session_v1";
 
+  const form = document.getElementById("ask-form") as HTMLFormElement | null;
+  const input = document.getElementById("ask-input") as HTMLTextAreaElement | null;
+  const sendBtn = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
+  const clearBtn = document.getElementById("ask-clear-btn") as HTMLButtonElement | null;
+  const messagesArea = document.getElementById("ask-messages-area");
+  const composer = document.getElementById("ask-composer");
+  const welcome = document.getElementById("ask-welcome");
   const suggestions = document.getElementById("ask-suggestions");
+  const disclaimer = document.getElementById("ask-disclaimer");
   const thread = document.getElementById("ask-thread");
   const typingIndicator = document.getElementById("ask-typing");
 
   let isGenerating = false;
   let conversationHistory: ChatMessage[] = [];
+
+  function autoResizeInput() {
+    if (!input) return;
+    input.style.height = "auto";
+    input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
+  }
+
+  function scrollThreadToBottom() {
+    if (!messagesArea) return;
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+  }
 
   function formatMarkdown(text: string): string {
     const escaped = text
@@ -174,8 +254,8 @@ const suggestedPrompts = [
       a.rel = "noopener noreferrer";
       a.className =
         act.type === "booking"
-          ? "inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--color-accent)] px-3.5 py-1 text-[13.5px] font-medium text-[var(--color-button-primary-text)] transition-colors hover:bg-[var(--color-accent-hover)]"
-          : "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-transparent px-3.5 py-1 text-[13.5px] font-medium text-[var(--color-primary-text)] transition-colors hover:bg-[var(--color-hover)] hover:border-[var(--color-accent)]";
+          ? "inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--color-accent)] px-3.5 py-1 text-[13px] font-medium text-[var(--color-button-primary-text)] transition-colors hover:bg-[var(--color-accent-hover)]"
+          : "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-transparent px-3.5 py-1 text-[13px] font-medium text-[var(--color-primary-text)] transition-colors hover:bg-[var(--color-surface)] hover:border-[var(--color-accent)]";
 
       a.textContent = act.label;
       container.appendChild(a);
@@ -186,16 +266,42 @@ const suggestedPrompts = [
 
   function updateEmptyUi() {
     const hasMessages = conversationHistory.length > 0;
+
+    if (messagesArea) {
+      messagesArea.classList.toggle("hidden", !hasMessages);
+    }
+    if (welcome) {
+      welcome.classList.toggle("hidden", hasMessages);
+    }
     if (suggestions) {
       suggestions.classList.toggle("hidden", hasMessages);
     }
-    if (thread) {
-      thread.classList.toggle("hidden", !hasMessages);
+    if (disclaimer) {
+      disclaimer.classList.toggle("hidden", !hasMessages);
+    }
+    if (composer) {
+      composer.className = hasMessages
+        ? "mt-auto pt-3 w-full flex flex-col items-center"
+        : "my-auto flex w-full flex-col items-center py-4";
+    }
+    if (input) {
+      input.rows = hasMessages ? 1 : 2;
+      autoResizeInput();
     }
     if (clearBtn) {
       clearBtn.classList.toggle("hidden", !hasMessages);
       clearBtn.classList.toggle("inline-flex", hasMessages);
     }
+  }
+
+  function buildAssistantHeader(): HTMLDivElement {
+    const header = document.createElement("div");
+    header.className = "mb-2 flex items-center gap-2";
+    header.innerHTML = `
+      <img src="/profile/mh.webp" alt="Mehedi Hasan" width="24" height="24" class="h-6 w-6 rounded-full object-cover border border-[var(--color-border)]" />
+      <span class="text-[13.5px] font-semibold" style="color: var(--color-primary-text);">AI version of Mehedi</span>
+    `;
+    return header;
   }
 
   function appendMessageNode(msg: ChatMessage) {
@@ -204,41 +310,26 @@ const suggestedPrompts = [
     const wrapper = document.createElement("div");
 
     if (msg.role === "user") {
-      wrapper.className = "ask-msg-user border-l-2 pl-3.5 py-0.5";
-      wrapper.style.borderColor = "var(--color-accent)";
-
-      const label = document.createElement("p");
-      label.className = "text-[13.5px] font-semibold uppercase tracking-wider mb-0.5";
-      label.style.color = "var(--color-muted-text)";
-      label.textContent = "You";
-
-      const text = document.createElement("p");
-      text.className = "text-[18px] font-medium leading-[1.68]";
-      text.style.color = "var(--color-primary-text)";
-      text.textContent = msg.content;
-
-      wrapper.appendChild(label);
-      wrapper.appendChild(text);
+      wrapper.className = "flex justify-end";
+      const bubble = document.createElement("div");
+      bubble.className =
+        "max-w-[85%] rounded-2xl rounded-br-sm border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-[16px] leading-[1.6]";
+      bubble.style.color = "var(--color-primary-text)";
+      bubble.textContent = msg.content;
+      wrapper.appendChild(bubble);
     } else {
-      wrapper.className = "ask-msg-assistant !mt-3 pb-6 border-b border-[var(--color-border)] last:border-b-0 last:pb-0";
-
-      const header = document.createElement("div");
-      header.className = "mb-2 flex items-center gap-2";
-      header.innerHTML = `
-        <img src="/profile/mh.webp" alt="Mehedi Hasan" width="20" height="20" class="h-5 w-5 rounded-full object-cover border border-[var(--color-border)]" />
-        <span class="text-[13.5px] font-semibold" style="color: var(--color-primary-text);">Mehedi's Assistant</span>
-      `;
-
+      wrapper.className = "ask-msg-assistant";
       const body = document.createElement("div");
-      body.className = "text-[18px] leading-[1.72]";
+      body.className = "pl-8 text-[16px] leading-[1.72]";
       body.style.color = "var(--color-secondary-text)";
       body.innerHTML = formatMarkdown(msg.content);
 
-      wrapper.appendChild(header);
+      wrapper.appendChild(buildAssistantHeader());
       wrapper.appendChild(body);
 
       const actionButtons = createActionButtons(msg.actions);
       if (actionButtons) {
+        actionButtons.classList.add("pl-8");
         wrapper.appendChild(actionButtons);
       }
     }
@@ -251,6 +342,7 @@ const suggestedPrompts = [
     thread.innerHTML = "";
     conversationHistory.forEach(appendMessageNode);
     updateEmptyUi();
+    scrollThreadToBottom();
   }
 
   function saveHistory() {
@@ -280,16 +372,21 @@ const suggestedPrompts = [
     const query = text.trim();
     if (!query || isGenerating) return;
 
-    if (input) input.value = "";
+    if (input) {
+      input.value = "";
+      autoResizeInput();
+    }
     if (sendBtn) sendBtn.disabled = true;
 
     const userMessage: ChatMessage = { role: "user", content: query };
     conversationHistory.push(userMessage);
     appendMessageNode(userMessage);
     updateEmptyUi();
+    scrollThreadToBottom();
     saveHistory();
 
     if (typingIndicator) typingIndicator.classList.remove("hidden");
+    scrollThreadToBottom();
     isGenerating = true;
 
     let botMessageText = "";
@@ -297,20 +394,13 @@ const suggestedPrompts = [
     const botMessageObj: ChatMessage = { role: "assistant", content: "", actions: [] };
 
     const wrapper = document.createElement("div");
-    wrapper.className = "ask-msg-assistant !mt-3 pb-6 border-b border-[var(--color-border)] last:border-b-0 last:pb-0";
-
-    const header = document.createElement("div");
-    header.className = "mb-2 flex items-center gap-2";
-    header.innerHTML = `
-      <img src="/profile/mh.webp" alt="Mehedi Hasan" width="20" height="20" class="h-5 w-5 rounded-full object-cover border border-[var(--color-border)]" />
-      <span class="text-xs font-semibold" style="color: var(--color-primary-text);">Mehedi's Assistant</span>
-    `;
+    wrapper.className = "ask-msg-assistant";
 
     const body = document.createElement("div");
-    body.className = "text-base leading-[1.7]";
+    body.className = "pl-8 text-[16px] leading-[1.72]";
     body.style.color = "var(--color-secondary-text)";
 
-    wrapper.appendChild(header);
+    wrapper.appendChild(buildAssistantHeader());
     wrapper.appendChild(body);
 
     let appended = false;
@@ -329,7 +419,8 @@ const suggestedPrompts = [
       if (typingIndicator) typingIndicator.classList.add("hidden");
 
       if (!response.ok) {
-        let errMessage = "Sorry, I ran into an error connecting to the service. Please try again shortly or contact Mehedi directly at hello@mehedi-hasan.me.";
+        let errMessage =
+          "Sorry, I ran into an error connecting to the service. Please try again shortly or contact Mehedi directly at hello@mehedi-hasan.me.";
         try {
           const errData = await response.json();
           if (errData.error) errMessage = errData.error;
@@ -344,6 +435,7 @@ const suggestedPrompts = [
         botMessageObj.content = errMessage;
         conversationHistory.push(botMessageObj);
         saveHistory();
+        scrollThreadToBottom();
         return;
       }
 
@@ -376,6 +468,7 @@ const suggestedPrompts = [
               if (parsed.token) {
                 botMessageText += parsed.token;
                 body.innerHTML = formatMarkdown(botMessageText);
+                scrollThreadToBottom();
               }
               if (parsed.done && parsed.actions) {
                 botActions = parsed.actions;
@@ -398,6 +491,7 @@ const suggestedPrompts = [
 
       const actionButtons = createActionButtons(botActions);
       if (actionButtons) {
+        actionButtons.classList.add("pl-8");
         wrapper.appendChild(actionButtons);
       }
 
@@ -405,10 +499,12 @@ const suggestedPrompts = [
       botMessageObj.actions = botActions;
       conversationHistory.push(botMessageObj);
       saveHistory();
+      scrollThreadToBottom();
     } catch (err) {
       console.error("Ask request failed:", err);
       if (typingIndicator) typingIndicator.classList.add("hidden");
-      const fallbackText = "I had trouble connecting. You can email Mehedi directly at hello@mehedi-hasan.me or schedule a call.";
+      const fallbackText =
+        "I had trouble connecting. You can email Mehedi directly at hello@mehedi-hasan.me or schedule a call.";
       body.textContent = fallbackText;
       if (!appended && thread) {
         thread.appendChild(wrapper);
@@ -417,11 +513,15 @@ const suggestedPrompts = [
         { type: "booking", label: "Schedule a Call", url: "https://cal.com/TheMehediHQ/15min" },
         { type: "email", label: "Email Directly", url: "mailto:hello@mehedi-hasan.me" },
       ]);
-      if (bookingAction) wrapper.appendChild(bookingAction);
+      if (bookingAction) {
+        bookingAction.classList.add("pl-8");
+        wrapper.appendChild(bookingAction);
+      }
 
       botMessageObj.content = fallbackText;
       conversationHistory.push(botMessageObj);
       saveHistory();
+      scrollThreadToBottom();
     } finally {
       isGenerating = false;
       if (input) {
@@ -439,8 +539,18 @@ const suggestedPrompts = [
   });
 
   input?.addEventListener("input", () => {
+    autoResizeInput();
     if (sendBtn) {
       sendBtn.disabled = !input.value.trim() || isGenerating;
+    }
+  });
+
+  input?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (input.value.trim() && !isGenerating) {
+        sendMessage(input.value);
+      }
     }
   });
 

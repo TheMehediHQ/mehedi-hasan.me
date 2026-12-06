@@ -32,7 +32,7 @@ export const experiences: Experience[] = [
     companyUrl: "https://quantummethod.org",
     period: "January 2015 - Present",
     description:
-      "11+ years supporting blood donation drives, student mentoring, and community outreach.",
+      "11+ years supporting community outreach, student mentoring, and blood donation drives (7-time blood donor).",
     technologies: ["Leadership", "Mentoring", "Community Outreach"],
     type: "volunteer",
   }

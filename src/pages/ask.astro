@@ -46,17 +46,20 @@ const starterCards = [
         id="ask-page"
         class="flex flex-1 flex-col min-h-[calc(100dvh-7rem)] lg:h-[calc(100dvh-6.5rem)] lg:max-h-[820px]"
       >
-        <!-- Minimal AI Top Bar (Model Pill + New Chat) -->
-        <header class="flex items-center justify-between gap-3 pb-3">
-          <div class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5">
+        <!-- Minimal Editorial AI Top Bar -->
+        <header class="relative z-20 flex items-center justify-between gap-3 pb-2">
+          <div class="inline-flex items-center gap-2">
             <img
               src={personalInfo.avatar}
               alt={personalInfo.name}
-              width="18"
-              height="18"
-              class="h-[18px] w-[18px] rounded-full object-cover"
+              width="20"
+              height="20"
+              class="h-5 w-5 rounded-full border border-[var(--color-border)] object-cover"
             />
-            <span class="text-[13.5px] font-semibold" style="color: var(--color-primary-text);">
+            <span
+              class="text-[15px] font-semibold tracking-tight"
+              style="color: var(--color-primary-text);"
+            >
               AI version of Mehedi
             </span>
             <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
@@ -65,35 +68,40 @@ const starterCards = [
           <button
             id="ask-clear-btn"
             type="button"
-            class="hidden shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--color-secondary-text)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-primary-text)] cursor-pointer"
+            class="group hidden shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)] cursor-pointer"
             aria-label="New chat"
           >
-            <Icon name="lucide:square-pen" class="h-3.5 w-3.5" />
+            <Icon name="lucide:square-pen" class="h-3.5 w-3.5 shrink-0" />
             <span>New chat</span>
           </button>
         </header>
 
-        <!-- Scrollable Active Conversation Thread -->
-        <div
-          id="ask-messages-area"
-          class="hidden flex-1 overflow-y-auto py-4 pr-1 space-y-6"
-        >
-          <div id="ask-thread" class="space-y-6" aria-live="polite"></div>
+        <!-- Scrollable Active Conversation Wrapper with Progressive Blur + Opacity Fade -->
+        <div id="ask-messages-wrap" class="hidden relative flex-1 min-h-0 overflow-hidden">
+          <div class="ask-fade-top pointer-events-none absolute inset-x-0 top-0 z-10 h-12 opacity-0 transition-opacity duration-200" aria-hidden="true"></div>
+          <div class="ask-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10" aria-hidden="true"></div>
 
-          <!-- Typing Indicator -->
           <div
-            id="ask-typing"
-            class="hidden flex items-center gap-2.5 text-xs"
-            style="color: var(--color-muted-text);"
+            id="ask-messages-area"
+            class="h-full overflow-y-auto scrollbar-none pt-5 pb-8 space-y-6"
           >
-            <div class="h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]">
-              <img src={personalInfo.avatar} alt={personalInfo.name} width="24" height="24" class="h-full w-full object-cover" />
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:150ms]"></span>
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:300ms]"></span>
-              <span class="ml-1 font-medium">{t("chatbot.thinking")}</span>
+            <div id="ask-thread" class="space-y-6" aria-live="polite"></div>
+
+            <!-- Typing Indicator -->
+            <div
+              id="ask-typing"
+              class="hidden flex items-center gap-2.5 text-xs"
+              style="color: var(--color-muted-text);"
+            >
+              <div class="h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]">
+                <img src={personalInfo.avatar} alt={personalInfo.name} width="24" height="24" class="h-full w-full object-cover" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:150ms]"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse [animation-delay:300ms]"></span>
+                <span class="ml-1 font-medium">{t("chatbot.thinking")}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -111,7 +119,7 @@ const starterCards = [
             >
               What would you like to know?
             </h1>
-            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--color-muted-text);">
+            <p class="mt-2 text-[18px] leading-[1.72]" style="color: var(--color-muted-text);">
               Ask about Mehedi’s FDE work, production systems, tech stack, or hiring availability.
             </p>
           </div>
@@ -129,7 +137,7 @@ const starterCards = [
                 autocomplete="off"
                 autofocus
                 placeholder="Ask the AI version of Mehedi anything..."
-                class="w-full resize-none bg-transparent text-[16px] leading-relaxed placeholder:text-[var(--color-muted-text)] focus:outline-none max-h-40 overflow-y-auto"
+                class="w-full resize-none bg-transparent text-[18px] leading-[1.72] placeholder:text-[var(--color-muted-text)] focus:outline-none max-h-40 overflow-y-auto scrollbar-none"
                 style="color: var(--color-primary-text);"
               ></textarea>
 
@@ -187,6 +195,39 @@ const starterCards = [
   </body>
 </html>
 
+<style>
+  /* Progressive blur + transparent gradient scrims (zero visible box/border seam) */
+  .ask-fade-top {
+    background: linear-gradient(
+      to bottom,
+      var(--color-background) 0%,
+      color-mix(in srgb, var(--color-background) 75%, transparent) 45%,
+      transparent 100%
+    );
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  }
+
+  #ask-messages-wrap[data-scrolled="true"] .ask-fade-top {
+    opacity: 1;
+  }
+
+  .ask-fade-bottom {
+    background: linear-gradient(
+      to top,
+      var(--color-background) 0%,
+      color-mix(in srgb, var(--color-background) 75%, transparent) 45%,
+      transparent 100%
+    );
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+  }
+</style>
+
 <script>
   interface ActionItem {
     type: "booking" | "resume" | "email" | "whatsapp" | "link";
@@ -206,6 +247,7 @@ const starterCards = [
   const input = document.getElementById("ask-input") as HTMLTextAreaElement | null;
   const sendBtn = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
   const clearBtn = document.getElementById("ask-clear-btn") as HTMLButtonElement | null;
+  const messagesWrap = document.getElementById("ask-messages-wrap");
   const messagesArea = document.getElementById("ask-messages-area");
   const composer = document.getElementById("ask-composer");
   const welcome = document.getElementById("ask-welcome");
@@ -223,9 +265,15 @@ const starterCards = [
     input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
   }
 
+  function updateScrollFade() {
+    if (!messagesWrap || !messagesArea) return;
+    messagesWrap.setAttribute("data-scrolled", String(messagesArea.scrollTop > 4));
+  }
+
   function scrollThreadToBottom() {
     if (!messagesArea) return;
     messagesArea.scrollTop = messagesArea.scrollHeight;
+    updateScrollFade();
   }
 
   function formatMarkdown(text: string): string {
@@ -272,8 +320,8 @@ const starterCards = [
   function updateEmptyUi() {
     const hasMessages = conversationHistory.length > 0;
 
-    if (messagesArea) {
-      messagesArea.classList.toggle("hidden", !hasMessages);
+    if (messagesWrap) {
+      messagesWrap.classList.toggle("hidden", !hasMessages);
     }
     if (welcome) {
       welcome.classList.toggle("hidden", hasMessages);
@@ -318,14 +366,14 @@ const starterCards = [
       wrapper.className = "flex justify-end";
       const bubble = document.createElement("div");
       bubble.className =
-        "max-w-[85%] rounded-2xl rounded-br-sm border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-[16px] leading-[1.6]";
+        "max-w-[85%] rounded-2xl rounded-br-sm border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-[18px] leading-[1.72]";
       bubble.style.color = "var(--color-primary-text)";
       bubble.textContent = msg.content;
       wrapper.appendChild(bubble);
     } else {
       wrapper.className = "ask-msg-assistant";
       const body = document.createElement("div");
-      body.className = "pl-8 text-[16px] leading-[1.72]";
+      body.className = "pl-8 text-[18px] leading-[1.72]";
       body.style.color = "var(--color-secondary-text)";
       body.innerHTML = formatMarkdown(msg.content);
 
@@ -402,7 +450,7 @@ const starterCards = [
     wrapper.className = "ask-msg-assistant";
 
     const body = document.createElement("div");
-    body.className = "pl-8 text-[16px] leading-[1.72]";
+    body.className = "pl-8 text-[18px] leading-[1.72]";
     body.style.color = "var(--color-secondary-text)";
 
     wrapper.appendChild(buildAssistantHeader());
@@ -572,6 +620,8 @@ const starterCards = [
     renderAllMessages();
     input?.focus();
   });
+
+  messagesArea?.addEventListener("scroll", updateScrollFade, { passive: true });
 
   loadHistory();
 </script>

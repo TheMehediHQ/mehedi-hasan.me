@@ -28,7 +28,7 @@ export const ui = {
     "section.contact": "Contact Me",
 
     // Contact Section
-    "contact.availability": "Open to full-time remote Software Engineer roles worldwide, as well as on-site roles in Bangladesh. Feel free to get in touch.",
+    "contact.availability": "Open to remote full-time Software Engineer roles worldwide and on-site roles in Bangladesh.",
     "contact.email": "Email",
     "contact.location": "Location",
     "contact.locationValue": "Dhaka, Bangladesh (GMT+6)",

@@ -8,7 +8,7 @@ export const educations: Education[] = [
     location: "Dhaka, Bangladesh",
     period: "B.Sc. (Hons)",
     description:
-      "Studied core physical sciences, advanced mathematics, electronics, and analytical problem-solving methodologies.",
+      "Physics, higher mathematics, electronics, and analytical problem-solving.",
     subjects: ["Physics", "Computer Application & Programming", "Numerical Analysis"],
   },
 ];

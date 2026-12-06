@@ -8,13 +8,12 @@ export const personalInfo = {
   profile: "/profile/mehedi-hasan.webp",
   resume: "/Resume_of_Mehedi_Hasan.pdf",
 
-  bio: "I'm a software engineer from Bangladesh focused on building modern, scalable, and reliable software with React, Next.js, TypeScript, Node.js, and Golang, with a strong focus on high-performance web applications and cloud deployments.",
+  bio: "Software Engineer building full-stack SaaS apps, scalable backends, and production APIs with TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL. Focused on Forward Deployed Engineering (FDE).",
 
   currentFocus: [
-    "Building high-performance and scalable software",
-    "Developing modern web applications with Next.js and TypeScript",
-    "Architecting event-driven backends with Node.js, Hono, and Golang",
-    "Managing cloud infrastructure, Docker, and Linux environments",
-    "Improving backend architecture, APIs, and production stability",
+    "Forward Deployed Engineering (FDE) and close customer collaboration",
+    "Building full-stack SaaS applications with React, Next.js, and TypeScript",
+    "Architecting scalable backends and custom API integrations with Node.js, NestJS, Hono, and PostgreSQL",
+    "Deploying reliable production systems with Docker, AWS, and Linux",
   ],
 };

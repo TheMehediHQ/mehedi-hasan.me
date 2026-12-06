@@ -555,8 +555,8 @@ export function generateLocalPortfolioResponse(
   if (retrieval.detectedIntents.includes("blogs")) {
     return {
       text: isBengali
-        ? `মেহেদী তাঁর পোর্টফোলিও ব্লগে (/bn/blog ও /blog) বাংলা ও ইংরেজি দুই ভাষাতেই Forward Deployed Engineering, প্রোডাকশন আর্কিটেকচার, ES6 ইন্টারভিউ গাইড, নোসিবো এফেক্ট ও বই নিয়ে নিয়মিত লেখেন—পাশাপাশি RSS (/rss.xml) ও ইমেইল নিউজলেটার সাবস্ক্রিপশনও রয়েছে।`
-        : `Mehedi writes bilingual EN/BN MDX articles on /blog covering Forward Deployed Engineering production lessons, ES6 interview guides, psychology (Nocebo Effect), and books—complete with RSS (/rss.xml) and newsletter subscriptions.`,
+        ? `মেহেদী তাঁর পোর্টফোলিও ব্লগে (/bn/blog ও /blog) বাংলা ও ইংরেজি দুই ভাষাতেই GDG Dhaka DevFest 2026, ES6 ইন্টারভিউ গাইড, নোসিবো এফেক্ট, বই ও ব্যক্তিগত উন্নয়ন নিয়ে নিয়মিত লেখেন—পাশাপাশি RSS (/rss.xml) ও ইমেইল নিউজলেটার সাবস্ক্রিপশনও রয়েছে।`
+        : `Mehedi writes bilingual EN/BN MDX articles on /blog covering GDG Dhaka DevFest 2026, ES6 interview guides, psychology (Nocebo Effect), and books—complete with RSS (/rss.xml) and newsletter subscriptions.`,
       actions: [
         { type: "link", label: "Visit Blog", url: isBengali ? "/bn/blog" : "/blog" },
         { type: "link", label: "RSS Feed", url: "/rss.xml" },

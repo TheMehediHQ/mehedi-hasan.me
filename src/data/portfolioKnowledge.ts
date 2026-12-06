@@ -309,8 +309,9 @@ ${certificatesBlock}`,
       "post",
       "posts",
       "writing",
-      "fde",
-      "architecture",
+      "devfest",
+      "gdg",
+      "vibe coding",
       "es6",
       "interview",
       "reading",
@@ -322,7 +323,7 @@ ${certificatesBlock}`,
       "rss",
     ],
     content: `Bilingual EN/BN MDX blog posts hosted on Mehedi's portfolio (/blog and /bn/blog, with RSS at /rss.xml and Buttondown email newsletter subscriptions):
-1. "Lessons from Shipping 3 Production Platforms as a Forward Deployed Engineer" (Tech / Architecture)
+1. "My Experience at GDG Dhaka DevFest 2026: Vibe Coding, AI Workflows & the Future of Search" (Tech / Community)
 2. "ES6 Interview Questions & Answers — Complete Guide" (JavaScript / Tech)
 3. "Nocebo Effect" (Psychology)
 4. "My Journey Through Failure and Meditation" (Personal Growth)

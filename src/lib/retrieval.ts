@@ -466,13 +466,13 @@ export function generateLocalPortfolioResponse(query: string, isBn = false): { t
   // 12. Default bio & overview (e.g. "মেহেদী কী কাজ করেন?", "tell me about him")
   if (isBengali) {
     return {
-      text: "মেহেদী হাসান ঢাকা, বাংলাদেশ ভিত্তিক একজন ফুল-স্ট্যাক সফটওয়্যার ইঞ্জিনিয়ার। তিনি React, Next.js ও TypeScript দিয়ে স্কেলেবল ওয়েব অ্যাপ এবং Node.js, Hono ও Golang দিয়ে ইভেন্ট-ড্রিভেন ব্যাকএন্ড তৈরি করেন। আপনি কি তাঁর প্রজেক্ট, টেক স্ট্যাক বা কর্মঅভিজ্ঞতা সম্পর্কে আরও জানতে চান?",
+      text: "মেহেদী হাসান ঢাকা, বাংলাদেশ ভিত্তিক একজন সফটওয়্যার ইঞ্জিনিয়ার ও Forward Deployed Engineer। তিনি TypeScript, React, Next.js, Node.js, NestJS ও PostgreSQL দিয়ে ফুল-স্ট্যাক অ্যাপ্লিকেশন, স্কেলেবল ব্যাকএন্ড এবং প্রোডাকশন-রেডি এপিআই ইন্টিগ্রেশন তৈরি করেন এবং কাস্টমার কোলাবোরেশনের মাধ্যমে SaaS ও কাস্টম সিস্টেম ডেলিভারি দেন। আপনি কি তাঁর প্রজেক্ট, টেক স্ট্যাক বা কর্মঅভিজ্ঞতা সম্পর্কে আরও জানতে চান?",
       actions: localizeActions(retrieval.suggestedActions),
     };
   }
 
   return {
-    text: "Mehedi is a Full-Stack Software Engineer based in Dhaka, Bangladesh. He builds scalable, high-performance web apps with React, Next.js, and TypeScript, and event-driven backends with Node.js, Hono, and Golang. Want to know more about his projects, skills, or experience?",
+    text: "Mehedi is a Software Engineer and Forward Deployed Engineer based in Dhaka, Bangladesh. He builds full-stack applications, scalable backends, and production-ready API integrations with TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL—bridging business requirements and technical execution for SaaS products. Want to know more about his projects, skills, or experience?",
     actions: retrieval.suggestedActions,
   };
 }

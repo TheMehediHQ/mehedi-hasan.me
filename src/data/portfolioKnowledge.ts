@@ -25,19 +25,18 @@ export const PORTFOLIO_KNOWLEDGE: KnowledgeSection[] = [
     category: "personal",
     title: "About Mehedi Hasan & Summary",
     keywords: [
-      "mehedi", "hasan", "who", "about", "bio", "title", "developer", "engineer", "location", "bangladesh", "dhaka", "intro"
+      "mehedi", "hasan", "who", "about", "bio", "title", "developer", "engineer", "fde", "forward deployed", "nestjs", "location", "bangladesh", "dhaka", "intro"
     ],
-    content: `Mehedi Hasan is a Full-Stack Software Engineer based in Dhaka, Bangladesh.
-He specializes in building modern, scalable, high-performance web applications and reliable, event-driven backend systems.
-Core expertise: React, Next.js, TypeScript, Node.js, Express.js, Golang, PostgreSQL, MongoDB, Prisma ORM, Docker, and AWS.
-Professional Title: "Full-Stack Software Engineer".
-Location: Dhaka, Bangladesh (Timezone: GMT+6 / BST).
+    content: `Mehedi Hasan is a Software Engineer & Forward Deployed Engineer based in Dhaka, Bangladesh.
+He builds full-stack applications, scalable backends, and production-ready API integrations with TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL.
+Focused on Forward Deployed Engineering (FDE) and SaaS products, he bridges business requirements and technical execution—delivering clean architecture, custom integrations, and reliable production systems through close customer collaboration.
+Professional Title: "Forward Deployed Engineer".
+Location: Dhaka, Bangladesh (Timezone: GMT+6).
 Current Focus:
-- Building high-performance, scalable software systems
-- Developing modern web applications with Next.js and TypeScript
-- Architecting event-driven backends with Node.js, Hono, and Golang
-- Managing cloud infrastructure, Docker, and Linux environments
-- Improving backend architecture, APIs, and production stability.`,
+- Forward Deployed Engineering (FDE), SaaS products, and close customer collaboration
+- Building full-stack applications with React, Next.js, and TypeScript
+- Developing scalable backends and API integrations with Node.js, NestJS, Hono, PostgreSQL, and Golang
+- Managing cloud infrastructure, Docker, and Linux environments.`,
     actions: [
       { type: "resume", label: "Read Resume", url: "/Resume_of_Mehedi_Hasan.pdf" },
       { type: "booking", label: "Schedule a Call", url: "https://cal.com/TheMehediHQ/15min" }

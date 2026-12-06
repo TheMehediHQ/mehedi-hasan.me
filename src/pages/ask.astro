@@ -44,36 +44,39 @@ const starterCards = [
     <SubpageLayout hideFooter>
       <div
         id="ask-page"
-        class="flex flex-1 flex-col min-h-[calc(100dvh-7rem)]"
+        class="flex flex-1 flex-col min-w-0"
       >
         <!-- Minimal Editorial AI Header (scrolls naturally with page) -->
         <header class="flex items-center justify-between gap-3 pb-3">
-          <div class="inline-flex items-center gap-2">
+          <div class="inline-flex min-w-0 items-center gap-2">
             <img
               src={personalInfo.avatar}
               alt={personalInfo.name}
               width="20"
               height="20"
-              class="h-5 w-5 rounded-full border border-[var(--color-border)] object-cover"
+              class="h-5 w-5 shrink-0 rounded-full border border-[var(--color-border)] object-cover"
             />
             <span
-              class="text-[15px] font-semibold tracking-tight"
+              class="truncate text-[15px] font-semibold tracking-tight"
               style="color: var(--color-primary-text);"
             >
               AI version of Mehedi
             </span>
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true"></span>
           </div>
 
-          <button
-            id="ask-clear-btn"
-            type="button"
-            class="group hidden shrink-0 items-center gap-1.5 text-sm font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)] cursor-pointer"
-            aria-label="New chat"
+          <a
+            href="https://cal.com/TheMehediHQ/15min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex shrink-0 min-h-[36px] items-center gap-1.5 text-sm font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)]"
           >
-            <Icon name="lucide:square-pen" class="h-3.5 w-3.5 shrink-0" />
-            <span>New chat</span>
-          </button>
+            <span>Book a Call</span>
+            <Icon
+              name="lucide:arrow-up-right"
+              class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
         </header>
 
         <!-- Active Conversation Thread (scrolls naturally with the full page) -->
@@ -104,12 +107,12 @@ const starterCards = [
         <!-- Composer Wrapper: centered like Gemini/ChatGPT on load, docked to bottom when chatting -->
         <div
           id="ask-composer"
-          class="my-auto flex w-full flex-col items-center py-4"
+          class="my-auto flex w-full flex-col items-center py-3 sm:py-4"
         >
           <!-- Welcome Greeting (hidden once first message is sent) -->
-          <div id="ask-welcome" class="mb-6 w-full text-center">
+          <div id="ask-welcome" class="mb-5 sm:mb-6 w-full text-center">
             <h1
-              class="text-[26px] sm:text-[32px] font-semibold tracking-tight leading-tight"
+              class="text-[24px] sm:text-[32px] font-semibold tracking-tight leading-tight"
               style="color: var(--color-primary-text);"
             >
               What would you like to know?
@@ -122,7 +125,7 @@ const starterCards = [
           <!-- Rounded AI Prompt Box (Gemini / ChatGPT style) -->
           <form id="ask-form" class="w-full">
             <div
-              class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 pt-3.5 pb-3 shadow-sm transition-colors focus-within:border-[var(--color-accent)]"
+              class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 sm:px-4 pt-3 sm:pt-3.5 pb-2.5 sm:pb-3 shadow-sm transition-colors focus-within:border-[var(--color-accent)]"
             >
               <textarea
                 id="ask-input"
@@ -137,27 +140,17 @@ const starterCards = [
               ></textarea>
 
               <div class="mt-2 flex items-center justify-between gap-3">
-                <span id="ask-composer-hint" class="inline-flex items-center gap-1.5 text-[12px]" style="color: var(--color-muted-text);">
+                <span class="inline-flex min-w-0 items-center gap-1.5 text-[12px]" style="color: var(--color-muted-text);">
                   <Icon name="lucide:sparkles" class="h-3 w-3 shrink-0" style="color: var(--color-accent);" />
-                  <span>Grounded in Mehedi’s portfolio</span>
+                  <span class="truncate">Grounded in Mehedi’s portfolio</span>
                 </span>
-
-                <button
-                  id="ask-composer-clear-btn"
-                  type="button"
-                  class="hidden items-center gap-1.5 text-[13px] font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)] cursor-pointer"
-                  aria-label="New chat"
-                >
-                  <Icon name="lucide:square-pen" class="h-3.5 w-3.5 shrink-0" />
-                  <span>New chat</span>
-                </button>
 
                 <button
                   id="ask-send-btn"
                   type="submit"
                   disabled
                   aria-label="Send message"
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-white transition-all hover:bg-[var(--color-accent-hover)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                  class="flex h-9 w-9 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-white transition-all hover:bg-[var(--color-accent-hover)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Icon name="lucide:arrow-up" class="h-4 w-4" />
                 </button>
@@ -166,7 +159,7 @@ const starterCards = [
           </form>
 
           <!-- Starter Prompt Cards (2x2 Gemini/ChatGPT Grid) -->
-          <div id="ask-suggestions" class="mt-4 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div id="ask-suggestions" class="mt-3.5 sm:mt-4 w-full grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
             {
               starterCards.map((card) => (
                 <button
@@ -191,9 +184,22 @@ const starterCards = [
             }
           </div>
 
-          <p id="ask-disclaimer" class="hidden mt-2 text-center text-[12px]" style="color: var(--color-muted-text);">
-            Grounded in Mehedi’s portfolio · Press Enter to send
-          </p>
+          <div id="ask-bottom-bar" class="hidden mt-2.5 w-full items-center justify-between gap-3 px-1">
+            <p class="text-[12px]" style="color: var(--color-muted-text);">
+              <span class="hidden sm:inline">Press Enter to send · Shift+Enter for new line</span>
+              <span class="sm:hidden">Tap send to ask</span>
+            </p>
+
+            <button
+              id="ask-composer-clear-btn"
+              type="button"
+              class="inline-flex shrink-0 min-h-[32px] items-center gap-1.5 text-[13.5px] font-semibold text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)] hover:underline underline-offset-4 cursor-pointer"
+              aria-label="New chat"
+            >
+              <Icon name="lucide:square-pen" class="h-3.5 w-3.5 shrink-0" />
+              <span>New chat</span>
+            </button>
+          </div>
         </div>
       </div>
     </SubpageLayout>
@@ -201,6 +207,10 @@ const starterCards = [
 </html>
 
 <style>
+  .ask-msg-assistant {
+    overflow-wrap: anywhere;
+  }
+
   /* Progressive blur + transparent scrim behind sticky bottom composer */
   .ask-sticky-bottom::before {
     content: "";
@@ -239,14 +249,12 @@ const starterCards = [
   const form = document.getElementById("ask-form") as HTMLFormElement | null;
   const input = document.getElementById("ask-input") as HTMLTextAreaElement | null;
   const sendBtn = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
-  const clearBtn = document.getElementById("ask-clear-btn") as HTMLButtonElement | null;
   const composerClearBtn = document.getElementById("ask-composer-clear-btn") as HTMLButtonElement | null;
-  const composerHint = document.getElementById("ask-composer-hint");
+  const bottomBar = document.getElementById("ask-bottom-bar");
   const messagesArea = document.getElementById("ask-messages-area");
   const composer = document.getElementById("ask-composer");
   const welcome = document.getElementById("ask-welcome");
   const suggestions = document.getElementById("ask-suggestions");
-  const disclaimer = document.getElementById("ask-disclaimer");
   const thread = document.getElementById("ask-thread");
   const typingIndicator = document.getElementById("ask-typing");
 
@@ -294,8 +302,8 @@ const starterCards = [
       a.rel = "noopener noreferrer";
       a.className =
         act.type === "booking"
-          ? "inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--color-accent)] px-3.5 py-1 text-[13px] font-medium text-[var(--color-button-primary-text)] transition-colors hover:bg-[var(--color-accent-hover)]"
-          : "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-transparent px-3.5 py-1 text-[13px] font-medium text-[var(--color-primary-text)] transition-colors hover:bg-[var(--color-surface)] hover:border-[var(--color-accent)]";
+          ? "inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-transparent bg-[var(--color-accent)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--color-button-primary-text)] transition-colors hover:bg-[var(--color-accent-hover)]"
+          : "inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-transparent px-3.5 py-1.5 text-[13px] font-medium text-[var(--color-primary-text)] transition-colors hover:bg-[var(--color-surface)] hover:border-[var(--color-accent)]";
 
       a.textContent = act.label;
       container.appendChild(a);
@@ -316,28 +324,18 @@ const starterCards = [
     if (suggestions) {
       suggestions.classList.toggle("hidden", hasMessages);
     }
-    if (disclaimer) {
-      disclaimer.classList.toggle("hidden", !hasMessages);
+    if (bottomBar) {
+      bottomBar.classList.toggle("hidden", !hasMessages);
+      bottomBar.classList.toggle("flex", hasMessages);
     }
     if (composer) {
       composer.className = hasMessages
-        ? "ask-sticky-bottom sticky bottom-0 z-20 mt-auto -mx-2 px-2 pt-8 pb-4 w-[calc(100%+1rem)] flex flex-col items-center"
-        : "my-auto flex w-full flex-col items-center py-4";
+        ? "ask-sticky-bottom sticky bottom-0 z-20 mt-auto -mx-2 px-2 pt-6 sm:pt-8 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-4 flex flex-col items-center"
+        : "my-auto flex w-full flex-col items-center py-3 sm:py-4";
     }
     if (input) {
       input.rows = hasMessages ? 1 : 2;
       autoResizeInput();
-    }
-    if (clearBtn) {
-      clearBtn.classList.toggle("hidden", !hasMessages);
-      clearBtn.classList.toggle("inline-flex", hasMessages);
-    }
-    if (composerClearBtn) {
-      composerClearBtn.classList.toggle("hidden", !hasMessages);
-      composerClearBtn.classList.toggle("inline-flex", hasMessages);
-    }
-    if (composerHint) {
-      composerHint.classList.toggle("hidden", hasMessages);
     }
   }
 
@@ -360,14 +358,14 @@ const starterCards = [
       wrapper.className = "flex justify-end";
       const bubble = document.createElement("div");
       bubble.className =
-        "max-w-[85%] rounded-2xl rounded-br-sm border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-[18px] leading-[1.72]";
+        "max-w-[90%] sm:max-w-[85%] break-words rounded-2xl rounded-br-sm border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 sm:px-4 sm:py-2.5 text-[18px] leading-[1.72]";
       bubble.style.color = "var(--color-primary-text)";
       bubble.textContent = msg.content;
       wrapper.appendChild(bubble);
     } else {
-      wrapper.className = "ask-msg-assistant";
+      wrapper.className = "ask-msg-assistant min-w-0";
       const body = document.createElement("div");
-      body.className = "pl-8 text-[18px] leading-[1.72]";
+      body.className = "pl-0 sm:pl-8 break-words text-[18px] leading-[1.72]";
       body.style.color = "var(--color-secondary-text)";
       body.innerHTML = formatMarkdown(msg.content);
 
@@ -376,7 +374,7 @@ const starterCards = [
 
       const actionButtons = createActionButtons(msg.actions);
       if (actionButtons) {
-        actionButtons.classList.add("pl-8");
+        actionButtons.classList.add("sm:pl-8");
         wrapper.appendChild(actionButtons);
       }
     }
@@ -441,10 +439,10 @@ const starterCards = [
     const botMessageObj: ChatMessage = { role: "assistant", content: "", actions: [] };
 
     const wrapper = document.createElement("div");
-    wrapper.className = "ask-msg-assistant";
+    wrapper.className = "ask-msg-assistant min-w-0";
 
     const body = document.createElement("div");
-    body.className = "pl-8 text-[18px] leading-[1.72]";
+    body.className = "pl-0 sm:pl-8 break-words text-[18px] leading-[1.72]";
     body.style.color = "var(--color-secondary-text)";
 
     wrapper.appendChild(buildAssistantHeader());
@@ -538,7 +536,7 @@ const starterCards = [
 
       const actionButtons = createActionButtons(botActions);
       if (actionButtons) {
-        actionButtons.classList.add("pl-8");
+        actionButtons.classList.add("sm:pl-8");
         wrapper.appendChild(actionButtons);
       }
 
@@ -561,7 +559,7 @@ const starterCards = [
         { type: "email", label: "Email Directly", url: "mailto:hello@mehedi-hasan.me" },
       ]);
       if (bookingAction) {
-        bookingAction.classList.add("pl-8");
+        bookingAction.classList.add("sm:pl-8");
         wrapper.appendChild(bookingAction);
       }
 
@@ -615,7 +613,6 @@ const starterCards = [
     input?.focus();
   }
 
-  clearBtn?.addEventListener("click", handleResetChat);
   composerClearBtn?.addEventListener("click", handleResetChat);
 
   loadHistory();

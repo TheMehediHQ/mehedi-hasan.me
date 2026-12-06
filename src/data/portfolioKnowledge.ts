@@ -309,6 +309,8 @@ ${certificatesBlock}`,
       "post",
       "posts",
       "writing",
+      "fde",
+      "architecture",
       "es6",
       "interview",
       "reading",
@@ -320,11 +322,12 @@ ${certificatesBlock}`,
       "rss",
     ],
     content: `Bilingual EN/BN MDX blog posts hosted on Mehedi's portfolio (/blog and /bn/blog, with RSS at /rss.xml and Buttondown email newsletter subscriptions):
-1. "ES6 Interview Questions & Answers — Complete Guide" (JavaScript / Tech)
-2. "Nocebo Effect" (Psychology)
-3. "My Journey Through Failure and Meditation" (Personal Growth)
-4. "Books That Shaped My Reading Journey" (Reading)
-5. "My 2026 Reading List" (Reading)`,
+1. "Lessons from Shipping 3 Production Platforms as a Forward Deployed Engineer" (Tech / Architecture)
+2. "ES6 Interview Questions & Answers — Complete Guide" (JavaScript / Tech)
+3. "Nocebo Effect" (Psychology)
+4. "My Journey Through Failure and Meditation" (Personal Growth)
+5. "Books That Shaped My Reading Journey" (Reading)
+6. "My 2026 Reading List" (Reading)`,
     actions: [
       { type: "link", label: "Visit Blog", url: "/blog" },
       { type: "link", label: "RSS Feed", url: "/rss.xml" },

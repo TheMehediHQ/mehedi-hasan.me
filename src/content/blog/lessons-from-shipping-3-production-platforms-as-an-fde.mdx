@@ -1,0 +1,65 @@
+---
+title: 'Lessons from Shipping 3 Production Platforms as a Forward Deployed Engineer'
+description: 'Practical architecture lessons from bridging client requirements and production delivery across 4 communication APIs, 5-role RBAC systems, and full-stack SaaS apps.'
+pubDate: '2026-12-06'
+heroImage: '../../assets/fde-production-lessons.webp'
+category: 'Tech'
+tags: ['architecture', 'fde', 'typescript', 'postgresql']
+---
+
+Writing features in a side project and shipping software directly with paying clients are two completely different games.
+
+Working as a **Forward Deployed Engineer**, I collaborated directly with clients to architect and ship **3 production platforms** across telecom, automotive, and e-commerce.
+
+Along the way, the hardest challenges rarely came from syntax or frameworks. They came from ambiguity, third-party API failures, permission boundaries, and operational reliability. Here are the practical engineering lessons that mattered most.
+
+---
+
+## 1. Unifying Multiple External APIs Without Fragile Pipelines (AY Voice)
+
+When building **AY Voice**, a cloud communication platform built with **Next.js, Hono, PostgreSQL, and Docker**, we had to orchestrate **4 production API pipelines** in a single product:
+
+- **Voice calls**
+- **SMS campaigns**
+- **Email delivery**
+- **Payment processing**
+
+### What breaks in real traffic
+Third-party telecom and payment providers rarely fail cleanly. Networks time out, callbacks arrive out of order, and duplicate requests happen whenever users double-click campaign triggers.
+
+### What works reliably
+- **Decouple provider adapters:** Keep voice, SMS, email, and payment integrations behind clean internal service interfaces so swapping or debugging one provider never destabilizes campaign scheduling.
+- **Persist explicit delivery state:** Log every state transition (`queued → sent → delivered / failed`) in PostgreSQL so operators can audit issues directly instead of guessing from raw server logs.
+- **Enforce idempotency boundaries:** Protect outbound triggers and payment confirmations with idempotency checks so retries never create double sends or duplicate charges.
+
+---
+
+## 2. Role-Based Access Control (RBAC) Scales in Complexity Quickly (XGari)
+
+On paper, permissions look straightforward. In a live automotive marketplace like **XGari** (**Next.js, TypeScript, Hono, PostgreSQL, Tailwind CSS**), the workflow required **5 distinct user roles**:
+
+1. **Super Admin** — platform-wide settings and system oversight
+2. **Admin** — operational approvals, listing moderation, and user support
+3. **Garage Mechanics** — vehicle inspection reports and maintenance workflows
+4. **Employee** — internal coordination and inventory operations
+5. **Client** — browsing verified cars, booking consultations, and service tracking
+
+Checking `if (role === "admin")` inside scattered frontend components always breaks as soon as new workflows appear. Access rules belong at the **API route guard and data-ownership query layer** first, while UI visibility serves purely as user experience polish.
+
+---
+
+## 3. Match Domain Complexity to Real Operations (Meghpeon)
+
+While building **Meghpeon** (**Next.js, TypeScript, Node.js, MongoDB, Tailwind CSS**) for curated gifting collections, custom gift box creation, checkout, and order tracking across **2 delivery districts**, it was tempting to over-engineer nationwide multi-warehouse abstractions upfront.
+
+Focusing on dependable cart state, clean custom-bundle pricing logic, and accurate real-time order status across the actual active districts shipped a cleaner product faster without carrying dead complexity.
+
+---
+
+## 4. What Forward Deployed Engineering Actually Demands
+
+Coming from a **B.Sc. in Physics** background, I used to equate strong engineering with clever abstractions. Production delivery taught me something much simpler:
+
+- **Resolve edge cases early:** Ask *"What happens when this step fails or arrives twice?"* before finalizing the database schema.
+- **Own the full vertical slice:** Understanding UI flows, PostgreSQL queries, webhooks, and Docker deployments together removes friction between frontend and backend decisions.
+- **Simplicity is reliability:** Clear, observable system boundaries beat premature over-engineering every single time.

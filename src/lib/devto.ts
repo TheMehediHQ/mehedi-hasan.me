@@ -1,6 +1,16 @@
 export const DEVTO_USERNAME = "themehedihq";
 export const DEVTO_PROFILE_URL = `https://dev.to/${DEVTO_USERNAME}`;
-const DEVTO_API_URL = `https://dev.to/api/articles?username=${DEVTO_USERNAME}&per_page=30`;
+
+/**
+ * Forem/DEV.to Fastly CDN caches static public API query strings for hours.
+ * Rotating `per_page` across 30..101 every 25 minutes spans a 30-hour window
+ * so new posts surface automatically without waiting on stale edge caches.
+ */
+function buildPublicLatestUrl(): string {
+  const bucket25m = Math.floor(Date.now() / (25 * 60 * 1000));
+  const perPage = 30 + (bucket25m % 72);
+  return `https://dev.to/api/articles/latest?username=${DEVTO_USERNAME}&per_page=${perPage}`;
+}
 
 export interface DevToArticle {
   id: number;
@@ -53,13 +63,33 @@ function resolveCategory(tags: string[]): DevToArticle["category"] {
  */
 export async function fetchDevToArticles(): Promise<DevToFetchResult> {
   try {
-    const response = await fetch(DEVTO_API_URL, {
-      headers: {
-        Accept: "application/vnd.forem.api-v1+json",
-        "User-Agent": "mehedi-hasan.me-portfolio",
-      },
+    const devtoApiKey = import.meta.env.DEVTO_API_KEY?.trim();
+    const requestUrl = devtoApiKey
+      ? "https://dev.to/api/articles/me/published?per_page=30"
+      : buildPublicLatestUrl();
+    const headers: Record<string, string> = {
+      Accept: "application/vnd.forem.api-v1+json",
+      "User-Agent": "mehedi-hasan.me-portfolio",
+    };
+    if (devtoApiKey) {
+      headers["api-key"] = devtoApiKey;
+    }
+
+    let response = await fetch(requestUrl, {
+      headers,
       signal: AbortSignal.timeout(5000),
     });
+
+    // Fall back to the public latest endpoint if an optional API key fails
+    if (!response.ok && devtoApiKey) {
+      response = await fetch(buildPublicLatestUrl(), {
+        headers: {
+          Accept: "application/vnd.forem.api-v1+json",
+          "User-Agent": "mehedi-hasan.me-portfolio",
+        },
+        signal: AbortSignal.timeout(5000),
+      });
+    }
 
     if (!response.ok) {
       return { articles: [], error: true };
@@ -80,7 +110,12 @@ export async function fetchDevToArticles(): Promise<DevToFetchResult> {
 
       const tags = Array.isArray(item.tag_list)
         ? item.tag_list.filter((t): t is string => typeof t === "string" && t.trim().length > 0)
-        : [];
+        : typeof item.tag_list === "string"
+          ? item.tag_list
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean)
+          : [];
 
       const coverCandidate =
         typeof item.cover_image === "string" && item.cover_image.trim()
@@ -106,6 +141,8 @@ export async function fetchDevToArticles(): Promise<DevToFetchResult> {
           typeof item.public_reactions_count === "number" ? item.public_reactions_count : 0,
       });
     }
+
+    articles.sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
 
     return { articles, error: false };
   } catch {

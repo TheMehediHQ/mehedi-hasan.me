@@ -3,7 +3,7 @@ export const prerender = false;
 
 import HomePage from "../components/HomePage.astro";
 
-Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
+Astro.response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=300");
 ---
 
 <HomePage />

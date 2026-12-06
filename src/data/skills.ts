@@ -13,6 +13,14 @@ export const skills = [
 
   { name: "Golang / Go", icon: "go.svg", level: 80, category: "Languages" },
 
+  { name: "Python", icon: "python.svg", level: 85, category: "Languages" },
+
+  { name: "LLMs & GenAI", icon: "openai.svg", level: 85, category: "AI & Agents" },
+
+  { name: "AI Agents", icon: "ai-agents.svg", level: 84, category: "AI & Agents" },
+
+  { name: "RAG & Vector DB", icon: "vector-db.svg", level: 82, category: "AI & Agents" },
+
   { name: "PostgreSQL", icon: "postgresql.svg", level: 85, category: "Database" },
 
   { name: "MongoDB", icon: "mongodb.svg", level: 82, category: "Database" },

@@ -85,7 +85,7 @@ export function retrievePortfolioKnowledge(query: string, maxSections = 4): Retr
     detectedIntents.push("projects");
   }
   if (
-    /\b(skill|skills|technology|technologies|tech|stack|frontend|backend|database|databases|devops|tools|languages|react|next|next\.js|nextjs|typescript|javascript|node|node\.js|nestjs|express|prisma|go|golang|hono|astro|tailwind|postgres|postgresql|mongo|mongodb|redis|docker|aws|linux|nginx|git)\b/i.test(normalizedQuery) ||
+    /\b(skill|skills|technology|technologies|tech|stack|frontend|backend|database|databases|devops|tools|languages|react|next|next\.js|nextjs|typescript|javascript|python|node|node\.js|nestjs|express|prisma|go|golang|hono|astro|tailwind|postgres|postgresql|mongo|mongodb|redis|docker|aws|linux|nginx|git|ai|llm|llms|genai|generative|agent|agents|agentic|rag|vector|chatbot)\b/i.test(normalizedQuery) ||
     /(দক্ষতা|প্রযুক্তি|টেক স্ট্যাক|স্ট্যাক|টুলস|ল্যাঙ্গুয়েজ)/.test(query)
   ) {
     detectedIntents.push("skills");
@@ -285,21 +285,26 @@ export function generateLocalPortfolioResponse(
   if (isFitOrPitch) {
     const verifiedTechPatterns: Array<[string, RegExp]> = [
       ["TypeScript", /\btypescript|\bts\b/i],
+      ["Python", /\bpython\b/i],
       ["React / Next.js", /\breact|next\.?js/i],
       ["Node.js", /\bnode(\.js|js)?/i],
       ["NestJS", /\bnestjs|\bnest\.js/i],
       ["Express.js / Hono", /\bexpress|hono/i],
+      ["LLMs & Generative AI", /\bllm|generative ai|\bgenai|\bopenai|\bgemini/i],
+      ["AI Agents & Agentic AI", /\bai agent|agentic/i],
+      ["RAG & Vector Databases", /\brag\b|vector\s*(db|database)/i],
+      ["AI Chatbot Development Workflow", /\bchatbot/i],
       ["PostgreSQL / SQL", /\bpostgres(ql)?|\bsql\b|\bprisma/i],
       ["MongoDB / Redis", /\bmongo(db)?|\bredis/i],
       ["Docker / AWS / Linux / Nginx", /\bdocker|\baws|\blinux|\bnginx/i],
       ["Golang", /\bgolang|\bgo\b/i],
       ["Tailwind CSS / Astro", /\btailwind|\bastro/i],
-      ["Forward Deployed / Customer Engineering", /\bfde\b|forward deployed|customer|client|stakeholder/i],
-      ["API Integrations / Payments / Webhooks / RBAC", /\bapi|integration|webhook|payment|sms|voice|rbac|role/i],
+      ["Forward Deployed Engineering & Business Problem Solving", /\bfde\b|forward deployed|customer|client|stakeholder|business problem/i],
+      ["APIs & System Integrations / Webhooks / RBAC", /\bapi|integration|webhook|payment|sms|voice|rbac|role/i],
     ];
 
     const nonCorePatterns: Array<[string, RegExp]> = [
-      ["Python / Django / Flask", /\bpython|\bdjango|\bflask/i],
+      ["Django / Flask", /\bdjango|\bflask/i],
       ["Java / Spring Boot", /\bjava\b|\bspring\s*boot/i],
       ["C# / .NET", /\bc#|\.net\b/i],
       ["Kubernetes / Terraform", /\bkubernetes|\bk8s|\bterraform/i],
@@ -503,8 +508,8 @@ export function generateLocalPortfolioResponse(
 
     return {
       text: isBengali
-        ? `মেহেদীর টেক স্ট্যাক:\n\n${groupedText}\n• **প্রোডাকশন ফ্রেমওয়ার্ক:** NestJS, Hono, Astro, Tailwind CSS`
-        : `Mehedi's core tech stack:\n\n${groupedText}\n• **Production Frameworks:** NestJS, Hono, Astro, Tailwind CSS`,
+        ? `মেহেদীর টেক স্ট্যাক:\n\n${groupedText}\n• **প্রোডাকশন ও AI সক্ষমতা:** NestJS, Hono, Astro, Tailwind CSS, AI Chatbot Workflow (/ask), API ও System Integrations, Forward Deployed Engineering (FDE)`
+        : `Mehedi's core tech stack:\n\n${groupedText}\n• **Production Frameworks & Capabilities:** NestJS, Hono, Astro, Tailwind CSS, AI Chatbot Workflow (/ask), APIs & System Integrations, Forward Deployed Engineering (FDE)`,
       actions: localizeActions([
         { type: "resume", label: "View Resume (PDF)", url: personalInfo.resume },
       ]),
@@ -580,8 +585,8 @@ export function generateLocalPortfolioResponse(
   // 15. Default grounded overview
   return {
     text: isBengali
-      ? "মেহেদী হাসান ঢাকা, বাংলাদেশ ভিত্তিক একজন Software Engineer ও Forward Deployed Engineer (FDE)। তিনি TypeScript, React, Next.js, Node.js, NestJS, Hono ও PostgreSQL দিয়ে স্কেলেবল SaaS ও কাস্টম এপিআই ইন্টিগ্রেশন তৈরি করেন (যেমন AY Voice, XGari, Meghpeon)। তাঁর প্রজেক্ট, অভিজ্ঞতা বা রোল সম্পর্কে আর কী জানতে চান?"
-      : "Mehedi Hasan is a Software Engineer and Forward Deployed Engineer (FDE) based in Dhaka, Bangladesh. He builds full-stack SaaS apps, scalable backends, and production APIs with TypeScript, React, Next.js, Node.js, NestJS, Hono, and PostgreSQL—shipping products like AY Voice, XGari, and Meghpeon. What would you like to explore next?",
+      ? "মেহেদী হাসান ঢাকা, বাংলাদেশ ভিত্তিক একজন Software Engineer ও Forward Deployed Engineer (FDE)। তিনি TypeScript, Python, React, Next.js, Node.js, PostgreSQL, LLMs, AI Agents ও RAG ব্যবহার করে স্কেলেবল SaaS, AI অ্যাপ্লিকেশন এবং কাস্টম API ইন্টিগ্রেশন তৈরি করেন (যেমন AY Voice, XGari, Meghpeon)। তাঁর প্রজেক্ট, অভিজ্ঞতা বা রোল সম্পর্কে আর কী জানতে চান?"
+      : "Mehedi Hasan is a Software Engineer and Forward Deployed Engineer (FDE) based in Dhaka, Bangladesh. He builds full-stack SaaS apps, practical AI applications, and production APIs with TypeScript, Python, React, Next.js, Node.js, PostgreSQL, LLMs, AI Agents, and RAG—shipping products like AY Voice, XGari, and Meghpeon. What would you like to explore next?",
     actions: localizeActions(retrieval.suggestedActions),
   };
 }

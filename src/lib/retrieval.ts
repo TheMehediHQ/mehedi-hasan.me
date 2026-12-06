@@ -39,6 +39,12 @@ export function retrievePortfolioKnowledge(query: string, maxSections = 4): Retr
   const detectedIntents: string[] = [];
 
   if (
+    /\b(job description|jd|fit|match|qualify|suitable|requirements|responsibilities|recruiter|why\s+(?:to\s+)?hire|30[- ]second|pitch|evaluate)\b/i.test(normalizedQuery) ||
+    query.length >= 140
+  ) {
+    detectedIntents.push("roleFit");
+  }
+  if (
     /\b(call|meeting|schedule|book|calendar|cal\.com|appointment)\b/i.test(normalizedQuery) ||
     /(কল|মিটিং|শিডিউল|বুক|সাক্ষাত|অ্যাপয়েন্টমেন্ট)/.test(query)
   ) {
@@ -278,12 +284,85 @@ export function generateLocalPortfolioResponse(
     });
   };
 
-  // 1. Booking / Call
-  if (retrieval.detectedIntents.includes("booking")) {
+  // 0. Recruiter Pitch & Job Description (JD) Role-Fit Analyzer
+  const isJdPaste = query.length >= 140 || /\b(job description|jd|requirements|responsibilities|qualify)\b/i.test(q);
+  const isFitOrPitch = retrieval.detectedIntents.includes("roleFit");
+
+  if (isFitOrPitch) {
+    const verifiedTechPatterns: Array<[string, RegExp]> = [
+      ["TypeScript", /\btypescript|\bts\b/i],
+      ["React / Next.js", /\breact|next\.?js/i],
+      ["Node.js", /\bnode(\.js|js)?/i],
+      ["NestJS", /\bnestjs|\bnest\.js/i],
+      ["Express.js / Hono", /\bexpress|hono/i],
+      ["PostgreSQL / SQL", /\bpostgres(ql)?|\bsql\b|\bprisma/i],
+      ["MongoDB / Redis", /\bmongo(db)?|\bredis/i],
+      ["Docker / AWS / Linux / Nginx", /\bdocker|\baws|\blinux|\bnginx/i],
+      ["Golang", /\bgolang|\bgo\b/i],
+      ["Tailwind CSS / Astro", /\btailwind|\bastro/i],
+      ["Forward Deployed / Customer Engineering", /\bfde\b|forward deployed|customer|client|stakeholder/i],
+      ["API Integrations / Payments / Webhooks / RBAC", /\bapi|integration|webhook|payment|sms|voice|rbac|role/i],
+    ];
+
+    const nonCorePatterns: Array<[string, RegExp]> = [
+      ["Python / Django / Flask", /\bpython|\bdjango|\bflask/i],
+      ["Java / Spring Boot", /\bjava\b|\bspring\s*boot/i],
+      ["C# / .NET", /\bc#|\.net\b/i],
+      ["Kubernetes / Terraform", /\bkubernetes|\bk8s|\bterraform/i],
+      ["Ruby on Rails", /\bruby|\brails/i],
+      ["Rust", /\brust\b/i],
+      ["GraphQL", /\bgraphql/i],
+      ["React Native / Flutter / Swift / Kotlin", /\breact native|\bflutter|\bswift|\bkotlin/i],
+    ];
+
+    const matched = verifiedTechPatterns.filter(([, re]) => re.test(query)).map(([label]) => label);
+    const missing = nonCorePatterns.filter(([, re]) => re.test(query)).map(([label]) => label);
+
+    if (isJdPaste && (matched.length > 0 || missing.length > 0)) {
+      const matchedLine =
+        matched.length > 0
+          ? `• **Verified Matches:** ${matched.join(", ")}.`
+          : "• **Core Strength Alignment:** Full-stack TypeScript/Node.js/PostgreSQL architecture and direct client-facing Forward Deployed Engineering.";
+      const proofLine =
+        "• **Concrete Proof:** At NexVibe (Forward Deployed Engineer, Jan–Oct 2026), Mehedi shipped 3 production platforms—building 4 third-party API pipelines (call, SMS, email, payment) in AY Voice, a 5-role workflow in XGari, and 2-district order tracking in Meghpeon—after delivering 2 production SaaS/client apps at Apexiums Technologies.";
+      const gapLine =
+        missing.length > 0
+          ? `• **Gaps / Not Listed on Portfolio:** ${missing.join(", ")} are not listed as production experience here (worth confirming directly with Mehedi).`
+          : "• **Readiness:** Available immediately for remote full-time roles worldwide (GMT+6) or on-site in Bangladesh.";
+
+      return {
+        text: isBengali
+          ? `পোস্ট করা জব রিকোয়ারমেন্টের সাথে মেহেদীর প্রোফাইল ম্যাচ বিশ্লেষণ:\n\n${matchedLine}\n${proofLine}\n${gapLine}`
+          : `Here is how Mehedi's verified background maps to this role:\n\n${matchedLine}\n${proofLine}\n${gapLine}`,
+        actions: localizeActions([
+          { type: "booking", label: "Schedule a 15-min Call", url: "https://cal.com/TheMehediHQ/15min" },
+          { type: "resume", label: "View Resume (PDF)", url: personalInfo.resume },
+        ]),
+      };
+    }
+
     return {
       text: isBengali
-        ? "অবশ্যই! আপনি সরাসরি Cal.com থেকে মেহেদীর সাথে ১৫ মিনিটের একটি কল শিডিউল করতে পারেন অথবা hello@mehedi-hasan.me-তে ইমেইল পাঠাতে পারেন।"
-        : "You can book a 15-minute intro call directly on Cal.com, or email Mehedi at hello@mehedi-hasan.me.",
+        ? "৩০-সেকেন্ড রিক্রুটার সামারি: মেহেদী হাসান একজন Software Engineer ও Forward Deployed Engineer (FDE), যিনি TypeScript, React, Next.js, Node.js, NestJS ও PostgreSQL দিয়ে প্রোডাকশন সিস্টেম তৈরি করেন।\n\n• **NexVibe (FDE, Jan–Oct 2026):** ১০ মাসে ৩টি প্রোডাকশন প্ল্যাটফর্ম শিপ করেছেন—AY Voice-এ ৪টি API পাইপলাইন (Call, SMS, Email, Payment), XGari-তে ৫-রোলের RBAC এবং Meghpeon-এ ২ জেলার ই-কমার্স ট্র্যাকিং।\n• **Apexiums Technologies (Intern, Oct–Dec 2025):** ২টি School Management SaaS ও ক্লায়েন্ট অ্যাপে React ও Node.js/PostgreSQL API ডেলিভারি।\n• **Availability:** গ্লোবাল রিমোট (GMT+6) ও বাংলাদেশে অন-সাইট রোলের জন্য উন্মুক্ত।"
+        : "**30-Second Recruiter Summary:** Mehedi Hasan is a Software Engineer & Forward Deployed Engineer (FDE) specializing in TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL.\n\n• **Production Delivery (NexVibe FDE, Jan–Oct 2026):** Shipped 3 live platforms with clients—integrating 4 API pipelines (call, SMS, email, payment) in AY Voice, building a 5-role platform in XGari, and launching 2-district order tracking in Meghpeon.\n• **SaaS Foundation (Apexiums, Oct–Dec 2025):** Built React UIs and Node.js/PostgreSQL REST APIs across 2 production SaaS and client apps.\n• **Availability:** Open to global remote full-time roles (GMT+6 overlap) and on-site roles in Bangladesh.",
+      actions: localizeActions([
+        { type: "booking", label: "Schedule a 15-min Call", url: "https://cal.com/TheMehediHQ/15min" },
+        { type: "resume", label: "View Resume (PDF)", url: personalInfo.resume },
+      ]),
+    };
+  }
+
+  // 1. Booking / Call (with availability confirmation when also asked)
+  if (retrieval.detectedIntents.includes("booking")) {
+    const alsoHiring = retrieval.detectedIntents.includes("hiring");
+    return {
+      text: isBengali
+        ? alsoHiring
+          ? "হ্যাঁ! মেহেদী বর্তমানে গ্লোবাল রিমোট (GMT+6) এবং বাংলাদেশে অন-সাইট Software Engineer / FDE রোলের জন্য উন্মুক্ত। সরাসরি Cal.com থেকে ১৫ মিনিটের কল শিডিউল করতে পারেন অথবা hello@mehedi-hasan.me-তে ইমেইল পাঠাতে পারেন।"
+          : "অবশ্যই! আপনি সরাসরি Cal.com থেকে মেহেদীর সাথে ১৫ মিনিটের একটি কল শিডিউল করতে পারেন অথবা hello@mehedi-hasan.me-তে ইমেইল পাঠাতে পারেন।"
+        : alsoHiring
+          ? "Yes! Mehedi is open to full-time remote Software Engineer / Forward Deployed Engineer (FDE) roles worldwide (GMT+6) and on-site roles in Bangladesh. You can book a 15-minute intro call directly on Cal.com or email hello@mehedi-hasan.me."
+          : "You can book a 15-minute intro call directly on Cal.com, or email Mehedi at hello@mehedi-hasan.me.",
       actions: localizeActions([
         { type: "booking", label: "Schedule a 15-min Call", url: "https://cal.com/TheMehediHQ/15min" },
         { type: "email", label: "Email Directly", url: "mailto:hello@mehedi-hasan.me" },

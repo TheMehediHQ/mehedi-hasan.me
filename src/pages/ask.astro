@@ -10,8 +10,13 @@ const t = useTranslations();
 const starterCards = [
   {
     icon: "lucide:briefcase",
-    title: "FDE Experience",
-    prompt: "What did Mehedi build as a Forward Deployed Engineer at NexVibe?",
+    title: "30s Recruiter Pitch",
+    prompt: "Give me a 30-second summary of why to hire Mehedi for an FDE or Full-Stack role.",
+  },
+  {
+    icon: "lucide:folder-git-2",
+    title: "Production Impact",
+    prompt: "Walk me through AYVoice (4 APIs), XGari (5 roles), and Meghpeon.",
   },
   {
     icon: "lucide:layers",
@@ -19,13 +24,8 @@ const starterCards = [
     prompt: "What's Mehedi's core frontend, backend, and database stack?",
   },
   {
-    icon: "lucide:folder-git-2",
-    title: "Production Projects",
-    prompt: "Walk me through AYVoice, XGari, Meghpeon, and Kashly.",
-  },
-  {
     icon: "lucide:calendar",
-    title: "Availability & Contact",
+    title: "Availability & Book Call",
     prompt: "Is Mehedi open to roles right now and how can I book a call?",
   },
 ];
@@ -121,7 +121,7 @@ const starterCards = [
               What would you like to know?
             </h1>
             <p class="mt-2 text-[18px] leading-[1.72]" style="color: var(--color-muted-text);">
-              Ask about Mehedi’s FDE work, production systems, tech stack, or hiring availability.
+              Ask about Mehedi’s FDE work, stack, or paste a Job Description to check role fit.
             </p>
           </div>
 
@@ -134,10 +134,10 @@ const starterCards = [
                 id="ask-input"
                 name="query"
                 rows="2"
-                maxlength="500"
+                maxlength="4000"
                 autocomplete="off"
                 autofocus
-                placeholder="Ask the AI version of Mehedi anything..."
+                placeholder="Ask about Mehedi or paste a Job Description..."
                 class="w-full resize-none bg-transparent text-[18px] leading-[1.72] placeholder:text-[var(--color-muted-text)] focus:outline-none max-h-40 overflow-y-auto scrollbar-none"
                 style="color: var(--color-primary-text);"
               ></textarea>

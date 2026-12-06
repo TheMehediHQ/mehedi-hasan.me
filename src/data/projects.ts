@@ -5,39 +5,39 @@ export const projects: Project[] = [
     id: "1",
     title: "AY Voice",
     description:
-      "Cloud SMS and bulk voice campaign platform with contact management and telecom APIs.",
+      "Cloud communication platform unifying 4 API integrations for bulk calls, SMS, email, and payments.",
     image: "/projects/ayvoice.webp",
     technologies: ["Next.js", "Hono", "PostgreSQL", "Docker"],
     github: "https://github.com/TheMehediHQ/ayvoice-case-study",
     liveDemo: "https://ayvoice.com",
     details:
-      "Developed a communication platform with campaign management, contact organization, message history, and third-party API integration for bulk SMS and voice call services.",
+      "Built bulk campaign management, contact lists, delivery logs, and 4 production third-party API integrations (voice call, SMS, email, and payment) using Next.js, Hono, and PostgreSQL.",
     type: "professional",
   },
   {
     id: "2",
     title: "XGari",
     description:
-      "Automotive marketplace for verified used cars with inspection reports and service booking.",
+      "Automotive marketplace with 5 user roles (Super Admin, Admin, Garage Mechanics, Employee, Client) for verified cars and service booking.",
     image: "/projects/xgari.webp",
     technologies: ["Next.js", "TypeScript", "Hono", "PostgreSQL", "Tailwind CSS"],
     github: "https://github.com/TheMehediHQ/xgari-case-study",
     liveDemo: "https://xgari.com",
     details:
-      "Built a full-stack automotive platform featuring verified car listings, inspection reports, seller submission workflows, consultation booking, and vehicle maintenance services.",
+      "Built a full-stack automotive platform with 5-tier role-based access (Super Admin, Admin, Garage Mechanics, Employee, Client), verified car listings, inspection reports, and maintenance booking.",
     type: "professional",
   },
   {
     id: "3",
     title: "Meghpeon",
     description:
-      "E-commerce gifting store with a custom gift builder and 64-district order tracking.",
+      "E-commerce gifting storefront with a custom gift builder, checkout, and order tracking across 2 districts.",
     image: "/projects/meghpeon.webp",
     technologies: ["Next.js", "TypeScript", "Node.js", "MongoDB", "Tailwind CSS"],
     github: "https://github.com/TheMehediHQ/meghpeon-case-study",
     liveDemo: "https://meghpeon.shop",
     details:
-      "Developed an editorial gifting e-commerce experience featuring curated collections, interactive custom gift box building, cart & checkout flows, and real-time order tracking.",
+      "Developed an editorial gifting e-commerce experience featuring curated collections, interactive custom gift box building, cart & checkout flows, and real-time order tracking across 2 delivery districts.",
     type: "professional",
   },
   {

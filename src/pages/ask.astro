@@ -46,8 +46,8 @@ const starterCards = [
         id="ask-page"
         class="flex flex-1 flex-col min-h-[calc(100dvh-7rem)]"
       >
-        <!-- Minimal Editorial AI Sticky Top Bar with Progressive Blur Fade -->
-        <header id="ask-header" class="ask-sticky-top sticky top-0 z-20 -mx-2 flex items-center justify-between gap-3 px-2 pt-2 pb-6">
+        <!-- Minimal Editorial AI Header (scrolls naturally with page) -->
+        <header class="flex items-center justify-between gap-3 pb-3">
           <div class="inline-flex items-center gap-2">
             <img
               src={personalInfo.avatar}
@@ -137,10 +137,20 @@ const starterCards = [
               ></textarea>
 
               <div class="mt-2 flex items-center justify-between gap-3">
-                <span class="inline-flex items-center gap-1.5 text-[12px]" style="color: var(--color-muted-text);">
+                <span id="ask-composer-hint" class="inline-flex items-center gap-1.5 text-[12px]" style="color: var(--color-muted-text);">
                   <Icon name="lucide:sparkles" class="h-3 w-3 shrink-0" style="color: var(--color-accent);" />
                   <span>Grounded in Mehedi’s portfolio</span>
                 </span>
+
+                <button
+                  id="ask-composer-clear-btn"
+                  type="button"
+                  class="hidden items-center gap-1.5 text-[13px] font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)] cursor-pointer"
+                  aria-label="New chat"
+                >
+                  <Icon name="lucide:square-pen" class="h-3.5 w-3.5 shrink-0" />
+                  <span>New chat</span>
+                </button>
 
                 <button
                   id="ask-send-btn"
@@ -191,31 +201,7 @@ const starterCards = [
 </html>
 
 <style>
-  /* Progressive blur + transparent scrim behind sticky top bar and bottom composer */
-  .ask-sticky-top::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      var(--color-background) 42%,
-      color-mix(in srgb, var(--color-background) 78%, transparent) 72%,
-      transparent 100%
-    );
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .ask-sticky-top[data-scrolled="true"]::before {
-    opacity: 1;
-  }
-
+  /* Progressive blur + transparent scrim behind sticky bottom composer */
   .ask-sticky-bottom::before {
     content: "";
     position: absolute;
@@ -254,7 +240,8 @@ const starterCards = [
   const input = document.getElementById("ask-input") as HTMLTextAreaElement | null;
   const sendBtn = document.getElementById("ask-send-btn") as HTMLButtonElement | null;
   const clearBtn = document.getElementById("ask-clear-btn") as HTMLButtonElement | null;
-  const askHeader = document.getElementById("ask-header");
+  const composerClearBtn = document.getElementById("ask-composer-clear-btn") as HTMLButtonElement | null;
+  const composerHint = document.getElementById("ask-composer-hint");
   const messagesArea = document.getElementById("ask-messages-area");
   const composer = document.getElementById("ask-composer");
   const welcome = document.getElementById("ask-welcome");
@@ -272,14 +259,8 @@ const starterCards = [
     input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
   }
 
-  function updateScrollFade() {
-    if (!askHeader) return;
-    askHeader.setAttribute("data-scrolled", String(window.scrollY > 8));
-  }
-
   function scrollThreadToBottom() {
     window.scrollTo({ top: document.documentElement.scrollHeight });
-    updateScrollFade();
   }
 
   function formatMarkdown(text: string): string {
@@ -350,6 +331,13 @@ const starterCards = [
     if (clearBtn) {
       clearBtn.classList.toggle("hidden", !hasMessages);
       clearBtn.classList.toggle("inline-flex", hasMessages);
+    }
+    if (composerClearBtn) {
+      composerClearBtn.classList.toggle("hidden", !hasMessages);
+      composerClearBtn.classList.toggle("inline-flex", hasMessages);
+    }
+    if (composerHint) {
+      composerHint.classList.toggle("hidden", hasMessages);
     }
   }
 
@@ -620,14 +608,15 @@ const starterCards = [
     }
   });
 
-  clearBtn?.addEventListener("click", () => {
+  function handleResetChat() {
     conversationHistory = [];
     sessionStorage.removeItem(STORAGE_KEY);
     renderAllMessages();
     input?.focus();
-  });
+  }
 
-  window.addEventListener("scroll", updateScrollFade, { passive: true });
+  clearBtn?.addEventListener("click", handleResetChat);
+  composerClearBtn?.addEventListener("click", handleResetChat);
 
   loadHistory();
 </script>

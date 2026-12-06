@@ -12,7 +12,7 @@ export const ui = {
     "nav.certificates": "Certificates",
     "nav.quotes": "Quotes",
     "nav.media": "Media",
-    "nav.ask": "Ask Me",
+    "nav.ask": "AI version of me",
     "nav.more": "More",
     "nav.menu": "Menu",
     "nav.close": "Close",
@@ -78,7 +78,7 @@ export const ui = {
     "404.index": "Index",
 
     // Chatbot
-    "chatbot.askMe": "Ask Me",
+    "chatbot.askMe": "AI version of me",
     "chatbot.title": "AI Portfolio Assistant",
     "chatbot.grounded": "Grounded in Mehedi's portfolio",
     "chatbot.welcome": "Hey there! 👋 I'm Mehedi's AI assistant. Ask me anything about his work, skills, projects, or how to get in touch — I'm here to help!",

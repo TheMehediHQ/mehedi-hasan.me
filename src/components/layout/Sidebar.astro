@@ -337,19 +337,19 @@ const isRouteActive = (path: string) =>
                   data-active={active ? "true" : "false"}
                   class="sidebar-nav-link group flex items-center py-1"
                 >
-                  <span class="nav-indicator mr-3 h-px" />
-                  <span class="nav-text text-[14.5px] font-medium tracking-wide">
+                  <span class="nav-indicator mr-3 h-px shrink-0" />
+                  <span class="nav-text whitespace-nowrap text-[14.5px] font-medium tracking-wide">
                     {route.label}
                   </span>
                   {route.isNew && (
                     <span
                       aria-hidden="true"
-                      class="ml-2 inline-flex items-center gap-1 text-[var(--color-muted-text)] transition-colors group-hover:text-[var(--color-accent)]"
+                      class="ml-1.5 inline-flex shrink-0 items-center gap-1 text-[var(--color-muted-text)] transition-colors group-hover:text-[var(--color-accent)]"
                     >
                       <svg
                         viewBox="0 0 34 16"
                         fill="none"
-                        class="h-3.5 w-7 -translate-y-0.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                        class="h-3.5 w-6 -translate-y-0.5 transition-transform duration-200 group-hover:-translate-x-0.5"
                       >
                         <path
                           d="M 31 9.5 C 23 2.5, 12 2.5, 4 8.5"

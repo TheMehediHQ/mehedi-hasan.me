@@ -1,0 +1,93 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import SectionTitle from "@/components/ui/SectionTitle.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
+import { useTranslations } from "@/i18n/ui";
+import { estimateReadingTimeMinutes, getLocalizedBlogPosts } from "@/lib/blog";
+
+const currentLocale = Astro.currentLocale ?? "en";
+const isBn = currentLocale === "bn";
+const t = useTranslations(currentLocale);
+
+const latestPosts = (await getLocalizedBlogPosts(currentLocale)).slice(0, 3);
+const blogIndexHref = isBn ? "/bn/blog" : "/blog";
+---
+
+<div>
+  <SectionTitle title={t("section.writing")} />
+
+  <div class="space-y-8">
+    {latestPosts.map((post) => {
+      const slug = post.id.replace(/^bn\//, "");
+      const postHref = isBn ? `/bn/blog/${slug}/` : `/blog/${slug}/`;
+      const readMinutes = estimateReadingTimeMinutes(post.body);
+
+      return (
+        <a
+          href={postHref}
+          class="portfolio-card group relative grid gap-4 pb-1 transition-colors sm:grid-cols-[132px_1fr] sm:gap-6"
+        >
+          <div class="portfolio-card-surface absolute -inset-x-3 -inset-y-2.5 z-0 hidden rounded-lg lg:block" />
+
+          {post.data.heroImage && (
+            <div class="z-10 sm:mt-1">
+              <div class="aspect-[16/10] w-[132px] overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] transition-colors duration-200 group-hover:border-[var(--color-hover-border)]">
+                <Image
+                  src={post.data.heroImage}
+                  alt={post.data.title}
+                  width={400}
+                  height={250}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+          )}
+
+          <div class:list={["z-10 flex flex-col justify-center", post.data.heroImage ? "" : "sm:col-span-2"]}>
+            <div class="mb-1 flex flex-wrap items-center gap-2 text-[13.5px]" style="color: var(--color-muted-text);">
+              <span class="font-medium uppercase tracking-wide">
+                <FormattedDate date={post.data.pubDate} />
+              </span>
+              <span>
+                · {readMinutes} {t("blog.readTime")}
+              </span>
+            </div>
+
+            <h3
+              class="text-[20px] font-semibold leading-snug text-[var(--color-primary-text)] transition-colors group-hover:text-[var(--color-accent)]"
+            >
+              {post.data.title}
+              <Icon
+                name="lucide:arrow-right"
+                class="ml-1 inline-block h-3.5 w-3.5 translate-y-px transition-transform group-hover:translate-x-0.5"
+              />
+            </h3>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+    <a
+      href={blogIndexHref}
+      class="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--color-primary-text)] transition-colors hover:text-[var(--color-accent)]"
+    >
+      <span>{isBn ? "সব লেখা দেখুন" : "View Full Blog Archive"}</span>
+      <Icon
+        name="lucide:arrow-right"
+        class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
+      />
+    </a>
+
+    <a
+      href="/rss.xml"
+      class="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-secondary-text)] transition-colors hover:text-[var(--color-accent)]"
+    >
+      <Icon name="lucide:rss" class="h-3.5 w-3.5 shrink-0" />
+      <span>RSS Feed</span>
+    </a>
+  </div>
+</div>

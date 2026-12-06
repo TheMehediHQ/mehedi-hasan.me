@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import SubpageLayout from '../../components/layout/SubpageLayout.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
@@ -8,24 +7,13 @@ import FormattedDate from '../../components/FormattedDate.astro';
 import { Icon } from 'astro-icon/components';
 import Newsletter from '../../components/Newsletter.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { getLocalizedBlogPosts } from '../../lib/blog';
 import { useTranslations } from '../../i18n/ui';
 
 const currentLocale = Astro.currentLocale ?? 'en';
 const t = useTranslations(currentLocale);
 
-const allPosts = await getCollection('blog');
-const bnPosts = allPosts.filter((p) => p.id.startsWith('bn/'));
-const enPosts = allPosts.filter((p) => !p.id.startsWith('bn/'));
-
-const posts = (currentLocale === 'bn'
-  ? Array.from(
-      new Set([...bnPosts.map((p) => p.id.replace(/^bn\//, '')), ...enPosts.map((p) => p.id)])
-    ).map((slug) => {
-      const bn = bnPosts.find((p) => p.id === `bn/${slug}`);
-      return bn || enPosts.find((p) => p.id === slug)!;
-    })
-  : enPosts
-).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = await getLocalizedBlogPosts(currentLocale);
 
 const categories = [...new Set(posts.map((p) => p.data.category))];
 

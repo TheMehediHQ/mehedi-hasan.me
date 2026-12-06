@@ -33,6 +33,7 @@ export const ui = {
     "section.skills": "Tech Stack",
     "section.education": "Education",
     "section.github": "Coding Activity",
+    "section.writing": "Writing",
     "section.contact": "Contact Me",
 
     // Contact Section
@@ -137,6 +138,7 @@ export const ui = {
     "section.skills": "টেক স্ট্যাক",
     "section.education": "শিক্ষা",
     "section.github": "কোডিং অ্যাক্টিভিটি",
+    "section.writing": "লেখালেখি",
     "section.contact": "যোগাযোগ",
 
     // Contact Section

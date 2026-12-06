@@ -82,7 +82,7 @@ const starterCards = [
         <!-- Active Conversation Thread (scrolls naturally with the full page) -->
         <div
           id="ask-messages-area"
-          class="hidden flex-1 pt-2 pb-6 space-y-6"
+          class="hidden flex-1 pt-2 pb-44 sm:pb-40 space-y-6"
         >
           <div id="ask-thread" class="space-y-6" aria-live="polite"></div>
 
@@ -104,11 +104,14 @@ const starterCards = [
           </div>
         </div>
 
-        <!-- Composer Wrapper: centered like Gemini/ChatGPT on load, docked to bottom when chatting -->
-        <div
-          id="ask-composer"
-          class="my-auto flex w-full flex-col items-center py-3 sm:py-4"
-        >
+        <!-- Composer Shell: vertically centered when empty, pixel-locked fixed bottom when chatting -->
+        <div id="ask-composer-shell" class="my-auto w-full py-3 sm:py-4">
+          <div id="ask-composer-grid" class="w-full">
+            <div id="ask-composer-spacer" class="hidden" aria-hidden="true"></div>
+            <div
+              id="ask-composer"
+              class="flex w-full flex-col items-center"
+            >
           <!-- Welcome Greeting (hidden once first message is sent) -->
           <div id="ask-welcome" class="mb-5 sm:mb-6 w-full text-center">
             <h1
@@ -200,6 +203,8 @@ const starterCards = [
               <span>New chat</span>
             </button>
           </div>
+            </div>
+          </div>
         </div>
       </div>
     </SubpageLayout>
@@ -211,23 +216,26 @@ const starterCards = [
     overflow-wrap: anywhere;
   }
 
-  /* Progressive blur + transparent scrim behind sticky bottom composer */
-  .ask-sticky-bottom::before {
+  /* Progressive blur + transparent scrim behind fixed bottom composer */
+  .ask-fixed-bottom::before {
     content: "";
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: -8px;
+    right: -8px;
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(
       to top,
-      var(--color-background) 68%,
-      color-mix(in srgb, var(--color-background) 85%, transparent) 85%,
+      var(--color-background) 70%,
+      color-mix(in srgb, var(--color-background) 86%, transparent) 86%,
       transparent 100%
     );
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
-    -webkit-mask-image: linear-gradient(to top, #000 72%, transparent 100%);
-    mask-image: linear-gradient(to top, #000 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, #000 74%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 74%, transparent 100%);
   }
 </style>
 
@@ -252,6 +260,9 @@ const starterCards = [
   const composerClearBtn = document.getElementById("ask-composer-clear-btn") as HTMLButtonElement | null;
   const bottomBar = document.getElementById("ask-bottom-bar");
   const messagesArea = document.getElementById("ask-messages-area");
+  const composerShell = document.getElementById("ask-composer-shell");
+  const composerGrid = document.getElementById("ask-composer-grid");
+  const composerSpacer = document.getElementById("ask-composer-spacer");
   const composer = document.getElementById("ask-composer");
   const welcome = document.getElementById("ask-welcome");
   const suggestions = document.getElementById("ask-suggestions");
@@ -328,10 +339,25 @@ const starterCards = [
       bottomBar.classList.toggle("hidden", !hasMessages);
       bottomBar.classList.toggle("flex", hasMessages);
     }
+    if (composerShell) {
+      composerShell.className = hasMessages
+        ? "fixed inset-x-0 bottom-0 z-30 pointer-events-none"
+        : "my-auto w-full py-3 sm:py-4";
+    }
+    if (composerGrid) {
+      composerGrid.className = hasMessages
+        ? "mx-auto max-w-[1060px] px-5 sm:px-6 md:px-10 lg:flex lg:justify-between lg:gap-12"
+        : "w-full";
+    }
+    if (composerSpacer) {
+      composerSpacer.className = hasMessages
+        ? "hidden lg:block lg:w-[252px] lg:shrink-0"
+        : "hidden";
+    }
     if (composer) {
       composer.className = hasMessages
-        ? "ask-sticky-bottom sticky bottom-0 z-20 mt-auto -mx-2 px-2 pt-6 sm:pt-8 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-4 flex flex-col items-center"
-        : "my-auto flex w-full flex-col items-center py-3 sm:py-4";
+        ? "ask-fixed-bottom relative pointer-events-auto min-w-0 lg:w-full lg:max-w-[680px] pt-8 pb-[max(0.85rem,env(safe-area-inset-bottom))] sm:pb-5 flex flex-col items-center"
+        : "flex w-full flex-col items-center";
     }
     if (input) {
       input.rows = hasMessages ? 1 : 2;

@@ -91,7 +91,7 @@ export function retrievePortfolioKnowledge(query: string, maxSections = 4): Retr
     detectedIntents.push("skills");
   }
   if (
-    /\b(experience|work|worked|career|history|company|companies|intern|internship|nexvibe|apexiums|quantum|forward deployed|fde)\b/i.test(normalizedQuery) ||
+    /\b(experience|work|worked|career|history|company|companies|intern|internship|nexvibe|apexiums|quantum|forward deployed|fde|level\s*1|software engineer)\b/i.test(normalizedQuery) ||
     /(অভিজ্ঞতা|কর্মঅভিজ্ঞতা|কোথায় কাজ|ক্যারিয়ার|কোম্পানি|পদবি|নেক্সভাইব|অ্যাপেক্সিয়ামস)/.test(query)
   ) {
     detectedIntents.push("experience");
@@ -326,8 +326,8 @@ export function generateLocalPortfolioResponse(
           ? `• **Verified Matches:** ${matched.join(", ")}.`
           : "• **Core Strength Alignment:** Full-stack TypeScript/Node.js/PostgreSQL architecture and direct client-facing Forward Deployed Engineering.";
       const proofLine = isBengali
-        ? "• **প্রোডাকশন প্রমাণ:** NexVibe (FDE, Jan–Oct 2026)-এ মেহেদী ৩টি প্রোডাকশন প্ল্যাটফর্ম শিপ করেছেন—AY Voice-এ ৪টি API পাইপলাইন (কল, SMS, ইমেইল, পেমেন্ট), XGari-তে ৫-রোলের ওয়ার্কফ্লো এবং Meghpeon-এ ২ জেলার অর্ডার ট্র্যাকিং; এর আগে Apexiums Technologies-এ ২টি SaaS/ক্লায়েন্ট অ্যাপ তৈরি করেছেন।"
-        : "• **Concrete Proof:** At NexVibe (Forward Deployed Engineer, Jan–Oct 2026), Mehedi shipped 3 production platforms—building 4 third-party API pipelines (call, SMS, email, payment) in AY Voice, a 5-role workflow in XGari, and 2-district order tracking in Meghpeon—after delivering 2 production SaaS/client apps at Apexiums Technologies.";
+        ? "• **প্রোডাকশন প্রমাণ:** NexVibe (Software Engineer – Level 1, Jan–Oct 2026)-এ মেহেদী ৩টি প্রোডাকশন প্ল্যাটফর্ম শিপ করেছেন—AY Voice-এ ৪টি API পাইপলাইন (কল, SMS, ইমেইল, পেমেন্ট), XGari-তে ৫-রোলের ওয়ার্কফ্লো এবং Meghpeon-এ ২ জেলার অর্ডার ট্র্যাকিং; এর আগে Apexiums Technologies-এ ২টি SaaS/ক্লায়েন্ট অ্যাপ তৈরি করেছেন।"
+        : "• **Concrete Proof:** At NexVibe (Software Engineer – Level 1, Jan–Oct 2026), Mehedi shipped 3 production platforms—building 4 third-party API pipelines (call, SMS, email, payment) in AY Voice, a 5-role workflow in XGari, and 2-district order tracking in Meghpeon—after delivering 2 production SaaS/client apps at Apexiums Technologies.";
       const gapLine = isBengali
         ? missing.length > 0
           ? `• **গ্যাপ / পোর্টফোলিওতে উল্লেখ নেই:** ${missing.join(", ")} এই পোর্টফোলিওতে প্রোডাকশন অভিজ্ঞতা হিসেবে উল্লেখ নেই (সরাসরি মেহেদীর সাথে যাচাই করে নিতে পারেন)।`
@@ -349,8 +349,8 @@ export function generateLocalPortfolioResponse(
 
     return {
       text: isBengali
-        ? "৩০-সেকেন্ড রিক্রুটার সামারি: মেহেদী হাসান একজন Software Engineer ও Forward Deployed Engineer (FDE), যিনি TypeScript, React, Next.js, Node.js, NestJS ও PostgreSQL দিয়ে প্রোডাকশন সিস্টেম তৈরি করেন।\n\n• **NexVibe (FDE, Jan–Oct 2026):** ১০ মাসে ৩টি প্রোডাকশন প্ল্যাটফর্ম শিপ করেছেন—AY Voice-এ ৪টি API পাইপলাইন (Call, SMS, Email, Payment), XGari-তে ৫-রোলের RBAC এবং Meghpeon-এ ২ জেলার ই-কমার্স ট্র্যাকিং।\n• **Apexiums Technologies (Intern, Oct–Dec 2025):** ২টি School Management SaaS ও ক্লায়েন্ট অ্যাপে React ও Node.js/PostgreSQL API ডেলিভারি।\n• **Availability:** গ্লোবাল রিমোট (GMT+6) ও বাংলাদেশে অন-সাইট রোলের জন্য উন্মুক্ত।"
-        : "**30-Second Recruiter Summary:** Mehedi Hasan is a Software Engineer & Forward Deployed Engineer (FDE) specializing in TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL.\n\n• **Production Delivery (NexVibe FDE, Jan–Oct 2026):** Shipped 3 live platforms with clients—integrating 4 API pipelines (call, SMS, email, payment) in AY Voice, building a 5-role platform in XGari, and launching 2-district order tracking in Meghpeon.\n• **SaaS Foundation (Apexiums, Oct–Dec 2025):** Built React UIs and Node.js/PostgreSQL REST APIs across 2 production SaaS and client apps.\n• **Availability:** Open to global remote full-time roles (GMT+6 overlap) and on-site roles in Bangladesh.",
+        ? "৩০-সেকেন্ড রিক্রুটার সামারি: মেহেদী হাসান একজন Software Engineer ও Forward Deployed Engineer (FDE), যিনি TypeScript, React, Next.js, Node.js, NestJS ও PostgreSQL দিয়ে প্রোডাকশন সিস্টেম তৈরি করেন।\n\n• **NexVibe (Software Engineer – Level 1, Jan–Oct 2026):** ১০ মাসে ৩টি প্রোডাকশন প্ল্যাটফর্ম শিপ করেছেন—AY Voice-এ ৪টি API পাইপলাইন (Call, SMS, Email, Payment), XGari-তে ৫-রোলের RBAC এবং Meghpeon-এ ২ জেলার ই-কমার্স ট্র্যাকিং।\n• **Apexiums Technologies (Intern, Oct–Dec 2025):** ২টি School Management SaaS ও ক্লায়েন্ট অ্যাপে React ও Node.js/PostgreSQL API ডেলিভারি।\n• **Availability:** গ্লোবাল রিমোট (GMT+6) ও বাংলাদেশে অন-সাইট রোলের জন্য উন্মুক্ত।"
+        : "**30-Second Recruiter Summary:** Mehedi Hasan is a Software Engineer & Forward Deployed Engineer (FDE) specializing in TypeScript, React, Next.js, Node.js, NestJS, and PostgreSQL.\n\n• **Production Delivery (NexVibe, Software Engineer – Level 1, Jan–Oct 2026):** Shipped 3 live platforms with clients—integrating 4 API pipelines (call, SMS, email, payment) in AY Voice, building a 5-role platform in XGari, and launching 2-district order tracking in Meghpeon.\n• **SaaS Foundation (Apexiums, Oct–Dec 2025):** Built React UIs and Node.js/PostgreSQL REST APIs across 2 production SaaS and client apps.\n• **Availability:** Open to global remote full-time roles (GMT+6 overlap) and on-site roles in Bangladesh.",
       actions: localizeActions([
         { type: "booking", label: "Schedule a 15-min Call", url: "https://cal.com/TheMehediHQ/15min" },
         { type: "resume", label: "View Resume (PDF)", url: personalInfo.resume },

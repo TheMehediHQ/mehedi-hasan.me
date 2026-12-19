@@ -231,8 +231,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .filter-pill[data-active="true"] {
-  background-color: var(--color-hover);
-  color: var(--color-primary-text);
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--color-accent);
   border-color: var(--color-accent);
 }
 

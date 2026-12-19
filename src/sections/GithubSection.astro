@@ -11,7 +11,7 @@ const t = useTranslations(currentLocale);
 <div>
   <SectionTitle title={t("section.github")} />
 
-  <div class="rounded-lg border border-[var(--color-border)] p-3">
+  <div>
     <div id="github-chart-wrapper" class="overflow-hidden">
       <img
         id="github-chart-img"
@@ -67,7 +67,23 @@ const t = useTranslations(currentLocale);
 </div>
 
 <script>
-  function setupGithubChartFallback() {
+  declare global {
+    interface Window {
+      __githubChartObserver?: MutationObserver;
+    }
+  }
+
+  const CHART_COLORS: Record<string, { light: string; dark: string }> = {
+    blue: { light: "2563EB", dark: "3B82F6" },
+    violet: { light: "7C3AED", dark: "A78BFA" },
+    emerald: { light: "047857", dark: "34D399" },
+    rose: { light: "BE123C", dark: "FB7185" },
+    amber: { light: "B45309", dark: "F59E0B" },
+  };
+
+  function setupGithubChart() {
+    window.__githubChartObserver?.disconnect();
+
     const img = document.getElementById("github-chart-img") as HTMLImageElement | null;
     const wrapper = document.getElementById("github-chart-wrapper");
     const fallback = document.getElementById("github-chart-fallback");
@@ -78,14 +94,37 @@ const t = useTranslations(currentLocale);
       fallback.classList.remove("hidden");
     };
 
+    const syncChartColor = () => {
+      const root = document.documentElement;
+      const colorKey = root.dataset.themeColor ?? "blue";
+      const isDark = root.classList.contains("dark");
+      const palette = CHART_COLORS[colorKey] ?? CHART_COLORS.blue;
+      const hex = isDark ? palette.dark : palette.light;
+      const nextSrc = `https://ghchart.rshah.org/${hex}/themehedihq`;
+
+      if (img.getAttribute("src") !== nextSrc) {
+        wrapper.classList.remove("hidden");
+        fallback.classList.add("hidden");
+        img.src = nextSrc;
+      }
+    };
+
+    img.addEventListener("error", showFallback);
+
+    syncChartColor();
+
     if (img.complete && img.naturalWidth === 0) {
       showFallback();
-      return;
     }
 
-    img.addEventListener("error", showFallback, { once: true });
+    const observer = new MutationObserver(syncChartColor);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme-color", "class"],
+    });
+    window.__githubChartObserver = observer;
   }
 
-  setupGithubChartFallback();
-  document.addEventListener("astro:page-load", setupGithubChartFallback);
+  setupGithubChart();
+  document.addEventListener("astro:page-load", setupGithubChart);
 </script>

@@ -18,24 +18,24 @@ const { hideFooter = false } = Astro.props;
 >
   <div
     class:list={[
-      "mx-auto min-h-screen max-w-[1060px] px-5 sm:px-6 py-6 sm:py-8 md:px-10 md:py-10 lg:py-0",
+      "mx-auto min-h-screen max-w-[1280px] px-5 sm:px-6 py-6 sm:py-8 md:px-10 md:py-10 lg:py-0",
       hideFooter && "min-h-[100dvh] flex flex-col lg:block",
     ]}
   >
     <div
       class:list={[
-        "lg:flex lg:justify-between lg:gap-12",
+        "lg:flex lg:justify-between lg:gap-16 xl:gap-32",
         hideFooter && "flex-1 flex flex-col lg:flex-row",
       ]}
     >
       <!-- Sticky Left Sidebar (252px) -->
       <Sidebar />
 
-      <!-- Right Content Column (~680px) -->
+      <!-- Right Content Column (~720px) -->
       <main
         id="content"
         class:list={[
-          "min-w-0 pt-4 lg:flex lg:min-h-screen lg:w-full lg:max-w-[680px] lg:flex-col lg:py-10 xl:py-14",
+          "min-w-0 pt-4 lg:flex lg:min-h-screen lg:w-full lg:max-w-[720px] lg:flex-col lg:py-10 xl:py-14",
           hideFooter && "flex-1 flex flex-col pb-1 lg:pb-2 xl:pb-4",
         ]}
       >

@@ -63,15 +63,9 @@ const colorOptions = [
     data-settings-menu
     role="menu"
     aria-label={t("settings.title")}
-    class="hidden absolute right-0 bottom-full z-[95] mb-1.5 w-[232px] rounded-xl border border-[var(--color-border)] bg-[var(--color-input)] p-3 shadow-xl"
+    class="hidden absolute right-0 bottom-full z-[95] mb-2 w-max min-w-[216px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-input)] p-3 shadow-xl"
   >
-    <p
-      class="mb-2 text-[11px] font-semibold uppercase tracking-wider"
-      style="color: var(--color-muted-text);"
-    >
-      {t("settings.font")}
-    </p>
-    <div class="space-y-0.5" role="group" aria-label={t("settings.font")}>
+    <div class="flex items-center gap-1.5" role="group" aria-label={t("settings.font")}>
       {
         fontOptions.map((opt) => (
           <button
@@ -80,39 +74,19 @@ const colorOptions = [
             aria-checked="false"
             data-font-option={opt.value}
             data-active="false"
-            class="settings-font-option flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] font-medium text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
+            class="settings-font-option rounded-full border border-[var(--color-border)] px-3 py-1.5 text-[13px] font-medium whitespace-nowrap text-[var(--color-secondary-text)] transition-all duration-150 hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
             style={`font-family: ${opt.family};`}
           >
-            <span>{opt.label}</span>
-            <svg
-              class="settings-option-check h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
+            {opt.label}
           </button>
         ))
       }
     </div>
 
-    <div class="my-2.5 border-t border-[var(--color-border)]" />
+    <div class="my-3 border-t border-dotted border-[var(--color-border)]" />
 
-    <p
-      class="mb-2 text-[11px] font-semibold uppercase tracking-wider"
-      style="color: var(--color-muted-text);"
-    >
-      {t("settings.color")}
-    </p>
     <div
-      class="flex items-center gap-2.5 px-0.5 py-0.5"
+      class="flex items-center justify-between gap-2.5 px-0.5 py-0.5"
       role="group"
       aria-label={t("settings.color")}
     >
@@ -126,24 +100,9 @@ const colorOptions = [
             data-active="false"
             aria-label={opt.label}
             title={opt.label}
-            class="settings-color-option flex h-6 w-6 items-center justify-center rounded-full transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
+            class="settings-color-option h-6 w-6 rounded-full border border-black/15 dark:border-white/25 transition-transform duration-150 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
             style={`background-color: ${opt.swatch};`}
-          >
-            <svg
-              class="settings-option-check h-3.5 w-3.5 text-white"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-          </button>
+          />
         ))
       }
     </div>

@@ -1,6 +1,4 @@
 ---
-import { Icon } from "astro-icon/components";
-
 const currentLocale = Astro.currentLocale ?? "en";
 const isBn = currentLocale === "bn";
 const pathname = Astro.url.pathname;
@@ -41,21 +39,16 @@ const bnPath = pathname.startsWith("/bn")
       </span>
     )}
     <span>{isBn ? "BN" : "EN"}</span>
-    <Icon
-      name="lucide:chevron-down"
-      data-lang-chevron
-      class="h-3 w-3 shrink-0 text-[var(--color-muted-text)] transition-transform duration-150 group-hover:text-[var(--color-primary-text)]"
-      aria-hidden="true"
-    />
   </button>
 
-  <!-- Compact Rectangular Flag-Code Popover -->
+  <!-- Compact Horizontal Pill Flag-Code Popover (matches SettingsPanel) -->
   <div
     data-lang-menu
     role="menu"
     aria-label="Language options"
-    class="hidden absolute right-0 top-full mt-1.5 lg:right-auto lg:left-0 lg:top-auto lg:bottom-full lg:mt-0 lg:mb-1.5 z-[90] w-[104px] space-y-0.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-input)] p-1 shadow-xl"
+    class="hidden absolute right-0 top-full mt-2 lg:right-auto lg:left-0 lg:top-auto lg:bottom-full lg:mt-0 lg:mb-2 z-[90] w-max rounded-2xl border border-[var(--color-border)] bg-[var(--color-input)] p-2 shadow-xl"
   >
+    <div class="flex items-center gap-1.5">
     <a
       href={enPath}
       role="menuitemradio"
@@ -63,25 +56,22 @@ const bnPath = pathname.startsWith("/bn")
       lang="en"
       hreflang="en"
       class:list={[
-        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs uppercase tracking-wide transition-colors",
+        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] uppercase tracking-wide whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
         !isBn
-          ? "bg-[var(--nav-active-bg)] font-semibold text-[var(--color-primary-text)]"
-          : "font-medium text-[var(--color-secondary-text)] hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)]"
+          ? "border-[var(--color-accent)] bg-[var(--color-accent)] font-semibold text-[var(--color-button-primary-text)] shadow-[0_2px_8px_color-mix(in_srgb,var(--color-accent)_28%,transparent)]"
+          : "border-[var(--color-border)] font-medium text-[var(--color-secondary-text)] hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)]"
       ]}
     >
-      <span class="flex items-center gap-2">
-        <span class="relative h-[12px] w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
-          <svg viewBox="0 0 60 40" class="block h-full w-full">
-            <rect width="60" height="40" fill="#012169" />
-            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
-            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4.5" />
-            <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12" />
-            <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" />
-          </svg>
-        </span>
-        <span>EN</span>
+      <span class="relative h-[12px] w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
+        <svg viewBox="0 0 60 40" class="block h-full w-full">
+          <rect width="60" height="40" fill="#012169" />
+          <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
+          <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4.5" />
+          <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12" />
+          <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" />
+        </svg>
       </span>
-      {!isBn && <Icon name="lucide:check" class="h-3 w-3 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />}
+      <span>EN</span>
     </a>
 
     <a
@@ -91,23 +81,21 @@ const bnPath = pathname.startsWith("/bn")
       lang="bn"
       hreflang="bn"
       class:list={[
-        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs uppercase tracking-wide transition-colors",
+        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] uppercase tracking-wide whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
         isBn
-          ? "bg-[var(--nav-active-bg)] font-semibold text-[var(--color-primary-text)]"
-          : "font-medium text-[var(--color-secondary-text)] hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)]"
+          ? "border-[var(--color-accent)] bg-[var(--color-accent)] font-semibold text-[var(--color-button-primary-text)] shadow-[0_2px_8px_color-mix(in_srgb,var(--color-accent)_28%,transparent)]"
+          : "border-[var(--color-border)] font-medium text-[var(--color-secondary-text)] hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)]"
       ]}
     >
-      <span class="flex items-center gap-2">
-        <span class="relative h-[12px] w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
-          <svg viewBox="0 0 60 40" class="block h-full w-full">
-            <rect width="60" height="40" fill="#006A4E" />
-            <circle cx="27" cy="20" r="11" fill="#F42A41" />
-          </svg>
-        </span>
-        <span>BN</span>
+      <span class="relative h-[12px] w-[18px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/15 dark:ring-white/15" aria-hidden="true">
+        <svg viewBox="0 0 60 40" class="block h-full w-full">
+          <rect width="60" height="40" fill="#006A4E" />
+          <circle cx="27" cy="20" r="11" fill="#F42A41" />
+        </svg>
       </span>
-      {isBn && <Icon name="lucide:check" class="h-3 w-3 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />}
+      <span>BN</span>
     </a>
+    </div>
   </div>
 </div>
 
@@ -131,17 +119,14 @@ const bnPath = pathname.startsWith("/bn")
       switchers.forEach((sw) => {
         const trigger = sw.querySelector<HTMLButtonElement>("[data-lang-trigger]");
         const menu = sw.querySelector<HTMLElement>("[data-lang-menu]");
-        const chevron = sw.querySelector<HTMLElement>("[data-lang-chevron]");
         menu?.classList.add("hidden");
         trigger?.setAttribute("aria-expanded", "false");
-        chevron?.classList.remove("rotate-180");
       });
     };
 
     switchers.forEach((sw) => {
       const trigger = sw.querySelector<HTMLButtonElement>("[data-lang-trigger]");
       const menu = sw.querySelector<HTMLElement>("[data-lang-menu]");
-      const chevron = sw.querySelector<HTMLElement>("[data-lang-chevron]");
       if (!trigger || !menu) return;
 
       trigger.addEventListener(
@@ -153,7 +138,6 @@ const bnPath = pathname.startsWith("/bn")
           if (!isOpen) {
             menu.classList.remove("hidden");
             trigger.setAttribute("aria-expanded", "true");
-            chevron?.classList.add("rotate-180");
           }
         },
         { signal }

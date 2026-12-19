@@ -323,20 +323,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .settings-font-option[data-active="true"] {
-  background-color: var(--nav-active-bg);
-  color: var(--color-primary-text);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-button-primary-text);
   font-weight: 600;
-}
-
-.settings-option-check {
-  display: none;
-}
-
-.settings-font-option[data-active="true"] .settings-option-check,
-.settings-color-option[data-active="true"] .settings-option-check {
-  display: block;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 
 .settings-color-option[data-active="true"] {
+  border-color: transparent;
   box-shadow: 0 0 0 2px var(--color-input), 0 0 0 4px var(--color-primary-text);
 }

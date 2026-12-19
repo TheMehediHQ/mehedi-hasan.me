@@ -46,8 +46,12 @@ const bnPath = pathname.startsWith("/bn")
     data-lang-menu
     role="menu"
     aria-label="Language options"
-    class="hidden absolute right-0 top-full mt-2 lg:right-auto lg:left-0 lg:top-auto lg:bottom-full lg:mt-0 lg:mb-2 z-[90] w-max rounded-2xl border border-[var(--color-border)] bg-[var(--color-input)] p-2 shadow-xl"
+    class="hidden absolute right-0 top-full mt-2.5 lg:right-auto lg:left-0 lg:top-auto lg:bottom-full lg:mt-0 lg:mb-2.5 z-[90] w-max rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] p-2 shadow-xl"
   >
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-[6px] right-4 h-2.5 w-2.5 rotate-45 border-l border-t border-[var(--color-border)] bg-[var(--color-input)] lg:top-auto lg:-bottom-[6px] lg:right-auto lg:left-5 lg:border-l-0 lg:border-t-0 lg:border-r lg:border-b"
+    />
     <div class="flex items-center gap-1.5">
     <a
       href={enPath}

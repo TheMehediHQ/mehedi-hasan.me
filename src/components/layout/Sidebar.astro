@@ -4,6 +4,7 @@ import { personalInfo } from "../../data/personalInfo";
 import { socials } from "../../data/socials";
 import ThemeToggle from "../ThemeToggle.astro";
 import LanguageSwitcher from "../LanguageSwitcher.astro";
+import SettingsPanel from "../SettingsPanel.astro";
 import { useTranslations } from "../../i18n/ui";
 
 const currentLocale = Astro.currentLocale ?? "en";
@@ -193,7 +194,7 @@ const isRouteActive = (path: string) =>
                     {route.isNew && (
                       <span
                         aria-hidden="true"
-                        class="ml-1.5 inline-flex items-center gap-1 text-[var(--color-muted-text)]"
+                        class="ml-1.5 inline-flex items-center gap-1 text-[var(--color-accent)]"
                       >
                         <svg viewBox="0 0 34 16" fill="none" class="h-3.5 w-7 -translate-y-0.5">
                           <path
@@ -265,9 +266,12 @@ const isRouteActive = (path: string) =>
             <Icon name="lucide:rss" class="h-4 w-4" />
           </a>
         </div>
-        <span class="text-xs" style="color: var(--color-muted-text);">
-          © {new Date().getFullYear()}
-        </span>
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs" style="color: var(--color-muted-text);">
+            © {new Date().getFullYear()}
+          </span>
+          <SettingsPanel />
+        </div>
       </div>
     </aside>
 
@@ -354,7 +358,7 @@ const isRouteActive = (path: string) =>
                   {route.isNew && (
                     <span
                       aria-hidden="true"
-                      class="ml-1.5 inline-flex shrink-0 items-center gap-1 text-[var(--color-muted-text)] transition-colors group-hover:text-[var(--color-accent)]"
+                      class="ml-1.5 inline-flex shrink-0 items-center gap-1 text-[var(--color-accent)] transition-colors group-hover:text-[var(--color-accent-hover)]"
                     >
                       <svg
                         viewBox="0 0 34 16"
@@ -446,6 +450,7 @@ const isRouteActive = (path: string) =>
           <Icon name="lucide:rss" class="h-3.5 w-3.5" />
         </a>
         <ThemeToggle />
+        <SettingsPanel />
       </div>
     </div>
   </div>

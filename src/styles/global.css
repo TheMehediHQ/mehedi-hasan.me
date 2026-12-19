@@ -15,6 +15,24 @@
 }
 
 /* -------------------------------------------------------
+   FONT PRESETS — [data-font] on <html> (Settings panel)
+-------------------------------------------------------- */
+:root {
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+[data-font="system"] {
+  --font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-heading: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+[data-font="mono"] {
+  --font-body: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-heading: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+/* -------------------------------------------------------
    LIGHT MODE — CLEAN EDITORIAL PAPER
 -------------------------------------------------------- */
 :root {
@@ -27,13 +45,13 @@
   --color-secondary-text: #3A3A36;
   --color-muted-text: #595954;
 
-  --color-accent: #3B82F6;
-  --color-accent-hover: #2563EB;
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
 
   --color-hover: rgba(0, 0, 0, 0.04);
 
   --color-selection: #DBEAFE;
-  --color-ring: #3B82F6;
+  --color-ring: #2563EB;
 
   --color-input: #FFFFFF;
 
@@ -100,9 +118,15 @@ html {
 }
 
 body {
-  background: var(--color-background);
+  background-color: var(--color-background);
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    color-mix(in srgb, var(--color-accent) 9%, transparent),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
   color: var(--color-primary-text);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 18px;
   line-height: 1.72;
@@ -114,7 +138,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-heading);
 }
 
 /* -------------------------------------------------------
@@ -174,14 +198,14 @@ h1, h2, h3, h4, h5, h6 {
 .sidebar-nav-link:focus-visible .nav-indicator,
 .sidebar-nav-link[data-active="true"] .nav-indicator {
   width: 2.25rem;
-  background-color: var(--color-primary-text);
+  background-color: var(--color-accent);
   opacity: 1;
 }
 
 .sidebar-nav-link:hover .nav-text,
 .sidebar-nav-link:focus-visible .nav-text,
 .sidebar-nav-link[data-active="true"] .nav-text {
-  color: var(--color-primary-text);
+  color: var(--color-accent);
 }
 
 .portfolio-card-surface {
@@ -210,4 +234,90 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--color-hover);
   color: var(--color-primary-text);
   border-color: var(--color-accent);
+}
+
+/* -------------------------------------------------------
+   ACCENT COLOUR PRESETS — [data-theme-color] on <html>
+   (must stay after the :root / .dark token blocks)
+-------------------------------------------------------- */
+[data-theme-color="violet"] {
+  --color-accent: #7C3AED;
+  --color-accent-hover: #6D28D9;
+  --color-selection: #EDE9FE;
+  --color-ring: #7C3AED;
+}
+
+.dark[data-theme-color="violet"] {
+  --color-accent: #A78BFA;
+  --color-accent-hover: #C4B5FD;
+  --color-selection: #4C1D95;
+  --color-ring: #A78BFA;
+}
+
+[data-theme-color="emerald"] {
+  --color-accent: #047857;
+  --color-accent-hover: #065F46;
+  --color-selection: #D1FAE5;
+  --color-ring: #047857;
+}
+
+.dark[data-theme-color="emerald"] {
+  --color-accent: #34D399;
+  --color-accent-hover: #6EE7B7;
+  --color-selection: #064E3B;
+  --color-ring: #34D399;
+}
+
+[data-theme-color="rose"] {
+  --color-accent: #BE123C;
+  --color-accent-hover: #9F1239;
+  --color-selection: #FFE4E6;
+  --color-ring: #BE123C;
+}
+
+.dark[data-theme-color="rose"] {
+  --color-accent: #FB7185;
+  --color-accent-hover: #FDA4AF;
+  --color-selection: #881337;
+  --color-ring: #FB7185;
+}
+
+[data-theme-color="amber"] {
+  --color-accent: #B45309;
+  --color-accent-hover: #92400E;
+  --color-selection: #FEF3C7;
+  --color-ring: #B45309;
+}
+
+.dark[data-theme-color="amber"] {
+  --color-accent: #F59E0B;
+  --color-accent-hover: #FBBF24;
+  --color-selection: #78350F;
+  --color-ring: #F59E0B;
+}
+
+/* -------------------------------------------------------
+   SETTINGS PANEL (font + accent picker)
+-------------------------------------------------------- */
+.settings-panel[data-open="true"] [data-settings-trigger] {
+  background-color: var(--nav-active-bg);
+}
+
+.settings-font-option[data-active="true"] {
+  background-color: var(--nav-active-bg);
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.settings-option-check {
+  display: none;
+}
+
+.settings-font-option[data-active="true"] .settings-option-check,
+.settings-color-option[data-active="true"] .settings-option-check {
+  display: block;
+}
+
+.settings-color-option[data-active="true"] {
+  box-shadow: 0 0 0 2px var(--color-input), 0 0 0 4px var(--color-primary-text);
 }

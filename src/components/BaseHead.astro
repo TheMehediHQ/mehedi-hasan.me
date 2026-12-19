@@ -150,9 +150,17 @@ const structuredDataJson = JSON.stringify({
 <!-- Theme initialization (dark-first with saved preference support) -->
 <script is:inline>
 	(function () {
+		const root = document.documentElement;
 		const theme = localStorage.getItem('theme');
 		const isDark = theme ? theme === 'dark' : true;
 
-		document.documentElement.classList.toggle('dark', isDark);
+		root.classList.toggle('dark', isDark);
+
+		// Apply saved appearance preferences before first paint (see SettingsPanel)
+		const font = localStorage.getItem('font');
+		if (font) root.dataset.font = font;
+
+		const themeColor = localStorage.getItem('themeColor');
+		if (themeColor && themeColor !== 'blue') root.dataset.themeColor = themeColor;
 	})();
 </script>

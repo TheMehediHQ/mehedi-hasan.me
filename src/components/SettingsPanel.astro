@@ -1,0 +1,285 @@
+---
+import { useTranslations } from "../i18n/ui";
+
+const currentLocale = Astro.currentLocale ?? "en";
+const t = useTranslations(currentLocale);
+
+// Icons in this component are hand-inlined: it is mounted twice per page
+// (mobile drawer footer + desktop sidebar footer) and astro-icon shares a single
+// <symbol id="ai:..."> through the first (hidden) instance — see ThemeToggle.astro.
+const fontOptions = [
+  { value: "inter", label: t("settings.fontInter"), family: '"Inter", sans-serif' },
+  {
+    value: "system",
+    label: t("settings.fontSystem"),
+    family: "ui-sans-serif, system-ui, sans-serif",
+  },
+  {
+    value: "mono",
+    label: t("settings.fontMono"),
+    family: "ui-monospace, SFMono-Regular, Menlo, monospace",
+  },
+] as const;
+
+const colorOptions = [
+  { value: "blue", label: t("settings.colorBlue"), swatch: "#2563EB" },
+  { value: "violet", label: t("settings.colorViolet"), swatch: "#7C3AED" },
+  { value: "emerald", label: t("settings.colorEmerald"), swatch: "#047857" },
+  { value: "rose", label: t("settings.colorRose"), swatch: "#BE123C" },
+  { value: "amber", label: t("settings.colorAmber"), swatch: "#B45309" },
+] as const;
+---
+
+<div class="settings-panel relative inline-block" data-settings-panel data-open="false">
+  <button
+    type="button"
+    data-settings-trigger
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-label={t("settings.open")}
+    title={t("settings.title")}
+    class="flex h-9 w-9 lg:h-8 lg:w-8 items-center justify-center rounded-lg bg-transparent text-[var(--color-primary-text)] transition-colors duration-150 hover:bg-[var(--nav-active-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
+  >
+    <svg
+      class="h-4 w-4"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+      />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  </button>
+
+  <div
+    data-settings-menu
+    role="menu"
+    aria-label={t("settings.title")}
+    class="hidden absolute right-0 bottom-full z-[95] mb-1.5 w-[232px] rounded-xl border border-[var(--color-border)] bg-[var(--color-input)] p-3 shadow-xl"
+  >
+    <p
+      class="mb-2 text-[11px] font-semibold uppercase tracking-wider"
+      style="color: var(--color-muted-text);"
+    >
+      {t("settings.font")}
+    </p>
+    <div class="space-y-0.5" role="group" aria-label={t("settings.font")}>
+      {
+        fontOptions.map((opt) => (
+          <button
+            type="button"
+            role="menuitemradio"
+            aria-checked="false"
+            data-font-option={opt.value}
+            data-active="false"
+            class="settings-font-option flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] font-medium text-[var(--color-secondary-text)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-primary-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
+            style={`font-family: ${opt.family};`}
+          >
+            <span>{opt.label}</span>
+            <svg
+              class="settings-option-check h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="my-2.5 border-t border-[var(--color-border)]" />
+
+    <p
+      class="mb-2 text-[11px] font-semibold uppercase tracking-wider"
+      style="color: var(--color-muted-text);"
+    >
+      {t("settings.color")}
+    </p>
+    <div
+      class="flex items-center gap-2.5 px-0.5 py-0.5"
+      role="group"
+      aria-label={t("settings.color")}
+    >
+      {
+        colorOptions.map((opt) => (
+          <button
+            type="button"
+            role="menuitemradio"
+            aria-checked="false"
+            data-color-option={opt.value}
+            data-active="false"
+            aria-label={opt.label}
+            title={opt.label}
+            class="settings-color-option flex h-6 w-6 items-center justify-center rounded-full transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
+            style={`background-color: ${opt.swatch};`}
+          >
+            <svg
+              class="settings-option-check h-3.5 w-3.5 text-white"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  declare global {
+    interface Window {
+      __settingsPanelAbort?: AbortController;
+    }
+  }
+
+  const FONT_KEY = "font";
+  const COLOR_KEY = "themeColor";
+
+  function applyStoredSettings() {
+    const root = document.documentElement;
+
+    const font = localStorage.getItem(FONT_KEY);
+    if (font) root.dataset.font = font;
+    else delete root.dataset.font;
+
+    const themeColor = localStorage.getItem(COLOR_KEY);
+    if (themeColor && themeColor !== "blue") root.dataset.themeColor = themeColor;
+    else delete root.dataset.themeColor;
+  }
+
+  function setupSettingsPanels() {
+    window.__settingsPanelAbort?.abort();
+    const controller = new AbortController();
+    window.__settingsPanelAbort = controller;
+    const { signal } = controller;
+
+    const panels = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-settings-panel]"),
+    );
+    if (!panels.length) return;
+
+    const syncUI = () => {
+      const font = localStorage.getItem(FONT_KEY) ?? "inter";
+      const color = localStorage.getItem(COLOR_KEY) ?? "blue";
+
+      panels.forEach((panel) => {
+        panel.querySelectorAll<HTMLElement>("[data-font-option]").forEach((btn) => {
+          const active = btn.dataset.fontOption === font;
+          btn.dataset.active = String(active);
+          btn.setAttribute("aria-checked", String(active));
+        });
+        panel.querySelectorAll<HTMLElement>("[data-color-option]").forEach((btn) => {
+          const active = btn.dataset.colorOption === color;
+          btn.dataset.active = String(active);
+          btn.setAttribute("aria-checked", String(active));
+        });
+      });
+    };
+
+    const closeAll = () => {
+      panels.forEach((panel) => {
+        panel.dataset.open = "false";
+        panel.querySelector<HTMLElement>("[data-settings-menu]")?.classList.add("hidden");
+        panel
+          .querySelector<HTMLElement>("[data-settings-trigger]")
+          ?.setAttribute("aria-expanded", "false");
+      });
+    };
+
+    panels.forEach((panel) => {
+      const trigger = panel.querySelector<HTMLButtonElement>("[data-settings-trigger]");
+      const menu = panel.querySelector<HTMLElement>("[data-settings-menu]");
+      if (!trigger || !menu) return;
+
+      trigger.addEventListener(
+        "click",
+        (e) => {
+          e.stopPropagation();
+          const isOpen = !menu.classList.contains("hidden");
+          closeAll();
+          if (!isOpen) {
+            menu.classList.remove("hidden");
+            panel.dataset.open = "true";
+            trigger.setAttribute("aria-expanded", "true");
+          }
+        },
+        { signal },
+      );
+
+      menu.addEventListener(
+        "click",
+        (e) => {
+          const target = e.target as HTMLElement | null;
+          const fontBtn = target?.closest<HTMLElement>("[data-font-option]");
+          const colorBtn = target?.closest<HTMLElement>("[data-color-option]");
+
+          if (fontBtn?.dataset.fontOption) {
+            localStorage.setItem(FONT_KEY, fontBtn.dataset.fontOption);
+            applyStoredSettings();
+            syncUI();
+          } else if (colorBtn?.dataset.colorOption) {
+            localStorage.setItem(COLOR_KEY, colorBtn.dataset.colorOption);
+            applyStoredSettings();
+            syncUI();
+          }
+        },
+        { signal },
+      );
+    });
+
+    document.addEventListener(
+      "click",
+      (e) => {
+        const target = e.target as Node | null;
+        const inside = panels.some((panel) => target && panel.contains(target));
+        if (!inside) closeAll();
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key !== "Escape") return;
+        const openPanel = panels.find((panel) => panel.dataset.open === "true");
+        if (openPanel) {
+          closeAll();
+          openPanel.querySelector<HTMLButtonElement>("[data-settings-trigger]")?.focus();
+        }
+      },
+      { signal },
+    );
+
+    applyStoredSettings();
+    syncUI();
+  }
+
+  setupSettingsPanels();
+  document.addEventListener("astro:page-load", setupSettingsPanels);
+</script>
+

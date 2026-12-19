@@ -86,6 +86,20 @@ export const ui = {
     "footer.hoursAgo": "h ago",
     "footer.daysAgo": "d ago",
 
+    // Settings (font family + accent colour)
+    "settings.title": "Settings",
+    "settings.open": "Open settings",
+    "settings.font": "Font",
+    "settings.color": "Accent color",
+    "settings.fontInter": "Inter",
+    "settings.fontSystem": "System",
+    "settings.fontMono": "Mono",
+    "settings.colorBlue": "Blue",
+    "settings.colorViolet": "Violet",
+    "settings.colorEmerald": "Emerald",
+    "settings.colorRose": "Rose",
+    "settings.colorAmber": "Amber",
+
     // 404
     "404.title": "404 — Page Not Found",
     "404.description": "The page you're looking for doesn't exist.",
@@ -190,6 +204,21 @@ export const ui = {
     "footer.minAgo": "min ago",
     "footer.hoursAgo": "h ago",
     "footer.daysAgo": "d ago",
+
+    // Settings (font family + accent colour)
+    "settings.title": "সেটিংস",
+    "settings.open": "সেটিংস খুলুন",
+    "settings.font": "ফন্ট",
+    "settings.color": "অ্যাকসেন্ট রঙ",
+    "settings.fontInter": "Inter",
+    "settings.fontSystem": "সিস্টেম",
+    "settings.fontMono": "মোনো",
+    "settings.colorBlue": "নীল",
+    "settings.colorViolet": "ভায়োলেট",
+    "settings.colorEmerald": "সবুজ",
+    "settings.colorRose": "গোলাপি",
+    "settings.colorAmber": "অ্যাম্বার",
+
 
     // 404
     "404.title": "৪০৪ — পাতাটি খুঁজে পাওয়া যায়নি",

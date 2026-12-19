@@ -9,7 +9,7 @@ const currentLocale = Astro.currentLocale ?? "en";
 const t = useTranslations(currentLocale);
 ---
 
-<div style="background-color: var(--color-background);">
+<div>
   <SectionTitle title={t("section.contact")} />
 
   <div class="grid gap-10 md:grid-cols-[216px_1fr] items-start">

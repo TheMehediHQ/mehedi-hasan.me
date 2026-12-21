@@ -207,9 +207,14 @@ h1, h2, h3, h4, h5, h6 {
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
+.portfolio-card-surface {
+  border: 1px solid transparent;
+}
+
 @media (min-width: 1024px) {
   .portfolio-card:hover .portfolio-card-surface {
     background-color: var(--color-hover);
+    border-color: color-mix(in srgb, var(--color-hover-border) 50%, transparent);
   }
 }
 

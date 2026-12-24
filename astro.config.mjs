@@ -25,6 +25,8 @@ export default defineConfig({
   redirects: {
     "/inspiration": "/quotes",
     "/bn/inspiration": "/bn/quotes",
+    "/blog/es6-interview-questions--answers--complete-guide": "/blog/es6-interview-questions-and-answers",
+    "/bn/blog/es6-interview-questions--answers--complete-guide": "/bn/blog/es6-interview-questions-and-answers",
   },
 
   alias: {
@@ -34,7 +36,16 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !/\/404\/?$/.test(new URL(page).pathname),
+      i18n: {
+        defaultLocale: "en",
+        locales: {
+          en: "en-US",
+          bn: "bn-BD",
+        },
+      },
+    }),
     icon({
       include: {
         lucide: ["*"],

@@ -6,21 +6,34 @@ import { SITE_TITLE } from '../consts';
 import { personalInfo } from '../data/personalInfo';
 import { socials } from '../data/socials';
 
+interface BreadcrumbItem {
+	name: string;
+	url: string;
+}
+
 interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	imageAlt?: string;
 	ogType?: 'website' | 'article';
 	publishedTime?: Date;
 	modifiedTime?: Date;
+	noindex?: boolean;
+	section?: string;
+	tags?: string[];
+	breadcrumbs?: BreadcrumbItem[];
 }
 
 const siteOrigin = Astro.site ?? new URL('https://mehedi-hasan.me');
-const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
+const ensureTrailingSlash = (path: string) =>
+	path === '/' || path.endsWith('/') ? path : `${path}/`;
 
-const rawPath = Astro.url.pathname;
-const enPath = rawPath.replace(/^\/bn(\/|$)/, '$1') || '/';
-const bnPath = rawPath.startsWith('/bn') ? rawPath : (rawPath === '/' ? '/bn' : `/bn${rawPath}`);
+const rawPath = ensureTrailingSlash(Astro.url.pathname);
+const canonicalURL = new URL(rawPath, siteOrigin);
+
+const enPath = ensureTrailingSlash(rawPath.replace(/^\/bn(\/|$)/, '$1') || '/');
+const bnPath = ensureTrailingSlash(rawPath.startsWith('/bn/') ? rawPath : (rawPath === '/' ? '/bn/' : `/bn${rawPath}`));
 const enUrl = new URL(enPath, siteOrigin);
 const bnUrl = new URL(bnPath, siteOrigin);
 
@@ -28,19 +41,35 @@ const {
 	title,
 	description,
 	image = FallbackImage,
+	imageAlt = title,
 	ogType = 'website',
 	publishedTime,
 	modifiedTime,
+	noindex = false,
+	section,
+	tags = [],
+	breadcrumbs = [],
 } = Astro.props;
 
 const currentLocale = Astro.currentLocale ?? 'en';
+const isBn = currentLocale === 'bn';
+const isHome = rawPath === '/' || rawPath === '/bn/';
+const ogLocale = isBn ? 'bn_BD' : 'en_US';
+const ogLocaleAlternate = isBn ? 'en_US' : 'bn_BD';
 const ogImageUrl = new URL(image.src, siteOrigin).toString();
 const profileImageUrl = new URL(personalInfo.profile, siteOrigin).toString();
 const personId = `${siteOrigin.origin}/#person`;
+const websiteId = `${siteOrigin.origin}/#website`;
+
+const normalizedSocials = socials.map((s) => {
+	if (s.href === 'https://twitter.com/themehedihq') return 'https://x.com/themehedihq';
+	if (s.href === 'https://linkedin.com/in/themehedihq') return 'https://www.linkedin.com/in/themehedihq';
+	return s.href;
+});
 
 const sameAs = Array.from(
 	new Set([
-		...socials.map((s) => s.href),
+		...normalizedSocials,
 		'https://www.hackerrank.com/profile/TheMehediHQ',
 	])
 );
@@ -48,9 +77,12 @@ const sameAs = Array.from(
 const personSchema = {
 	'@type': 'Person',
 	'@id': personId,
-	name: personalInfo.name,
-	jobTitle: personalInfo.title,
-	description: personalInfo.bio,
+	name: isBn ? 'মেহেদী হাসান' : personalInfo.name,
+	alternateName: isBn ? personalInfo.name : undefined,
+	jobTitle: isBn ? 'ফরোয়ার্ড ডিপ্লয়েড ইঞ্জিনিয়ার' : personalInfo.title,
+	description: isBn
+		? 'বাংলাদেশ ভিত্তিক সফটওয়্যার ও ফরোয়ার্ড ডিপ্লয়েড ইঞ্জিনিয়ার (FDE)। TypeScript, Python, Next.js, Node.js, PostgreSQL, LLM, AI Agents এবং RAG দিয়ে ফুল-স্ট্যাক SaaS অ্যাপ, স্কেলেবল API ও বাস্তবভিত্তিক AI সিস্টেম তৈরি করি।'
+		: personalInfo.bio,
 	url: siteOrigin.origin,
 	image: profileImageUrl,
 	sameAs,
@@ -61,7 +93,17 @@ const personSchema = {
 	},
 };
 
-const graph: Record<string, unknown>[] = [personSchema];
+const websiteSchema = {
+	'@type': 'WebSite',
+	'@id': websiteId,
+	url: siteOrigin.origin,
+	name: SITE_TITLE,
+	description: personalInfo.bio,
+	inLanguage: ['en', 'bn'],
+	publisher: { '@id': personId },
+};
+
+const graph: Record<string, unknown>[] = [personSchema, websiteSchema];
 
 if (ogType === 'article') {
 	graph.push({
@@ -74,7 +116,10 @@ if (ogType === 'article') {
 			'@type': 'WebPage',
 			'@id': canonicalURL.toString(),
 		},
+		isPartOf: { '@id': websiteId },
 		inLanguage: currentLocale,
+		...(section ? { articleSection: section } : {}),
+		...(tags.length > 0 ? { keywords: tags.join(', ') } : {}),
 		...(publishedTime ? { datePublished: publishedTime.toISOString() } : {}),
 		...(modifiedTime || publishedTime
 			? { dateModified: (modifiedTime ?? publishedTime)!.toISOString() }
@@ -84,13 +129,26 @@ if (ogType === 'article') {
 	});
 } else {
 	graph.push({
-		'@type': 'WebPage',
+		'@type': isHome ? 'ProfilePage' : 'WebPage',
 		'@id': canonicalURL.toString(),
 		url: canonicalURL.toString(),
 		name: title,
 		description,
 		inLanguage: currentLocale,
-		about: { '@id': personId },
+		isPartOf: { '@id': websiteId },
+		...(isHome ? { mainEntity: { '@id': personId } } : { about: { '@id': personId } }),
+	});
+}
+
+if (breadcrumbs.length > 0) {
+	graph.push({
+		'@type': 'BreadcrumbList',
+		itemListElement: breadcrumbs.map((item, idx) => ({
+			'@type': 'ListItem',
+			position: idx + 1,
+			name: item.name,
+			item: new URL(item.url, siteOrigin).toString(),
+		})),
 	});
 }
 
@@ -103,6 +161,7 @@ const structuredDataJson = JSON.stringify({
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+{noindex && <meta name="robots" content="noindex, follow" />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -121,10 +180,14 @@ const structuredDataJson = JSON.stringify({
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical and Hreflang -->
-<link rel="canonical" href={canonicalURL} />
-<link rel="alternate" hreflang="en" href={enUrl} />
-<link rel="alternate" hreflang="bn" href={bnUrl} />
-<link rel="alternate" hreflang="x-default" href={enUrl} />
+{!noindex && (
+	<>
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="bn" href={bnUrl} />
+		<link rel="alternate" hreflang="x-default" href={enUrl} />
+	</>
+)}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
@@ -133,10 +196,21 @@ const structuredDataJson = JSON.stringify({
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={personalInfo.name} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale:alternate" content={ogLocaleAlternate} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+{image.width && <meta property="og:image:width" content={String(image.width)} />}
+{image.height && <meta property="og:image:height" content={String(image.height)} />}
+{ogType === 'article' && section && (
+	<meta property="article:section" content={section} />
+)}
+{ogType === 'article' && tags.map((tag) => (
+	<meta property="article:tag" content={tag} />
+))}
 {ogType === 'article' && publishedTime && (
 	<meta property="article:published_time" content={publishedTime.toISOString()} />
 )}
@@ -146,9 +220,12 @@ const structuredDataJson = JSON.stringify({
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@themehedihq" />
+<meta name="twitter:creator" content="@themehedihq" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 <!-- Structured Data (Schema.org JSON-LD) -->
 <script type="application/ld+json" set:html={structuredDataJson} />

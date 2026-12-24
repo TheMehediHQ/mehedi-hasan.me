@@ -89,7 +89,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
 
       <!-- Posts List -->
       <div id="blog-posts-grid" class="flex flex-col gap-8">
-        {posts.map((post) => {
+        {posts.map((post, idx) => {
           const slug = post.id.replace(/^bn\//, '');
           const postHref = currentLocale === 'bn' ? `/bn/blog/${slug}/` : `/blog/${slug}/`;
           return (
@@ -112,7 +112,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
                       alt={post.data.title}
                       width={400}
                       height={250}
-                      loading="lazy"
+                      loading={idx < 2 ? "eager" : "lazy"}
                       class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>

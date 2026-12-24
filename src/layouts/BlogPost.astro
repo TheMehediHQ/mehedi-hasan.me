@@ -9,8 +9,16 @@ import { Icon } from 'astro-icon/components';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, category, tags } = Astro.props;
 const currentLocale = Astro.currentLocale ?? 'en';
+const isBn = currentLocale === 'bn';
+const blogIndexPath = isBn ? '/bn/blog/' : '/blog/';
+const homePath = isBn ? '/bn/' : '/';
+const breadcrumbs = [
+  { name: isBn ? 'হোম' : 'Home', url: homePath },
+  { name: isBn ? 'ব্লগ' : 'Blog', url: blogIndexPath },
+  { name: title, url: Astro.url.pathname },
+];
 ---
 
 <html lang={currentLocale}>
@@ -19,9 +27,13 @@ const currentLocale = Astro.currentLocale ?? 'en';
       title={`${title} — Mehedi Hasan`}
       description={description}
       image={heroImage}
+      imageAlt={description || title}
       ogType="article"
       publishedTime={pubDate}
       modifiedTime={updatedDate}
+      section={category}
+      tags={tags}
+      breadcrumbs={breadcrumbs}
     />
   </head>
 
@@ -30,11 +42,11 @@ const currentLocale = Astro.currentLocale ?? 'en';
       <article>
         <!-- Back Link -->
         <a
-          href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
+          href={isBn ? '/bn/blog' : '/blog'}
           class="group inline-flex items-center gap-1.5 text-[15px] font-semibold mb-6 text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)]"
         >
           <Icon name="lucide:arrow-left" size={14} class="transition-transform group-hover:-translate-x-1" />
-          Back to Blog
+          {isBn ? 'ব্লগে ফিরে যান' : 'Back to Blog'}
         </a>
 
         <!-- Hero Image -->
@@ -96,20 +108,20 @@ const currentLocale = Astro.currentLocale ?? 'en';
           style="border-top: 1px solid var(--color-border);"
         >
           <a
-            href={currentLocale === 'bn' ? '/bn/blog' : '/blog'}
+            href={isBn ? '/bn/blog' : '/blog'}
             class="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)]"
           >
             <Icon name="lucide:arrow-left" size={14} class="transition-transform group-hover:-translate-x-0.5" />
-            All Posts
+            {isBn ? 'সব লেখা' : 'All Posts'}
           </a>
 
           <button
             id="back-to-top"
             type="button"
             class="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-accent-hover)] cursor-pointer"
-            aria-label="Back to top"
+            aria-label={isBn ? 'উপরে ফিরে যান' : 'Back to top'}
           >
-            Back to Top
+            {isBn ? 'উপরে ফিরে যান' : 'Back to Top'}
             <Icon name="lucide:arrow-up" size={14} class="transition-transform group-hover:-translate-y-0.5" />
           </button>
         </div>

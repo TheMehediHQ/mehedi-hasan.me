@@ -15,10 +15,11 @@ const t = useTranslations(currentLocale);
     <div id="github-chart-wrapper" class="overflow-hidden">
       <img
         id="github-chart-img"
-        src="https://ghchart.rshah.org/3B82F6/themehedihq"
         alt="Mehedi Hasan's GitHub Contribution Graph"
+        width="663"
+        height="104"
+        decoding="async"
         class="block w-full h-auto"
-        loading="lazy"
       />
     </div>
     <div
@@ -128,18 +129,39 @@ const t = useTranslations(currentLocale);
 
     img.addEventListener("error", showFallback);
 
-    syncChartColor();
+    let shouldLoad = false;
+    const loadChart = () => {
+      shouldLoad = true;
+      syncChartColor();
+    };
 
-    if (img.complete && img.naturalWidth === 0) {
-      showFallback();
-    }
+    const originalSync = syncChartColor;
+    const guardedSync = () => {
+      if (!shouldLoad) return;
+      originalSync();
+    };
 
-    const observer = new MutationObserver(syncChartColor);
+    const observer = new MutationObserver(guardedSync);
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme-color", "class"],
     });
     window.__githubChartObserver = observer;
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            io.disconnect();
+            loadChart();
+          }
+        },
+        { rootMargin: "300px 0px" }
+      );
+      io.observe(wrapper);
+    } else {
+      loadChart();
+    }
   }
 
   setupGithubChart();

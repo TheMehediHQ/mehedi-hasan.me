@@ -164,12 +164,6 @@ const structuredDataJson = JSON.stringify({
 {noindex && <meta name="robots" content="noindex, follow" />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-	href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Schibsted+Grotesk:wght@400..700&display=swap"
-	rel="stylesheet"
-/>
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
 	rel="alternate"
@@ -240,9 +234,22 @@ const structuredDataJson = JSON.stringify({
 		root.classList.toggle('dark', isDark);
 
 		// Apply saved appearance preferences before first paint (see SettingsPanel)
+		const loadOptionalFonts = () => {
+			if (document.getElementById('optional-google-fonts')) return;
+			const link = document.createElement('link');
+			link.id = 'optional-google-fonts';
+			link.rel = 'stylesheet';
+			link.href = 'https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Schibsted+Grotesk:wght@400..700&display=swap';
+			document.head.appendChild(link);
+		};
+		window.__loadOptionalFonts = loadOptionalFonts;
+
 		const font = localStorage.getItem('font');
 		if (font === 'mono' || font === 'system') localStorage.removeItem('font');
-		else if (font) root.dataset.font = font;
+		else if (font) {
+			root.dataset.font = font;
+			if (font === 'geist' || font === 'schibsted') loadOptionalFonts();
+		}
 
 		const themeColor = localStorage.getItem('themeColor');
 		if (themeColor && themeColor !== 'blue') root.dataset.themeColor = themeColor;

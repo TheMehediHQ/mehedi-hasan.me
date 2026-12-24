@@ -127,8 +127,12 @@ const colorOptions = [
     const root = document.documentElement;
 
     const font = localStorage.getItem(FONT_KEY);
-    if (font) root.dataset.font = font;
-    else delete root.dataset.font;
+    if (font) {
+      root.dataset.font = font;
+      if (font === "geist" || font === "schibsted") {
+        (window as Window & { __loadOptionalFonts?: () => void }).__loadOptionalFonts?.();
+      }
+    } else delete root.dataset.font;
 
     const themeColor = localStorage.getItem(COLOR_KEY);
     if (themeColor && themeColor !== "blue") root.dataset.themeColor = themeColor;

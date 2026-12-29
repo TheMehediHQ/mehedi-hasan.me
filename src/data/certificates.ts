@@ -2,6 +2,15 @@ import type { Certificate } from "@/types";
 
 export const certificates: Certificate[] = [
   {
+    id: "7",
+    name: "Forward Deployed Engineer (FDE) Crash course 2027-28",
+    issuer: "Udemy",
+    issuerIcon: "/certificates/icons/udemy.svg",
+    date: "2026",
+    credentialUrl: "/certificates/pdf/Mehedi_Hasan_FDE_Certificate .pdf",
+    tags: ["FDE", "Forward Deployed Engineering"],
+  },
+  {
     id: "1",
     name: "Gemini Certified Educator",
     issuer: "Google",
@@ -58,6 +67,15 @@ export const certificates: Certificate[] = [
 ];
 
 export const certificatesBn: Certificate[] = [
+  {
+    id: "7",
+    name: "ফরওয়ার্ড ডিপ্লয়েড ইঞ্জিনিয়ার (FDE) ক্র্যাশ কোর্স ২০২৭-২৮",
+    issuer: "ইউডেমি (Udemy)",
+    issuerIcon: "/certificates/icons/udemy.svg",
+    date: "২০২৬",
+    credentialUrl: "/certificates/pdf/Mehedi_Hasan_FDE_Certificate .pdf",
+    tags: ["FDE", "Forward Deployed Engineering"],
+  },
   {
     id: "1",
     name: "জেমিনাই সার্টিফাইড এডুকেটর",

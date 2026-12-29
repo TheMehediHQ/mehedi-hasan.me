@@ -6,9 +6,9 @@ export const experiences: Experience[] = [
     role: "Software Engineer – Level 1",
     company: "NexVibe",
     companyUrl: "https://www.nexvibe.tech",
-    period: "January - October 2026",
+    period: "January 2026 - Present",
     description:
-      "Shipped 3 production SaaS, telecom, and e-commerce platforms directly with clients over 10 months.",
+      "Shipped 3 production SaaS, telecom, and e-commerce platforms directly with clients.",
     highlights: [
       "Built 4 production API pipelines (call, SMS, email, and payment) for AYVoice bulk campaigns.",
       "Delivered a 5-role workflow (Super Admin, Admin, Garage Mechanics, Employee, Client) for XGari and 2-district order tracking for Meghpeon."
@@ -44,9 +44,9 @@ export const experiencesBn: Experience[] = [
     role: "সফটওয়্যার ইঞ্জিনিয়ার – লেভেল ১",
     company: "নেক্সভাইব",
     companyUrl: "https://www.nexvibe.tech",
-    period: "জানুয়ারি - অক্টোবর ২০২৬",
+    period: "জানুয়ারি ২০২৬ - বর্তমান",
     description:
-      "১০ মাসে ক্লায়েন্টদের সাথে সরাসরি কাজ করে ৩টি প্রোডাকশন SaaS, টেলিকম ও ই-কমার্স প্ল্যাটফর্ম ডেলিভার করেছি।",
+      "ক্লায়েন্টদের সাথে সরাসরি কাজ করে ৩টি প্রোডাকশন SaaS, টেলিকম ও ই-কমার্স প্ল্যাটফর্ম ডেলিভার করেছি।",
     highlights: [
       "AYVoice বাল্ক ক্যাম্পেইনের জন্য ৪টি প্রোডাকশন API পাইপলাইন (কল, SMS, ইমেইল ও পেমেন্ট) তৈরি করেছি।",
       "XGari-তে ৫-রোল ওয়ার্কফ্লো (Super Admin, Admin, Garage Mechanics, Employee, Client) এবং Meghpeon-এ ২ জেলার অর্ডার ট্র্যাকিং ডেলিভার করেছি।"
